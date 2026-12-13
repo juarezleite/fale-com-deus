@@ -1433,7 +1433,7 @@ renderProgress();
       alert('Acessos ao Fale com Deus: '+n.toLocaleString('pt-BR')+'\n\nContagem desde a ativação. Acessos repetidos podem ser contados.');
     }).catch(function(){alert('Não foi possível consultar o contador agora. Confira sua conexão e tente novamente.');});
   }
-  document.querySelectorAll('#welcomeCover h1, #view-inicio .cover h1').forEach(function(el){el.addEventListener('click',function(){clearTimeout(timer);taps++;if(taps>=5){taps=0;show();}else{timer=setTimeout(function(){taps=0;},4000);}});});
+  document.querySelectorAll('#welcomeCover h1, #view-inicio .cover h1').forEach(function(el){el.addEventListener('click',function(){clearTimeout(timer);taps++;if(taps>=5){taps=0;show();}else{timer=setTimeout(function(){taps=0;},30000);}});});
 })();
 </script>
 </body>

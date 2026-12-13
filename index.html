@@ -885,52 +885,63 @@ function renderTemas(){
 }
 renderTemas();
 
-/* ---------- oração do dia (rodízio, inspirada nas passagens) ---------- */
-var ORACOES=[
-  { titulo:"O Senhor é o meu pastor", feeling:"Desencorajado", ref:"Salmo 23",
-    text:"Senhor, meu Pastor, contigo nada me falta. Hoje eu descanso nas tuas mãos: guia os meus passos, acalma os meus medos e renova as minhas forças. Ainda que eu passe por um vale escuro, não temerei, porque tu estás comigo. Amém." },
-  { titulo:"Lanço sobre ti a minha ansiedade", feeling:"Ansioso", ref:"Filipenses 4:6",
-    text:"Pai, eu lanço sobre ti toda a minha ansiedade, porque sei que tu cuidas de mim. Em vez de me preocupar, eu oro e te apresento os meus pedidos com gratidão. Guarda o meu coração e a minha mente na tua paz. Amém." },
-  { titulo:"Socorro que vem do alto", feeling:"Enfrentando Crise", ref:"Salmo 121",
-    text:"Senhor, levanto os meus olhos para ti, de onde vem o meu socorro. Tu não dormes e guardas a minha vida. Protege a minha saída e a minha chegada, hoje e em todos os dias. Amém." },
-  { titulo:"Não se turbe o meu coração", feeling:"Angustiado", ref:"João 14",
-    text:"Jesus, tu disseste para o meu coração não se perturbar. Eu creio em ti e recebo a paz que tu deixaste — uma paz que o mundo não pode dar. Não terei medo, porque tu estás comigo e voltas para mim. Amém." },
-  { titulo:"Descanso em ti", feeling:"Cansado", ref:"Mateus 11:28-30",
-    text:"Jesus, venho a ti cansado e sobrecarregado, e recebo o descanso que tu prometeste. Toma o meu fardo, ensina-me a mansidão do teu coração e renova a minha alma neste dia. Amém." },
-  { titulo:"Refúgio e fortaleza", feeling:"Ansioso", ref:"Salmo 46",
-    text:"Deus, tu és o meu refúgio e a minha fortaleza, auxílio sempre presente na hora da angústia. Por isso não temerei. Aquieta o meu coração e lembra-me de que tu estás comigo. Amém." },
-  { titulo:"Coração agradecido", feeling:"Agradecido", ref:"Salmo 100",
-    text:"Senhor, eu te louvo com alegria e entro na tua presença com gratidão. Tu és bom, o teu amor dura para sempre e a tua fidelidade atravessa as gerações. Obrigado por tudo o que tens feito por mim. Amém." }
-];
+/* ---------- oração programada por data (horário de Brasília) ---------- */
 var todayPrayer=null;
-function renderPrayer(){
-  if(!ORACOES.length) return;
-  var o=ORACOES[dayOfYear() % ORACOES.length];
-  todayPrayer=o;
-  $("#prayerTitle").textContent=o.titulo || o.feeling || "Oração do dia";
-  $("#prayerText").textContent=o.text;
-  $("#prayerRefBtn").textContent=o.ref+" — "+o.feeling;
+var SCHEDULE_SEED=[
+  {date:'2026-12-12',text:'Senhor, começa este dia comigo: acalma o meu coração e guia os meus passos.',feeling:'Necessitando de Paz',ref:'Filipenses 4:6,7'},
+  {date:'2026-12-13',text:'Pai, quando eu não souber o que fazer, mostra-me o caminho com a tua Palavra.',feeling:'Necessitando de Orientação',ref:'Salmo 32:8'},
+  {date:'2026-12-14',text:'Jesus, tu és o meu descanso: tira o peso que eu carrego e dá-me leveza.',feeling:'Cansado',ref:'Mateus 11:28-30'},
+  {date:'2026-12-15',text:'Deus, protege a minha casa e a minha família neste dia, de todo o mal.',feeling:'Necessitando de Proteção',ref:'Salmo 91'},
+  {date:'2026-12-16',text:'Senhor, obrigado por mais um dia: que a minha vida seja louvor a ti.',feeling:'Agradecido',ref:'Salmo 100'},
+  {date:'2026-12-17',text:'Pai, quando a tristeza apertar, lembra-me que tu estás perto dos quebrantados.',feeling:'Triste',ref:'Salmo 34'},
+  {date:'2026-12-18',text:'Senhor, renova a minha esperança: o amanhã está nas tuas mãos.',feeling:'Desencorajado',ref:'Salmo 55: 22'}
+];
+function brasilDate(){
+  var parts=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Sao_Paulo',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());
+  var d={}; parts.forEach(function(p){d[p.type]=p.value;}); return d.year+'-'+d.month+'-'+d.day;
 }
-$("#prayerRefBtn").addEventListener("click", function(){
+function normalizePrayerDate(value){
+  var s=String(value||'').trim(), m;
+  if((m=/^Date\((\d{4}),(\d{1,2}),(\d{1,2})/.exec(s))) return m[1]+'-'+String(Number(m[2])+1).padStart(2,'0')+'-'+m[3].padStart(2,'0');
+  if((m=/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(s))) return m[3]+'-'+m[2].padStart(2,'0')+'-'+m[1].padStart(2,'0');
+  if((m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s))) return s;
+  return '';
+}
+function showScheduledPrayer(list){
+  var today=brasilDate();
+  var o=list.find(function(p){return p.date===today && p.text;}) || null;
+  todayPrayer=o;
+  $('#prayerTitle').textContent=o ? (o.titulo || o.feeling || 'Oração do dia') : 'Oração ainda não programada';
+  $('#prayerText').textContent=o ? o.text : 'A oração de hoje ainda não foi programada. Volte mais tarde.';
+  $('#prayerRefBtn').textContent=o ? (o.ref+(o.feeling?' — '+o.feeling:'')) : '';
+  $('#prayerRefBtn').parentElement.hidden=!o || !o.ref;
+  $('#prayerCopy').hidden=!o; $('#prayerShare').hidden=!o;
+}
+$('#prayerRefBtn').addEventListener('click', function(){
   if(!todayPrayer) return;
   var v=findPassage(todayPrayer.feeling, todayPrayer.ref) || findPassageByRef(todayPrayer.ref);
   if(v) openFeeling(v.fi, v.pi);
 });
-$("#prayerCopy").addEventListener("click", function(){ if(todayPrayer) copyText("Oração do dia — "+(todayPrayer.titulo||todayPrayer.feeling)+"\n\n"+todayPrayer.text, "Oração copiada!"); });
-$("#prayerShare").addEventListener("click", function(){ if(todayPrayer) shareWhats("Oração do dia — "+(todayPrayer.titulo||todayPrayer.feeling), todayPrayer.text); });
-renderPrayer();
-/* Conteúdo público da aba oracao_dia. Em caso de falha, mantém o conteúdo incorporado. */
+$('#prayerCopy').addEventListener('click', function(){ if(todayPrayer) copyText('Oração do dia — '+(todayPrayer.titulo||todayPrayer.feeling)+'\n\n'+todayPrayer.text, 'Oração copiada!'); });
+$('#prayerShare').addEventListener('click', function(){ if(todayPrayer) shareWhats('Oração do dia — '+(todayPrayer.titulo||todayPrayer.feeling), todayPrayer.text); });
+/* A planilha prevalece; a programação inicial cobre 12 a 18/12/2026. */
+showScheduledPrayer(SCHEDULE_SEED);
 (function(){
-  var url="https://docs.google.com/spreadsheets/d/1NlpGYjqG5FBNBVZIw3OQM231YbfKoHSE51eluA9WTxw/gviz/tq?gid=1165013434&tqx=out:json&headers=1";
-  fetch(url, {cache:"no-store"}).then(function(r){ if(!r.ok) throw new Error("Planilha indisponível"); return r.text(); }).then(function(raw){
-    var start=raw.indexOf("{"); var end=raw.lastIndexOf("}");
-    if(start<0 || end<start) throw new Error("Resposta inválida");
+  var url='https://docs.google.com/spreadsheets/d/1NlpGYjqG5FBNBVZIw3OQM231YbfKoHSE51eluA9WTxw/gviz/tq?gid=1165013434&tqx=out:json&headers=1';
+  fetch(url, {cache:'no-store'}).then(function(r){ if(!r.ok) throw new Error('Planilha indisponível'); return r.text(); }).then(function(raw){
+    var start=raw.indexOf('{'), end=raw.lastIndexOf('}');
+    if(start<0 || end<start) throw new Error('Resposta inválida');
     var data=JSON.parse(raw.slice(start,end+1));
-    if(data.status!=="ok" || !data.table || !Array.isArray(data.table.rows)) throw new Error("Dados indisponíveis");
-    function cell(row,i){ var c=row.c && row.c[i]; return c && c.v != null ? String(c.v).trim() : ""; }
-    var prayers=data.table.rows.map(function(row){ return {text:cell(row,0), feeling:cell(row,1), ref:cell(row,2)}; }).filter(function(o){ return o.text; });
-    if(prayers.length){ ORACOES=prayers; renderPrayer(); }
-  }).catch(function(){ /* mantém a oração incorporada enquanto a planilha estiver indisponível */ });
+    if(data.status!=='ok' || !data.table || !Array.isArray(data.table.rows)) throw new Error('Dados indisponíveis');
+    function clean(s){return String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().toLowerCase();}
+    var cols=data.table.cols || [];
+    function idx(label){return cols.findIndex(function(c){return clean(c.label)===label;});}
+    var di=idx('data'), oi=idx('oracao'), si=idx('sentimento'), ri=idx('referencia');
+    if(di<0 || oi<0) return;
+    function cell(row,i){ var c=i>=0 && row.c && row.c[i]; return c && c.v != null ? String(c.v).trim() : ''; }
+    var prayers=data.table.rows.map(function(row){return {date:normalizePrayerDate(cell(row,di)),text:cell(row,oi),feeling:cell(row,si),ref:cell(row,ri)};}).filter(function(o){return o.date && o.text;});
+    showScheduledPrayer(prayers);
+  }).catch(function(){ /* sem conexão: usa somente a programação inicial, sem rodízio */ });
 })();
 
 /* ---------- busca ---------- */

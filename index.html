@@ -335,7 +335,7 @@ body.detail-open .toast{bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bo
       <h2 class="sec-title" style="text-align:center">Pesquisar na Palavra</h2>
       <p class="sec-sub" style="text-align:center">Encontre passagens relacionadas a uma palavra ou pergunta.</p>
       <section class="panel" aria-label="Pesquisar na Palavra">
-        <p>Pesquise por uma palavra ou faça uma pergunta. O app procura correspondências nas passagens incorporadas e sugere uma reflexão preparada; não é uma IA conectada.</p>
+        <p>Pesquise por uma palavra ou faça uma pergunta. O app procura correspondências nas passagens do app e sugere uma reflexão preparada; não é uma IA conectada.</p>
         <div class="ask-chips" aria-label="Perguntas frequentes">
           <button class="ask-chip" type="button" data-q="Como vencer o medo?">Como vencer o medo?</button>
           <button class="ask-chip" type="button" data-q="Estou muito ansioso, o que a Bíblia diz?">Estou muito ansioso</button>
@@ -346,7 +346,7 @@ body.detail-open .toast{bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bo
           <input id="askInput" type="search" placeholder="Ex.: como vencer o medo? o que a Bíblia diz sobre perdão?" aria-label="Sua pergunta" />
           <button class="btn gold" id="askBtn" type="button">Receber resposta</button>
         </div>
-        <p class="hint">Esta versão pesquisa somente as passagens incorporadas. Não envia nem salva sua pergunta e não usa IA generativa.</p>
+        <p class="hint">Esta versão pesquisa somente as passagens disponíveis no app. Não envia nem salva sua pergunta e não usa IA generativa.</p>
         <div id="askAnswer" aria-live="polite"></div>
       </section>
 
@@ -454,6 +454,14 @@ var lastRead = null; /* {fi, pi} da última passagem aberta */
 
 function norm(s){ return (s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,""); }
 function dayOfYear(){ var now=new Date(); var start=new Date(now.getFullYear(),0,0); return Math.floor((now-start)/86400000); }
+function makeImg(d, alt, card){
+  var img=document.createElement("img");
+  img.alt=alt||""; img.loading=card?"lazy":"eager"; img.decoding="async"; img.referrerPolicy="no-referrer";
+  img.addEventListener("load",function(){var fb=img.parentNode&&img.parentNode.querySelector(".fallback");if(fb)fb.hidden=true;});
+  img.addEventListener("error",function(){var fb=img.parentNode&&img.parentNode.querySelector(".fallback");if(fb)fb.hidden=false;img.remove();});
+  img.src=d.img; return img;
+}
+
 
 function toast(msg){
   var t=$("#toast"); t.textContent=msg; t.classList.add("show");
@@ -579,6 +587,7 @@ function openFeeling(i, passageIdx){
     banner.appendChild(makeImg(d, "Imagem do sentimento "+d.name, false));
   }
   var wrap=$("#passages"); wrap.innerHTML="";
+  if(!d.passages.length){var msg=document.createElement("p");msg.className="empty-msg";msg.textContent="Este direcionamento está sendo preparado. Volte mais tarde.";wrap.appendChild(msg);}
   d.passages.forEach(function(p, pi){
     var sec=document.createElement("article"); sec.className="passage"; sec.id="pass-"+pi;
     var h=document.createElement("h3"); h.textContent=p.ref;
@@ -595,14 +604,14 @@ function openFeeling(i, passageIdx){
   updateNav();
   $("#home").style.display="none"; $("#detail").classList.add("open");
   document.body.classList.add("detail-open");
-  markRead(i, state.idx);
+  if(d.passages.length) markRead(i, state.idx);
   window.scrollTo({top:0});
   scrollToPassage(false);
 }
 function updateNav(){
   var d=DADOS[state.feeling]; if(!d) return;
-  $("#pageInfo").textContent="Passagem "+(state.idx+1)+" de "+d.passages.length;
-  var disP = state.idx<=0, disN = state.idx>=d.passages.length-1;
+  $("#pageInfo").textContent=d.passages.length ? "Passagem "+(state.idx+1)+" de "+d.passages.length : "Nenhuma passagem disponível";
+  var disP = !d.passages.length || state.idx<=0, disN = !d.passages.length || state.idx>=d.passages.length-1;
   ["#prevBtn","#prevBtn2"].forEach(function(s){ $(s).disabled=disP; $(s).style.opacity=disP?.45:1; });
   ["#nextBtn","#nextBtn2"].forEach(function(s){ $(s).disabled=disN; $(s).style.opacity=disN?.45:1; });
 }
@@ -1263,41 +1272,69 @@ document.querySelectorAll(".ask-chip").forEach(function(chip){
   });
 });
 
-/* Fonte principal de sentimentos e passagens: aba Seu direcionamento está aqui. */
+/* Lista e imagens da aba O que está Sentindo; passagens de Seu direcionamento está aqui. */
 (function(){
-  var url='https://docs.google.com/spreadsheets/d/1NlpGYjqG5FBNBVZIw3OQM231YbfKoHSE51eluA9WTxw/gviz/tq?gid=0&tqx=out:json&headers=1&tq=select%20A%2CB%2CC';
-  function header(s){return norm(String(s||'').trim()).replace(/[^a-z0-9]/g,'');}
-  fetch(url,{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error('Planilha indisponível');return r.text();}).then(function(raw){
-    var a=raw.indexOf('{'),b=raw.lastIndexOf('}');if(a<0||b<a)throw new Error('Resposta inválida');
-    var data=JSON.parse(raw.slice(a,b+1));if(data.status!=='ok'||!data.table)throw new Error('Dados indisponíveis');
-    var cols=data.table.cols||[];function col(predicate){return cols.findIndex(function(c){return predicate(header(c.label));});}
-    var ri=col(function(x){return x==='relacao'||x==='relacao';}),pi=col(function(x){return x==='referencia';}),ti=col(function(x){return x.indexOf('se direcionamento esta aqui')===0||x.indexOf('se direcionamento esta aqui')>=0;});
-    if(ri<0)ri=col(function(x){return x.indexOf('relacao')>=0;});
-    if(ti<0)ti=col(function(x){return x.indexOf('direcionamento')>=0;});
-    if([ri,pi,ti].some(function(i){return i<0;}))throw new Error('Colunas obrigatórias não encontradas');
-    function value(row,i){var c=row.c&&row.c[i];return c?(c.f!=null?String(c.f).trim():(c.v!=null?String(c.v).trim():'')):'';}
-    var grouped={},order=[];
-    data.table.rows.forEach(function(row){var feeling=value(row,ri),ref=value(row,pi),text=value(row,ti);if(!feeling||!ref||!text||/^#(REF|N\/A|VALUE|ERROR)/i.test(text))return;var key=norm(feeling).trim();if(!grouped[key]){grouped[key]={name:feeling,passages:[]};order.push(key);}grouped[key].passages.push({ref:ref,text:text});});
-    var fresh=order.map(function(k){var n=grouped[k];var old=DADOS.find(function(d){return norm(d.name).trim()===k;});return {name:n.name,passages:n.passages,img:old?old.img:'',imgLocal:old?old.imgLocal:''};});
-    if(!fresh.length)throw new Error('Nenhuma passagem válida');
-    var oldData=DADOS, oldRead=readSet, oldLast=lastRead, oldState=state.feeling===null?null:{name:oldData[state.feeling].name,ref:oldData[state.feeling].passages[state.idx].ref};
+  var base='https://docs.google.com/spreadsheets/d/1NlpGYjqG5FBNBVZIw3OQM231YbfKoHSE51eluA9WTxw/gviz/tq?';
+  function header(x){return norm(String(x||'').trim()).replace(/[^a-z0-9]/g,'');}
+  function val(row,i){var c=row.c&&row.c[i];return c?(c.f!=null?String(c.f).trim():(c.v!=null?String(c.v).trim():'')):'';}
+  function get(gid,cols){
+    var controller=typeof AbortController==='function'?new AbortController():null;
+    var timer=controller?setTimeout(function(){controller.abort();},10000):null;
+    return fetch(base+'gid='+gid+'&tqx=out:json&headers=1&tq='+encodeURIComponent('select '+cols),{cache:'no-store',signal:controller?controller.signal:undefined})
+      .then(function(r){if(!r.ok)throw new Error('Planilha indisponível');return r.text();})
+      .then(function(raw){var a=raw.indexOf('{'),b=raw.lastIndexOf('}');if(a<0||b<a)throw new Error('Resposta inválida');var data=JSON.parse(raw.slice(a,b+1));if(data.status!=='ok'||!data.table)throw new Error('Dados indisponíveis');return data.table;})
+      .catch(function(){return null;}).then(function(x){if(timer)clearTimeout(timer);return x;});
+  }
+  function col(t,test){return t.cols.findIndex(function(c){return test(header(c.label));});}
+  function listFeelings(t){
+    if(!t)return null;
+    var ni=col(t,function(x){return x.indexOf('sentindo')>=0;}),ii=col(t,function(x){return x==='imagem';});
+    if(ni<0||ii<0)return null;
+    var seen=Object.create(null),list=[];
+    (t.rows||[]).forEach(function(r){var name=val(r,ni),image=val(r,ii),key=norm(name).trim();if(!name||seen[key])return;seen[key]=true;list.push({name:name,img:/^https:\/\//i.test(image)?image:''});});
+    return list.length?list:null;
+  }
+  function listPassages(t){
+    if(!t)return null;
+    var fi=col(t,function(x){return x==='relacao';}),ri=col(t,function(x){return x==='referencia';}),ti=col(t,function(x){return x.indexOf('direcionamento')>=0;});
+    if(fi<0||ri<0||ti<0)return null;
+    var grouped=Object.create(null),count=0;
+    (t.rows||[]).forEach(function(r){var name=val(r,fi),ref=val(r,ri),text=val(r,ti);if(!name||!ref||!text||/^#(REF|N\/A|VALUE|ERROR)/i.test(text))return;var k=norm(name).trim();if(!grouped[k])grouped[k]=[];grouped[k].push({ref:ref,text:text});count++;});
+    return count?grouped:null;
+  }
+  Promise.all([get('1497808827','A,B'),get('0','A,B,C')]).then(function(tables){
+    var feelings=listFeelings(tables[0]),passages=listPassages(tables[1]);
+    if(!feelings&&!passages)return;
+    var oldData=DADOS,oldRead=readSet,oldLast=lastRead;
+    var oldItem=state.feeling!==null?oldData[state.feeling]:null;
+    var oldPass=oldItem&&oldItem.passages[state.idx];
+    var oldState=oldItem?{name:oldItem.name,ref:oldPass?oldPass.ref:null}:null;
+    if(!feelings)feelings=oldData.map(function(d){return {name:d.name,img:d.img||''};});
+    var fresh=feelings.map(function(f){
+      var old=oldData.find(function(d){return norm(d.name).trim()===norm(f.name).trim();});
+      return {name:f.name,img:f.img||'',imgLocal:'',passages:passages?(passages[norm(f.name).trim()]||[]):(old?old.passages:[])};
+    });
     function newIndex(fi,pi){var old=oldData[fi],p=old&&old.passages[pi];if(!p)return null;var ni=fresh.findIndex(function(x){return norm(x.name).trim()===norm(old.name).trim();});if(ni<0)return null;var np=fresh[ni].passages.findIndex(function(x){return x.ref===p.ref;});return np<0?null:{fi:ni,pi:np};}
-    var mapped={};Object.keys(oldRead).forEach(function(k){var parts=k.split('-'),p=newIndex(Number(parts[0]),Number(parts[1]));if(p)mapped[p.fi+'-'+p.pi]=true;});
+    var mapped={};Object.keys(oldRead).forEach(function(k){var x=k.split('-'),p=newIndex(Number(x[0]),Number(x[1]));if(p)mapped[p.fi+'-'+p.pi]=true;});
     var mappedLast=oldLast?newIndex(oldLast.fi,oldLast.pi):null;
-    DADOS=fresh;readSet=mapped;lastRead=mappedLast;buildFlat();
+    DADOS=fresh;readSet=mapped;lastRead=mappedLast;state.feeling=null;buildFlat();todaySeen=[];dayVerseSeen=[];
     $('#aboutFeelings').textContent=DADOS.length;$('#aboutPassages').textContent=TOTAL;
-    $('#progressBar').setAttribute('aria-valuemax',TOTAL);
-    renderGrid($('#searchInput').value.trim());renderProgress();renderToday(false);renderDayVerse(false);
+    renderGrid($('#searchInput').value.trim());renderProgress();renderToday(false);
+    if(FLAT.length)renderDayVerse(false);else{dayVerse=null;$('#dayText').textContent='Passagens em preparação.';$('#dayRef').textContent='';}
     if(typeof renderTemas==='function')renderTemas();
     if(typeof renderJourney==='function' && $('#journeyTabs').children.length)renderJourney();
-    if(oldState && $('#detail').classList.contains('open')){var ni=DADOS.findIndex(function(d){return d.name===oldState.name;});var np=ni>=0?DADOS[ni].passages.findIndex(function(p){return p.ref===oldState.ref;}):-1;if(ni>=0&&np>=0)openFeeling(ni,np);else {closeDetail();state.feeling=null;}}
-  }).catch(function(){/* Se a planilha estiver fora do ar, continua com a cópia incorporada. */});
+    if(oldState && $('#detail').classList.contains('open')){
+      var ni=DADOS.findIndex(function(d){return norm(d.name).trim()===norm(oldState.name).trim();});
+      if(ni>=0){var np=oldState.ref?DADOS[ni].passages.findIndex(function(p){return p.ref===oldState.ref;}):-1;openFeeling(ni,np<0?0:np);}else closeDetail();
+    }
+    if($('#askAnswer').children.length){$('#askAnswer').textContent='As passagens foram atualizadas. Toque em “Receber resposta” para pesquisar novamente.';currentAnswer=null;}
+  }).catch(function(){/* mantém cópia de reserva se houver falha na atualização */});
 })();
 
 renderGrid("");
 renderProgress();
 
-/* Dados nesta versão: passagens incorporadas do HTML enviado; sem sincronização externa. */
+/* Em caso de falha das abas, a cópia incorporada é usada como reserva. */
 
 </script>
 <script>

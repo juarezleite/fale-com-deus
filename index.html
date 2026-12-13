@@ -831,10 +831,37 @@ function renderJourney(){
   $("#journeyPrayer").textContent = j.prayer;
   $("#journeyOpen").onclick = function(){ if(v) openFeeling(v.fi, v.pi); };
   $("#journeyShare").onclick = function(){
-    if(v) shareWhats("Jornada de 3 dias — "+jornada.tema+" · "+j.dia+": "+j.ref, v.text+"\n\nReflexão: "+j.reflect+"\n\nOração: "+j.prayer);
+    shareWhats("Jornada de 3 dias — "+jornada.tema+" · "+j.dia+": "+j.ref, (v ? v.text+"\n\n" : "")+"Reflexão: "+j.reflect+"\n\nOração: "+j.prayer);
   };
 }
 renderJourney();
+/* A agenda da aba jornadas define tema, dia e oração conforme a data no Brasil. */
+(function(){
+  var url='https://docs.google.com/spreadsheets/d/1NlpGYjqG5FBNBVZIw3OQM231YbfKoHSE51eluA9WTxw/gviz/tq?gid=560073936&tqx=out:json&headers=1';
+  function clean(s){return String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().toLowerCase();}
+  function todayBR(){var p=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Sao_Paulo',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date()),o={};p.forEach(function(x){o[x.type]=x.value;});return o.year+'-'+o.month+'-'+o.day;}
+  function parseDate(s){s=String(s||'').trim();var m;if((m=/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(s)))return m[3]+'-'+m[2].padStart(2,'0')+'-'+m[1].padStart(2,'0');if(/^\d{4}-\d{2}-\d{2}$/.test(s))return s;return '';}
+  function unavailable(msg){$('#journeyMeta').textContent='Jornada em preparação';$('#journeyTheme').textContent=msg;$('#journeyDesc').textContent='Confira novamente mais tarde.';$('#journeyTabs').innerHTML='';['journeyRef','journeyText','journeyReflect','journeyPrayer'].forEach(function(id){$('#'+id).textContent='';});$('#journeyOpen').hidden=true;$('#journeyShare').hidden=true;}
+  unavailable('Carregando a jornada');
+  fetch(url,{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error('Planilha indisponível');return r.text();}).then(function(raw){
+    var a=raw.indexOf('{'),b=raw.lastIndexOf('}');if(a<0||b<a)throw new Error('Resposta inválida');
+    var data=JSON.parse(raw.slice(a,b+1));if(data.status!=='ok'||!data.table)throw new Error('Dados indisponíveis');
+    var cols=data.table.cols||[];function ix(n){return cols.findIndex(function(c){return clean(c.label)===n;});}
+    var ji=ix('jornada'),ti=ix('tema'),di=ix('dia'),fi=ix('sentimento'),ri=ix('referencia'),xi=ix('reflexao'),pi=ix('oracao'),dti=ix('data');if([ji,di,ri,xi,pi,dti].some(function(i){return i<0;}))return;
+    function val(row,i){var c=row.c&&row.c[i];return c?(c.f!=null?String(c.f).trim():(c.v!=null?String(c.v).trim():'')):'';}
+    var rows=data.table.rows.map(function(row){return {journey:val(row,ji),theme:val(row,ti),day:parseInt(val(row,di),10),feeling:val(row,fi),ref:val(row,ri),reflect:val(row,xi),prayer:val(row,pi),date:parseDate(val(row,dti))};}).filter(function(x){return x.journey&&x.day>=1&&x.day<=3&&x.date;});
+    var today=todayBR(),matches=rows.filter(function(x){return x.date===today;});
+    if(matches.length!==1){unavailable(matches.length?'Confira a programação da jornada':'Uma nova jornada está sendo preparada');return;}
+    var current=matches[0];
+    function shift(date,days){var d=new Date(date+'T12:00:00Z');d.setUTCDate(d.getUTCDate()+days);return d.toISOString().slice(0,10);}
+    var start=shift(today,1-current.day);
+    var series=[1,2,3].map(function(day){var found=rows.filter(function(x){return x.date===shift(start,day-1)&&x.day===day&&clean(x.journey)===clean(current.journey);});return found.length===1?found[0]:null;});
+    if(series.some(function(x){return !x;})){unavailable('A jornada está sendo preparada');return;}
+    var existing=JORNADAS.find(function(x){return clean(x.tema)===clean(current.journey);});
+    var dynamic={tema:current.journey,desc:existing?existing.desc:'',dias:series.map(function(x,i){var old=existing&&existing.dias[i];return {dia:'Dia '+x.day,titulo:old&&clean(old.ref)===clean(x.ref)?old.titulo:'',feeling:x.feeling,ref:x.ref,reflect:x.reflect,prayer:x.prayer};})};
+    JORNADAS.push(dynamic);journeyCycleNow={index:JORNADAS.length-1,day:current.day-1};journeyDay=current.day-1;$('#journeyOpen').hidden=false;$('#journeyShare').hidden=false;renderJourney();
+  }).catch(function(){unavailable('Não foi possível carregar a jornada');});
+})();
 
 /* ---------- temas da Bíblia ---------- */
 var TEMAS=[

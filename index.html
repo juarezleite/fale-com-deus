@@ -10,10 +10,12 @@
 <meta property="og:description" content="Encontre conforto e reflexão na Palavra de Deus." />
 <meta property="og:image" content="__ZAPIA_SITE_ORIGIN__/_z/og.png" />
 <meta name="twitter:card" content="summary_large_image" />
-<link rel="manifest" href="__ZAPIA_SITE_URL__/manifest.webmanifest" />
-<link rel="apple-touch-icon" href="__ZAPIA_SITE_URL__/apple-touch-icon.png" />
+<link rel="manifest" href="./manifest.webmanifest" />
+<link rel="apple-touch-icon" href="./apple-touch-icon.png" sizes="180x180" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
-<link rel="icon" href="data:," />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
+<meta name="apple-mobile-web-app-title" content="Fale com Deus" />
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
 <title>Fale com Deus</title>
 <style>
 :root{
@@ -247,7 +249,7 @@ body.detail-open .toast{bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bo
 .welcome-cover p{font:italic 1.2rem Georgia,serif;max-width:32rem}
 </style>
 </head>
-<body><div id="welcomeCover" class="welcome-cover"><div class="welcome-mark">✝</div><h1>Fale com Deus</h1><p>Encontre na Palavra uma resposta para o seu coração.</p><button class="btn gold big" id="welcomeEnter" type="button">Entrar no app</button></div>
+<body><div id="welcomeCover" class="welcome-cover"><div class="welcome-mark">✝</div><h1>Fale com Deus</h1><p>Encontre na Palavra uma resposta para o seu coração.</p><button class="btn gold big" id="welcomeEnter" type="button">Entrar no app</button><button class="btn big" id="installAppWelcome" type="button" style="margin-top:12px">Instalar o app</button></div>
 <div class="wrap">
 
   <!-- ===== INÍCIO ===== -->
@@ -293,6 +295,7 @@ body.detail-open .toast{bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bo
         <p>O app reúne <span id="aboutFeelings">28</span> sentimentos e <span id="aboutPassages">90</span> passagens bíblicas. O conteúdo pode ser atualizado com novas leituras e orações.</p>
         <p>A pesquisa busca apenas nas passagens disponíveis no app; não usa inteligência artificial nem salva suas perguntas. Seu progresso de leitura vale apenas para esta visita.</p>
         <p>Para entender quantas pessoas visitam o app, usamos o Google Analytics apenas se você permitir. Ele pode usar cookies e processar dados de navegação. Sua pesquisa e os sentimentos escolhidos não são enviados ao Analytics. <button type="button" id="analyticsSettings" style="font:inherit;color:inherit;text-decoration:underline;background:none;border:0;cursor:pointer">Alterar escolha de privacidade</button>.</p>
+        <p><button class="btn" id="installAppAbout" type="button">Instalar o app</button></p>
         <p>Este app é um auxílio para leitura e reflexão. Em momentos de sofrimento intenso, procure também o apoio de pessoas de confiança, da sua comunidade de fé e de profissionais de saúde.</p>
       </section>
 
@@ -1358,6 +1361,25 @@ renderProgress();
   document.getElementById('analyticsAllow').addEventListener('click',function(){saveChoice('yes');banner.hidden=true;start()});
   document.getElementById('analyticsDecline').addEventListener('click',function(){saveChoice('no');banner.hidden=true;if(started){window['ga-disable-G-B96LL6JTFY']=true;location.reload()}});
   document.getElementById('analyticsSettings').addEventListener('click',function(){banner.hidden=false});
+})();
+</script>
+
+<script>
+(function(){
+  var installPrompt=null;
+  var btns=[document.getElementById('installAppWelcome'),document.getElementById('installAppAbout')].filter(Boolean);
+  var isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent)&&!window.MSStream;
+  window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();installPrompt=e;});
+  function instruction(){
+    var msg=isIOS?'No iPhone ou iPad: toque em Compartilhar no Safari e escolha “Adicionar à Tela de Início”.':'Para instalar, abra o menu do navegador e escolha “Instalar app” ou “Adicionar à tela inicial”.';
+    window.alert(msg);
+  }
+  btns.forEach(function(b){b.addEventListener('click',async function(){
+    if(installPrompt){installPrompt.prompt();try{await installPrompt.userChoice}catch(e){}installPrompt=null;return;}
+    if(window.matchMedia&&window.matchMedia('(display-mode: standalone)').matches){window.alert('O Fale com Deus já está instalado neste aparelho.');return;}
+    instruction();
+  });});
+  if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('./service-worker.js').catch(function(){});});}
 })();
 </script>
 </body>

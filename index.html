@@ -294,7 +294,7 @@ body.detail-open .toast{bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bo
         <p>O <strong>Fale com Deus</strong> é um espaço para se aproximar de Deus por meio da Palavra e da oração. Escolha um sentimento ou explore um tema para encontrar passagens que falem ao seu coração. Você também pode acompanhar a oração do dia e as jornadas de três dias.</p>
         <p>O app reúne <span id="aboutFeelings">28</span> sentimentos e <span id="aboutPassages">90</span> passagens bíblicas. O conteúdo pode ser atualizado com novas leituras e orações.</p>
         <p>A pesquisa busca apenas nas passagens disponíveis no app; não usa inteligência artificial nem salva suas perguntas. Seu progresso de leitura vale apenas para esta visita.</p>
-        <p>Para entender quantas pessoas visitam o app, usamos o Google Analytics apenas se você permitir. Ele pode usar cookies e processar dados de navegação. Sua pesquisa e os sentimentos escolhidos não são enviados ao Analytics. <button type="button" id="analyticsSettings" style="font:inherit;color:inherit;text-decoration:underline;background:none;border:0;cursor:pointer">Alterar escolha de privacidade</button>.</p>
+        <p>Um contador externo registra aberturas do app separadamente, inclusive sem permitir o Google Analytics; ele recebe dados técnicos da conexão, como o endereço IP. Conta acessos, não pessoas únicas. O total pode ser consultado publicamente. Para entender melhor as visitas, usamos o Google Analytics apenas se você permitir. Ele pode usar cookies e processar dados de navegação. Sua pesquisa e os sentimentos escolhidos não são enviados ao Analytics. <button type="button" id="analyticsSettings" style="font:inherit;color:inherit;text-decoration:underline;background:none;border:0;cursor:pointer">Alterar escolha de privacidade</button>.</p>
         <p style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" id="installAppAbout" type="button">Instalar o app</button><button class="btn gold" id="shareAppAbout" type="button">Compartilhar o app</button></p>
         <p>Este app é um auxílio para leitura e reflexão. Em momentos de sofrimento intenso, procure também o apoio de pessoas de confiança, da sua comunidade de fé e de profissionais de saúde.</p>
       </section>
@@ -1348,7 +1348,7 @@ renderProgress();
 </script>
 <div id="analyticsConsent" role="dialog" aria-label="Privacidade de visitas" hidden style="position:fixed;bottom:16px;left:50%;transform:translateX(-50%);z-index:99999;width:min(92%,480px);padding:18px;background:#fffaf0;color:#33200f;border:1px solid #a87b2d;border-radius:14px;box-shadow:0 4px 22px #0005;font-size:16px">
   <strong>Privacidade de visitas</strong>
-  <p>Podemos usar o Google Analytics e cookies para saber quantas pessoas visitam o app? Sua pesquisa e sentimentos não são enviados. Você pode mudar sua escolha em “Sobre este app”.</p>
+  <p>Um contador externo registra aberturas do app independentemente desta escolha e recebe dados técnicos da conexão, como o endereço IP. Podemos também usar o Google Analytics e cookies para analisar visitas? Sua pesquisa e sentimentos não são enviados ao Analytics. Você pode mudar sua escolha em “Sobre este app”.</p>
   <div style="display:flex;gap:10px;flex-wrap:wrap"><button id="analyticsAllow" type="button" style="min-height:44px;padding:8px 15px;cursor:pointer">Permitir</button><button id="analyticsDecline" type="button" style="min-height:44px;padding:8px 15px;cursor:pointer">Não permitir</button></div>
 </div>
 <script>
@@ -1418,6 +1418,22 @@ renderProgress();
     slot.appendChild(card);
   }
   fetch(sheet+encodeURIComponent('select A,B,C,D,E,F,G,H,I,J'),{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error('Planilha indisponível');return r.text();}).then(parse).then(function(ads){if(!ads.length)return;document.querySelectorAll('.fcd-ad-slot').forEach(function(slot){ads.forEach(function(ad){renderAd(slot,ad);});slot.hidden=false;});}).catch(function(){});
+})();
+</script>
+<script>
+(function(){
+  // Cada abertura online soma um acesso, não necessariamente uma pessoa diferente.
+  var base='https://countapi.mileshilliard.com/api/v1/';
+  var key='fale-com-deus-juarezleite-acessos-20261213';
+  var pending=fetch(base+'hit/'+key,{cache:'no-store',referrerPolicy:'no-referrer',credentials:'omit'}).then(function(r){if(!r.ok)throw Error('indisponível');return r.json();}).catch(function(){return null;});
+  var taps=0,timer;
+  function show(){
+    pending.then(function(){return fetch(base+'get/'+key,{cache:'no-store',referrerPolicy:'no-referrer',credentials:'omit'});}).then(function(r){if(!r.ok)throw Error('indisponível');return r.json();}).then(function(data){
+      var n=Number(data.value);if(!Number.isFinite(n))throw Error('inválido');
+      alert('Acessos ao Fale com Deus: '+n.toLocaleString('pt-BR')+'\n\nContagem desde a ativação. Acessos repetidos podem ser contados.');
+    }).catch(function(){alert('Não foi possível consultar o contador agora. Confira sua conexão e tente novamente.');});
+  }
+  document.querySelectorAll('#welcomeCover h1, #view-inicio .cover h1').forEach(function(el){el.addEventListener('click',function(){clearTimeout(timer);taps++;if(taps>=5){taps=0;show();}else{timer=setTimeout(function(){taps=0;},4000);}});});
 })();
 </script>
 </body>

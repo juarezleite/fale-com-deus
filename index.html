@@ -249,7 +249,7 @@ body.detail-open .toast{bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bo
 .welcome-cover p{font:italic 1.2rem Georgia,serif;max-width:32rem}
 </style>
 </head>
-<body><div id="welcomeCover" class="welcome-cover"><div class="welcome-mark">✝</div><h1>Fale com Deus</h1><p>Encontre na Palavra uma resposta para o seu coração.</p><button class="btn gold big" id="welcomeEnter" type="button">Entrar no app</button><button class="btn big" id="installAppWelcome" type="button" style="margin-top:12px">Instalar o app</button></div>
+<body><div id="welcomeCover" class="welcome-cover"><div class="welcome-mark">✝</div><h1>Fale com Deus</h1><p>Encontre na Palavra uma resposta para o seu coração.</p><button class="btn gold big" id="welcomeEnter" type="button">Entrar no app</button><button class="btn big" id="installAppWelcome" type="button" style="margin-top:12px">Instalar o app</button><button class="btn big" id="shareAppWelcome" type="button" style="margin-top:12px">Compartilhar o app</button></div>
 <div class="wrap">
 
   <!-- ===== INÍCIO ===== -->
@@ -295,7 +295,7 @@ body.detail-open .toast{bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bo
         <p>O app reúne <span id="aboutFeelings">28</span> sentimentos e <span id="aboutPassages">90</span> passagens bíblicas. O conteúdo pode ser atualizado com novas leituras e orações.</p>
         <p>A pesquisa busca apenas nas passagens disponíveis no app; não usa inteligência artificial nem salva suas perguntas. Seu progresso de leitura vale apenas para esta visita.</p>
         <p>Para entender quantas pessoas visitam o app, usamos o Google Analytics apenas se você permitir. Ele pode usar cookies e processar dados de navegação. Sua pesquisa e os sentimentos escolhidos não são enviados ao Analytics. <button type="button" id="analyticsSettings" style="font:inherit;color:inherit;text-decoration:underline;background:none;border:0;cursor:pointer">Alterar escolha de privacidade</button>.</p>
-        <p><button class="btn" id="installAppAbout" type="button">Instalar o app</button></p>
+        <p style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" id="installAppAbout" type="button">Instalar o app</button><button class="btn gold" id="shareAppAbout" type="button">Compartilhar o app</button></p>
         <p>Este app é um auxílio para leitura e reflexão. Em momentos de sofrimento intenso, procure também o apoio de pessoas de confiança, da sua comunidade de fé e de profissionais de saúde.</p>
       </section>
 
@@ -1364,6 +1364,19 @@ renderProgress();
 })();
 </script>
 
+<script>
+(function(){
+  var appUrl='https://juarezleite.github.io/fale-com-deus/';
+  var shareData={title:'Fale com Deus',text:'Conheça o Fale com Deus — um app para encontrar na Palavra uma resposta para o que o coração está sentindo.',url:appUrl};
+  function fallback(){
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(appUrl).then(function(){toast('Link do app copiado para compartilhar!');}).catch(copyLegacy);}
+    else copyLegacy();
+  }
+  function copyLegacy(){var ta=document.createElement('textarea');ta.value=appUrl;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{if(!document.execCommand('copy'))throw new Error('copy failed');toast('Link do app copiado para compartilhar!');}catch(e){window.prompt('Copie o link do app:',appUrl);}ta.remove();}
+  function shareApp(){if(navigator.share){navigator.share(shareData).catch(function(e){if(!e||e.name!=='AbortError')fallback();});}else fallback();}
+  ['shareAppWelcome','shareAppAbout'].forEach(function(id){var b=document.getElementById(id);if(b)b.addEventListener('click',shareApp);});
+})();
+</script>
 <script>
 (function(){
   var installPrompt=null;

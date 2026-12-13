@@ -865,18 +865,18 @@ renderJourney();
 
 /* ---------- temas da Bíblia ---------- */
 var TEMAS=[
-  { nome:"Gratidão", icon:"❧", sentimentos:["Agradecido","Contrito"] },
-  { nome:"Amor", icon:"♥", sentimentos:["Amargurado ou Crítico","Falta os Amigos","Solitário"] },
-  { nome:"Família", icon:"⌂", sentimentos:["Ausentando-se do Lar","Viajando","Falta os Amigos"] },
-  { nome:"Fé", icon:"✝", sentimentos:["Falta a Fé","Em Dúvidas","Desviado"] },
-  { nome:"Perdão", icon:"❦", sentimentos:["Contrito","Desviado","Amargurado ou Crítico"] },
-  { nome:"Paz", icon:"☮", sentimentos:["Necessitando de Paz","Ansioso","Preocupado","Angustiado"] },
-  { nome:"Esperança", icon:"✦", sentimentos:["Deprimido","Triste","Desencorajado","Vencido"] },
-  { nome:"Oração", icon:"✧", sentimentos:["Contrito","Necessitando de Orientação","Enfrentando Crise"] },
-  { nome:"Encorajamento", icon:"➤", sentimentos:["Cansado","Desencorajado","Em Dificuldades","Vencido"] },
-  { nome:"Cura", icon:"✚", sentimentos:["Enfermo ou na Dor","Deprimido","Angustiado"] },
-  { nome:"Proteção", icon:"⛨", sentimentos:["Necessitando de Proteção","Ameaçado de Infortúnio","Receoso","Enfrentando Crise"] },
-  { nome:"Sabedoria", icon:"❖", sentimentos:["Necessitando de Regras para Viver","Necessitando de Orientação","Tentado","Em Dúvidas"] }
+  { nome:"Gratidão", desc:"Agradeça a Deus em todas as circunstâncias.", icon:"❧", sentimentos:["Agradecido"] },
+  { nome:"Amor", desc:"O amor de Deus cura, perdoa e recomeça.", icon:"♥", sentimentos:["Amargurado ou Crítico","Falta os Amigos"] },
+  { nome:"Família", desc:"Ore pela família e pelos amigos que ama.", icon:"⌂", sentimentos:["Falta os Amigos","Ausentando-se do Lar","Viajando"] },
+  { nome:"Fé", desc:"Confie em Deus mesmo sem ver o caminho.", icon:"✝", sentimentos:["Falta a Fé","Em Dúvidas","Desviado"] },
+  { nome:"Perdão", desc:"Um coração contrito Deus não despreza.", icon:"❦", sentimentos:["Contrito","Amargurado ou Crítico","Tentado"] },
+  { nome:"Paz", desc:"A paz de Deus acalma o coração ansioso.", icon:"☮", sentimentos:["Necessitando de Paz","Ansioso","Preocupado"] },
+  { nome:"Esperança", desc:"Mesmo no dia difícil, há esperança em Deus.", icon:"✦", sentimentos:["Desencorajado","Deprimido","Triste","Vencido","Angustiado"] },
+  { nome:"Oração", desc:"Fale com Deus: ele ouve quem clama.", icon:"✧", sentimentos:["Contrito","Necessitando de Paz"] },
+  { nome:"Coragem", desc:"Não tenha medo: Deus está com você.", icon:"➤", sentimentos:["Receoso","Enfrentando Crise","Tentado"] },
+  { nome:"Descanso", desc:"Venha a Jesus e encontre descanso para a alma.", icon:"✚", sentimentos:["Cansado","Enfermo ou na Dor"] },
+  { nome:"Proteção", desc:"Deus é refúgio e fortaleza em todo perigo.", icon:"⛨", sentimentos:["Necessitando de Proteção","Ameaçado de Infortúnio","Receoso","Enfrentando Crise"] },
+  { nome:"Orientação", desc:"Deus guia os passos de quem o busca.", icon:"❖", sentimentos:["Necessitando de Orientação","Necessitando de Regras para Viver","Em Dificuldades"] }
 ];
 function feelingIndex(name){
   for(var i=0;i<DADOS.length;i++){ if(DADOS[i].name===name) return i; }
@@ -911,6 +911,20 @@ function renderTemas(){
   });
 }
 renderTemas();
+/* A aba temas é alimentada pela planilha; lista local apenas como contingência. */
+(function(){
+  var url='https://docs.google.com/spreadsheets/d/1NlpGYjqG5FBNBVZIw3OQM231YbfKoHSE51eluA9WTxw/gviz/tq?gid=1534622584&tqx=out:json&headers=1';
+  function norm(x){return String(x||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().toLowerCase();}
+  function cell(row,i){var c=row.c&&row.c[i];return c?(c.f!=null?String(c.f).trim():(c.v!=null?String(c.v).trim():'')):'';}
+  fetch(url,{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error('Planilha indisponível');return r.text();}).then(function(raw){
+    var a=raw.indexOf('{'),b=raw.lastIndexOf('}');if(a<0||b<a)throw new Error('Resposta inválida');var data=JSON.parse(raw.slice(a,b+1));if(data.status!=='ok'||!data.table)throw new Error('Dados indisponíveis');
+    var cols=data.table.cols||[];function col(n){return cols.findIndex(function(c){return norm(c.label)===norm(n);});}
+    var ti=col('Tema'),di=col('Descrição'),si=col('Sentimentos'),oi=col('Ordem');if([ti,di,si].some(function(i){return i<0;}))throw new Error('Colunas incompletas');
+    var icons={'gratidao':'❧','fe':'✝','paz':'☮','esperanca':'✦','protecao':'⛨','descanso':'✚','perdao':'❦','orientacao':'❖','familia':'⌂','oracao':'✧','amor':'♥','coragem':'➤'};
+    var list=data.table.rows.map(function(r){var name=cell(r,ti), feelings=cell(r,si).split(',').map(function(x){return x.trim();}).filter(Boolean);return {nome:name,desc:cell(r,di),sentimentos:feelings,icon:icons[norm(name)]||'✦',ordem:parseFloat(cell(r,oi))||999};}).filter(function(x){return x.nome&&x.sentimentos.length;}).sort(function(x,y){return x.ordem-y.ordem;});
+    if(!list.length)throw new Error('Sem temas');TEMAS=list;renderTemas();
+  }).catch(function(){/* mantém a lista local se a planilha estiver fora do ar */});
+})();
 
 /* ---------- oração programada por data (horário de Brasília) ---------- */
 var todayPrayer=null;

@@ -1,0 +1,1210 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#5a3a22" />
+<meta name="description" content="Encontre conforto e reflexão na Palavra de Deus. Leia passagens, explore sentimentos e faça sua pesquisa bíblica." />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Fale com Deus" />
+<meta property="og:description" content="Encontre conforto e reflexão na Palavra de Deus." />
+<meta property="og:image" content="__ZAPIA_SITE_ORIGIN__/_z/og.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="manifest" href="__ZAPIA_SITE_URL__/manifest.webmanifest" />
+<link rel="apple-touch-icon" href="__ZAPIA_SITE_URL__/apple-touch-icon.png" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<link rel="icon" href="data:," />
+<title>Fale com Deus</title>
+<style>
+:root{
+  --paper:#f6ecd4; --paper2:#efdfba; --card:#fdf7e6; --ink:#33200f; --ink-soft:#5f4128;
+  --brown:#5a3a22; --brown-deep:#38220f; --gold:#a87b2d; --gold-soft:#c9a45c; --gold-pale:#e8cf96;
+  --line:#d9c69c; --btn:#6b4226; --btn-ink:#fdf6e3; --shadow:rgba(62,39,22,.22);
+  --verse-bg:#fffaf0; --tabbar:#fdf7e6; --accent:#8a4b1f;
+  --hero-ink:#fff7e0;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --paper:#221610; --paper2:#2c1d12; --card:#312216; --ink:#f2e4c6; --ink-soft:#d6bd94;
+    --brown:#c9a45c; --brown-deep:#150d07; --gold:#cfa856; --gold-soft:#a87b2d; --gold-pale:#8a6a30;
+    --line:#59422a; --btn:#8a5a33; --btn-ink:#fff8e7; --shadow:rgba(0,0,0,.5);
+    --verse-bg:#2b1d12; --tabbar:#2b1d12; --accent:#e0b96a;
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Source Sans 3",system-ui,sans-serif;background:var(--paper);color:var(--ink);
+  background-image:radial-gradient(ellipse at 15% 0%,rgba(168,123,45,.14),transparent 55%),radial-gradient(ellipse at 90% 100%,rgba(90,58,34,.14),transparent 50%);
+  padding-bottom:calc(76px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));}
+button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.25rem}
+.wrap{max-width:1060px;margin:0 auto;padding:0 16px 40px}
+h1,h2,h3{font-family:"Cormorant Garamond",serif}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+
+/* ---------- Capa ---------- */
+.cover{margin:14px -16px 0;position:relative;border-radius:0 0 22px 22px;overflow:hidden;box-shadow:0 10px 30px var(--shadow)}
+@media(min-width:700px){.cover{margin:18px 0 0;border-radius:22px}}
+.cover img{width:100%;height:220px;object-fit:cover;display:block}
+@media(min-width:700px){.cover img{height:260px}}
+.cover .veil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(43,26,10,.18) 0%,rgba(43,26,10,.06) 38%,rgba(43,26,10,.78) 100%);display:flex;flex-direction:column;justify-content:flex-end;align-items:center;text-align:center;padding:26px 20px 30px}
+.cover .cross{font-size:1.5rem;color:var(--gold-pale);line-height:1;text-shadow:0 1px 8px rgba(0,0,0,.5)}
+.cover h1{font-weight:700;font-size:clamp(2.7rem,9vw,4.4rem);margin:.08em 0 .05em;color:var(--hero-ink);letter-spacing:.01em;text-shadow:0 2px 18px rgba(0,0,0,.55)}
+.cover .sub{font-family:"EB Garamond",serif;font-style:italic;font-size:clamp(1.05rem,3.6vw,1.35rem);color:#f7ead0;max-width:560px;margin:0;text-shadow:0 1px 10px rgba(0,0,0,.6)}
+.cover .cta{margin-top:18px;background:var(--gold);border-color:#8a641f;color:#2e1c08;font-size:1.08rem;padding:12px 26px;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+.cover .cta:active{transform:scale(.98)}
+
+/* ---------- Seções ---------- */
+.sec-title{font-size:clamp(1.75rem,5.5vw,2.3rem);font-weight:700;color:var(--brown-deep);margin:38px 0 4px}
+@media (prefers-color-scheme: dark){.sec-title{color:var(--ink)}}
+.sec-sub{color:var(--ink-soft);font-family:"EB Garamond",serif;font-style:italic;font-size:1.08rem;margin:0 0 18px}
+.view{display:none}
+.view.active{display:block;animation:fadein .3s ease}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion: reduce){.view.active{animation:none}}
+
+/* ---------- Versículo do dia ---------- */
+.day-card{margin:18px auto 0;max-width:760px;background:linear-gradient(160deg,var(--verse-bg),var(--paper2));border:1px solid var(--gold-soft);border-radius:16px;padding:24px 24px 20px;box-shadow:0 10px 26px var(--shadow);position:relative;overflow:hidden}
+.day-card::before{content:"✝";position:absolute;right:14px;top:6px;font-size:3.4rem;color:var(--gold);opacity:.14;line-height:1}
+.day-card .label{font-size:.8rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.day-card blockquote{margin:12px 0 8px;font-family:"EB Garamond",serif;font-size:clamp(1.3rem,4.4vw,1.55rem);line-height:1.5}
+.day-card .ref{font-weight:700;color:var(--brown);font-size:1rem}
+.day-card .actions{margin-top:14px;display:flex;gap:8px;flex-wrap:wrap}
+
+/* ---------- Botões ---------- */
+.btn{appearance:none;border:1px solid var(--brown);background:var(--btn);color:var(--btn-ink);border-radius:999px;padding:9px 18px;font:inherit;font-weight:600;cursor:pointer;min-height:44px;display:inline-flex;align-items:center;gap:8px;text-decoration:none}
+.btn.ghost{background:transparent;color:var(--brown);border-color:var(--gold-soft)}
+.btn.gold{background:var(--gold);border-color:#8a641f;color:#2e1c08}
+.btn.small{min-height:40px;padding:6px 14px;font-size:.92rem}
+.btn.big{font-size:1.1rem;padding:13px 28px;min-height:54px}
+.btn:active{transform:scale(.98)}
+.btn[disabled]{cursor:default}
+
+/* ---------- Progresso ---------- */
+.progress-card{margin:22px auto 0;max-width:760px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 22px;box-shadow:0 6px 20px var(--shadow)}
+.progress-card h2{font-size:1.55rem;margin:0 0 2px;color:var(--brown-deep)}
+@media (prefers-color-scheme: dark){.progress-card h2{color:var(--ink)}}
+.progress-card p{margin:0 0 12px;color:var(--ink-soft)}
+.progress-track{height:14px;border-radius:999px;background:var(--paper2);border:1px solid var(--line);overflow:hidden}
+.progress-fill{height:100%;width:0%;border-radius:999px;background:linear-gradient(90deg,var(--gold-soft),var(--gold));transition:width .5s ease}
+.progress-num{font-weight:700;color:var(--brown);margin-top:8px;font-size:.98rem}
+.progress-card .btn{margin-top:12px}
+
+/* ---------- Para você hoje ---------- */
+.today-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;max-width:760px;margin:0 auto}
+@media(max-width:560px){.today-row{grid-template-columns:1fr}}
+.today-card{position:relative;border:none;border-radius:16px;overflow:hidden;padding:0;cursor:pointer;font:inherit;color:#fff7e0;min-height:150px;box-shadow:0 8px 22px var(--shadow);text-align:left;background:linear-gradient(150deg,#7a5230,#4a2f1a)}
+.today-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.today-card .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(43,26,10,.05) 40%,rgba(43,26,10,.82) 100%)}
+.today-card .tname{position:absolute;left:14px;right:14px;bottom:12px;font-family:"Cormorant Garamond",serif;font-weight:700;font-size:1.3rem;line-height:1.15;text-shadow:0 1px 8px rgba(0,0,0,.6)}
+.today-card .tfeel{position:absolute;left:14px;top:10px;font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;background:rgba(43,26,10,.55);padding:4px 9px;border-radius:999px}
+
+/* ---------- Jornada ---------- */
+.journey{margin:0 auto;max-width:760px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:0 6px 20px var(--shadow)}
+.journey h3{font-size:1.6rem;margin:0 0 4px;color:var(--brown-deep)}
+@media (prefers-color-scheme: dark){.journey h3{color:var(--ink)}}
+.journey .jsub{color:var(--ink-soft);margin:0 0 16px}
+.day-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.day-tab{appearance:none;border:1px solid var(--gold-soft);background:transparent;color:var(--brown);border-radius:999px;padding:8px 18px;font:inherit;font-weight:700;cursor:pointer;min-height:44px}
+.day-tab.on{background:var(--gold);border-color:#8a641f;color:#2e1c08}
+.journey .jref{font-family:"Cormorant Garamond",serif;font-weight:700;font-size:1.45rem;color:var(--brown);margin:0 0 8px}
+.journey blockquote{margin:0 0 14px;font-family:"EB Garamond",serif;font-size:1.18rem;line-height:1.6}
+.journey h4{font-family:"Source Sans 3",sans-serif;font-size:.8rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin:16px 0 6px}
+.journey .jtext{margin:0;line-height:1.65;color:var(--ink)}
+.journey .jpray{margin:0;line-height:1.65;font-family:"EB Garamond",serif;font-style:italic;font-size:1.1rem;color:var(--ink)}
+.journey .p-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.journey .jtheme{font-family:"Cormorant Garamond",serif;font-weight:700;font-size:1.75rem;margin:0 0 2px;color:var(--brown-deep)}
+@media (prefers-color-scheme: dark){.journey .jtheme{color:var(--ink)}}
+.journey .jmeta{margin:0 0 6px;font-size:.82rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+.journey .jdesc{margin:0 0 16px;color:var(--ink-soft);font-family:"EB Garamond",serif;font-style:italic;font-size:1.08rem;line-height:1.5}
+
+/* ---------- Painel (pergunte) ---------- */
+.panel{margin:0 auto;max-width:760px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:0 6px 20px var(--shadow)}
+.panel h3{font-size:1.6rem;margin:0 0 4px;color:var(--brown-deep)}
+@media (prefers-color-scheme: dark){.panel h3{color:var(--ink)}}
+.panel p{margin:0 0 14px;color:var(--ink-soft)}
+.field{display:flex;gap:8px;flex-wrap:wrap}
+.field input{flex:1 1 220px;font:inherit;font-size:1.05rem;padding:11px 14px;border-radius:10px;border:1px solid var(--line);background:var(--verse-bg);color:var(--ink);min-height:48px}
+.results{margin-top:14px;display:grid;gap:10px}
+.result{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:var(--verse-bg);cursor:pointer;text-align:left;width:100%;font:inherit;color:var(--ink)}
+.result .rref{font-weight:700;color:var(--brown)}
+.result .rfeel{font-size:.85rem;color:var(--gold);font-weight:700}
+.result p{margin:4px 0 0;font-family:"EB Garamond",serif;font-size:1.05rem;line-height:1.45;color:var(--ink-soft)}
+.hint{font-size:.9rem;color:var(--ink-soft);margin-top:10px}
+.ask-chips{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+.ask-chip{appearance:none;border:1px solid var(--gold-soft);background:var(--verse-bg);color:var(--brown);border-radius:999px;padding:8px 15px;font:inherit;font-weight:600;font-size:.94rem;cursor:pointer;min-height:42px}
+.ask-chip:active{transform:scale(.97)}
+.answer-card{margin-top:18px;border:1px solid var(--gold-soft);border-radius:14px;background:linear-gradient(160deg,var(--verse-bg),var(--paper2));padding:20px;box-shadow:0 6px 18px var(--shadow)}
+.answer-card .a-label{font-size:.78rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.answer-card .a-q{font-family:"EB Garamond",serif;font-style:italic;font-size:1.08rem;color:var(--ink-soft);margin:6px 0 10px}
+.answer-card .a-intro{line-height:1.65;margin:0 0 12px;font-size:1.04rem}
+.answer-card .a-reflect{line-height:1.65;margin:0 0 12px;font-size:1.04rem}
+.answer-card .a-reflect p{margin:0 0 10px}
+.answer-card .a-prayer{font-family:"EB Garamond",serif;font-style:italic;font-size:1.12rem;line-height:1.6;margin:0 0 14px}
+.answer-card h4{font-family:"Source Sans 3",sans-serif;font-size:.8rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin:16px 0 8px}
+.a-passage{display:block;width:100%;text-align:left;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:0 0 10px;cursor:pointer}
+.a-passage .rref{font-weight:700;color:var(--brown)}
+.a-passage .rfeel{font-size:.85rem;color:var(--gold);font-weight:700}
+.a-passage p{margin:4px 0 0;font-family:"EB Garamond",serif;font-size:1.05rem;line-height:1.5;color:var(--ink-soft)}
+.a-passage .a-read{font-size:.88rem;font-weight:700;color:var(--accent)}
+.ai-wait{display:flex;align-items:center;gap:10px;color:var(--ink-soft);font-family:"EB Garamond",serif;font-style:italic;font-size:1.05rem;margin:0 0 12px}
+.ai-wait .spin{flex:none;width:20px;height:20px;border-radius:50%;border:3px solid var(--gold-pale);border-top-color:var(--gold);animation:aispin .9s linear infinite}
+@keyframes aispin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion: reduce){.ai-wait .spin{animation:none}}
+.a-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.crisis-card{border-color:#b3552e}
+.crisis-card .a-intro{font-size:1.08rem}
+.crisis-card .a-help{font-weight:700;color:var(--brown);line-height:1.6;margin:0 0 12px}
+
+/* ---------- Cartões de sentimento ---------- */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px}
+@media(min-width:700px){.grid{grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px}}
+.card{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--card);cursor:pointer;padding:0;text-align:left;font:inherit;color:var(--ink);box-shadow:0 5px 16px var(--shadow);display:flex;flex-direction:column;transition:transform .18s ease,box-shadow .18s ease}
+@media (hover:hover){.card:hover{transform:translateY(-3px);box-shadow:0 12px 26px var(--shadow)}}
+@media (prefers-reduced-motion: reduce){.card{transition:none}.card:hover{transform:none}}
+.card .imgbox{position:relative;aspect-ratio:4/3;background:linear-gradient(150deg,#7a5230,#4a2f1a);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.card img{width:100%;height:100%;object-fit:cover;display:block;position:absolute;inset:0}
+.card .imgbox .fallback{font-size:2.4rem;color:#e9d9ae}
+.card .read-badge{position:absolute;top:10px;right:10px;z-index:2;background:var(--gold);color:#2e1c08;font-size:.74rem;font-weight:700;padding:4px 10px;border-radius:999px;box-shadow:0 2px 8px rgba(0,0,0,.3)}
+.card .name{padding:14px 15px 4px;font-family:"Cormorant Garamond",serif;font-weight:700;font-size:1.35rem;line-height:1.15}
+.card .count{padding:0 15px 14px;font-size:.88rem;color:var(--gold);font-weight:700}
+.empty-msg{text-align:center;color:var(--ink-soft);padding:26px;font-family:"EB Garamond",serif;font-style:italic;font-size:1.1rem}
+
+/* ---------- Temas ---------- */
+.themes{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px}
+@media(min-width:700px){.themes{grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px}}
+.theme-card{border:1px solid var(--gold-soft);border-radius:16px;background:linear-gradient(160deg,var(--card),var(--paper2));padding:20px 18px;cursor:pointer;text-align:left;font:inherit;color:var(--ink);box-shadow:0 5px 16px var(--shadow);transition:transform .18s ease}
+@media (hover:hover){.theme-card:hover{transform:translateY(-3px)}}
+@media (prefers-reduced-motion: reduce){.theme-card{transition:none}.theme-card:hover{transform:none}}
+.theme-card .ticon{font-size:1.7rem;color:var(--gold);line-height:1}
+.theme-card .tname{font-family:"Cormorant Garamond",serif;font-weight:700;font-size:1.5rem;margin:8px 0 2px;color:var(--brown-deep)}
+@media (prefers-color-scheme: dark){.theme-card .tname{color:var(--ink)}}
+.theme-card .tcount{font-size:.88rem;color:var(--gold);font-weight:700}
+.theme-feelings{margin-top:22px}
+.chip-row{display:flex;gap:10px;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--gold-soft);background:var(--card);color:var(--brown);border-radius:999px;padding:10px 18px;font:inherit;font-weight:600;cursor:pointer;min-height:46px;box-shadow:0 3px 10px var(--shadow)}
+.chip:active{transform:scale(.97)}
+
+/* ---------- Oração ---------- */
+.prayer-card{margin:0 auto;max-width:760px;background:linear-gradient(160deg,var(--verse-bg),var(--paper2));border:1px solid var(--gold-soft);border-radius:16px;padding:26px 24px;box-shadow:0 10px 26px var(--shadow)}
+.prayer-card .label{font-size:.8rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.prayer-card .ptitle{font-family:"Cormorant Garamond",serif;font-weight:700;font-size:1.7rem;margin:8px 0 10px;color:var(--brown-deep)}
+@media (prefers-color-scheme: dark){.prayer-card .ptitle{color:var(--ink)}}
+.prayer-card .ptext{font-family:"EB Garamond",serif;font-size:1.25rem;line-height:1.65;margin:0}
+.prayer-card .pref{margin-top:14px;color:var(--ink-soft);font-size:.98rem}
+.prayer-card .pref button{background:none;border:none;color:var(--brown);font:inherit;font-weight:700;text-decoration:underline;cursor:pointer;padding:0;min-height:0}
+.prayer-card .actions{margin-top:16px;display:flex;gap:8px;flex-wrap:wrap}
+.prayer-note{max-width:760px;margin:18px auto 0;color:var(--ink-soft);line-height:1.6;text-align:center;font-family:"EB Garamond",serif;font-style:italic;font-size:1.05rem}
+
+/* ---------- Links / sobre ---------- */
+.links{margin:40px auto 0;max-width:760px;text-align:center}
+.links h2{font-size:1.9rem;margin:0 0 6px;color:var(--brown-deep)}
+@media (prefers-color-scheme: dark){.links h2{color:var(--ink)}}
+.links p{color:var(--ink-soft);margin:0 0 16px}
+.link-row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.about{margin:28px auto 0;max-width:760px;color:var(--ink-soft);font-size:.95rem;line-height:1.6;border-top:1px solid var(--line);padding-top:20px}
+.about h2{color:var(--brown-deep);font-size:1.55rem;margin:0 0 6px}
+@media (prefers-color-scheme: dark){.about h2{color:var(--ink)}}
+footer{text-align:center;color:var(--ink-soft);font-size:.9rem;margin-top:40px;font-family:"EB Garamond",serif;font-style:italic}
+
+/* ---------- Detalhe ---------- */
+#detail{display:none}
+#detail.open{display:block}
+.detail-head{position:sticky;top:0;z-index:5;background:var(--paper);padding:14px 0 10px;border-bottom:1px solid var(--line)}
+.detail-head .row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.detail-head h2{font-size:clamp(1.7rem,5.5vw,2.4rem);margin:0;flex:1;color:var(--brown-deep)}
+@media (prefers-color-scheme: dark){.detail-head h2{color:var(--ink)}}
+.detail-banner{margin:18px 0 4px;border-radius:16px;overflow:hidden;border:1px solid var(--line);position:relative;background:linear-gradient(150deg,#7a5230,#4a2f1a);min-height:120px;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 22px var(--shadow)}
+.detail-banner img{width:100%;max-height:340px;object-fit:cover;display:block}
+.detail-banner .fallback{font-size:3rem;color:#e9d9ae;padding:40px}
+.detail-sub{text-align:center;font-family:"EB Garamond",serif;font-style:italic;color:var(--ink-soft);font-size:1.12rem;margin:14px 0 4px}
+.passage{background:var(--verse-bg);border:1px solid var(--line);border-radius:16px;padding:22px;margin:16px 0;box-shadow:0 4px 14px var(--shadow)}
+.passage h3{font-size:1.55rem;margin:0 0 10px;color:var(--brown);border-bottom:1px solid var(--line);padding-bottom:8px}
+.passage .txt{font-family:"EB Garamond",serif;line-height:1.65;white-space:pre-wrap}
+.passage .p-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.nav-row{display:flex;justify-content:space-between;gap:10px;margin:20px 0;flex-wrap:wrap}
+.font-ctrl{display:inline-flex;gap:6px;align-items:center}
+
+/* ---------- Barra de abas ---------- */
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--tabbar);border-top:1px solid var(--gold-soft);box-shadow:0 -4px 18px var(--shadow);padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+.tabbar .tabs{max-width:640px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr)}
+.tab{appearance:none;background:none;border:none;font:inherit;cursor:pointer;color:var(--ink-soft);display:flex;flex-direction:column;align-items:center;gap:2px;padding:9px 4px 7px;font-size:.78rem;font-weight:600;min-height:56px}
+.tab svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tab.on{color:var(--accent)}
+.tab.on svg{stroke:var(--gold)}
+body.detail-open .tabbar{display:none}
+body.detail-open{padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+
+.toast{position:fixed;left:50%;transform:translateX(-50%) translateY(20px);bottom:calc(76px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 14px);background:var(--brown-deep);color:#fdf6e3;padding:12px 20px;border-radius:999px;font-weight:600;opacity:0;pointer-events:none;transition:.25s;z-index:60;max-width:92vw;text-align:center}
+body.detail-open .toast{bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 18px)}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+.cover-art{height:210px;background:radial-gradient(ellipse at 70% 20%,#f2d493,#9a6d36 45%,#392716 100%);display:flex;align-items:center;justify-content:center;color:#f6e6bd;font-size:5rem;text-shadow:0 3px 18px #21160c}
+@media(min-width:700px){.cover-art{height:250px}}
+.welcome-cover{position:fixed;inset:0;z-index:999;background:radial-gradient(ellipse at 50% 24%,#98703d,#38220f 72%);color:#fff7e0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;transition:opacity .45s ease,visibility .45s ease}
+.welcome-cover.closed{opacity:0;visibility:hidden;pointer-events:none}
+.welcome-cover .welcome-mark{font-size:2.2rem;color:#e8cf96}
+.welcome-cover h1{font-size:clamp(2.6rem,9vw,4rem);margin:.2em 0}
+.welcome-cover p{font:italic 1.2rem Georgia,serif;max-width:32rem}
+</style>
+</head>
+<body><div id="welcomeCover" class="welcome-cover"><div class="welcome-mark">✝</div><h1>Fale com Deus</h1><p>Encontre na Palavra uma resposta para o seu coração.</p><button class="btn gold big" id="welcomeEnter" type="button">Entrar no app</button></div>
+<div class="wrap">
+
+  <!-- ===== INÍCIO ===== -->
+  <div id="home">
+    <section class="view active" id="view-inicio">
+      <header class="cover">
+        <div class="cover-art" role="img" aria-label="Ilustração simbólica de uma Bíblia aberta">✝</div>
+        <div class="veil">
+          <div class="cross" aria-hidden="true">✝</div>
+          <h1>Fale com Deus</h1>
+          <p class="sub">Encontre na Palavra de Deus uma resposta para o que o seu coração está sentindo hoje.</p>
+          <button class="btn cta" id="coverCta" type="button">O que você está sentindo?</button>
+        </div>
+      </header>
+
+      <section class="day-card" aria-label="Versículo do dia">
+        <div class="label">Versículo do dia</div>
+        <blockquote id="dayText"></blockquote>
+        <div class="ref" id="dayRef"></div>
+        <div class="actions">
+          <button class="btn small ghost" id="dayCopy" type="button">Copiar versículo</button>
+          <button class="btn small" id="dayOpen" type="button">Ler no contexto</button>
+          <button class="btn small ghost" id="dayNew" type="button">Outro versículo</button>
+        </div>
+      </section>
+
+      <section class="progress-card" aria-label="Seu progresso de leitura">
+        <h2>Sua leitura</h2>
+        <p id="progressText">Você ainda não leu nenhuma passagem nesta visita. Escolha um sentimento e comece agora.</p>
+        <div class="progress-track" role="progressbar" aria-label="Passagens lidas" aria-valuemin="0" aria-valuemax="90" aria-valuenow="0" id="progressBar"><div class="progress-fill" id="progressFill"></div></div>
+        <div class="progress-num" id="progressNum">0 de 90 passagens lidas</div>
+        <button class="btn gold big" id="continueBtn" type="button" hidden>Continuar lendo</button>
+      </section>
+
+      <h2 class="sec-title" style="text-align:center">Para você hoje</h2>
+      <p class="sec-sub" style="text-align:center">Sugestões de leitura para hoje.</p>
+      <div class="today-row" id="todayRow"></div>
+      <p style="text-align:center;margin:14px 0"><button class="btn small ghost" id="todayNew" type="button">Mostrar outras sugestões</button></p>
+
+<section class="about">
+        <h2>Sobre este app</h2>
+        <p>O <strong>Fale com Deus</strong> reúne <span id="aboutFeelings">28</span> sentimentos e <span id="aboutPassages">90</span> passagens bíblicas. Ao tocar em um sentimento, você encontra em “Seu direcionamento está aqui” as passagens escolhidas para aquele momento, com o texto completo.</p>
+        <p>A busca pesquisa somente as passagens incluídas no app; não é IA e não salva suas perguntas. Este app é um auxílio de leitura e reflexão. Em momentos de sofrimento intenso, procure também o apoio de pessoas de confiança, da sua comunidade de fé e de profissionais de saúde.</p>
+      </section>
+
+      <footer>“Lâmpada para os meus pés é a tua palavra, e luz para o meu caminho.” — Salmo 119:105</footer>
+    </section>
+
+    <!-- ===== SENTIMENTOS ===== -->
+    <section class="view" id="view-sentimentos">
+      <h2 class="question sec-title" style="text-align:center;margin-top:26px">O que você está sentindo?</h2>
+      <p class="sec-sub" style="text-align:center">Toque em um sentimento e receba o direcionamento da Palavra.</p>
+      <div class="field" style="max-width:760px;margin:0 auto 20px">
+        <input id="searchInput" type="search" placeholder="Buscar sentimento ou palavra… ex.: medo, paz, cansaço" aria-label="Buscar sentimento ou palavra" />
+      </div>
+      <div class="results" id="searchResults" style="max-width:760px;margin:0 auto 18px"></div>
+      <div class="grid" id="grid"></div>
+      <p class="empty-msg" id="emptyMsg" hidden>Nenhum sentimento encontrado com essa busca. Tente outra palavra.</p>
+    </section>
+
+    <!-- ===== TEMAS ===== -->
+    <section class="view" id="view-temas">
+      <h2 class="sec-title" style="text-align:center;margin-top:26px">Explorar a Palavra</h2>
+      <p class="sec-sub" style="text-align:center">Escolha um assunto, sentimento ou leitura guiada.</p>
+      <div class="themes" id="themesGrid"></div>
+      <h2 class="sec-title" style="text-align:center">Jornada de 3 dias</h2>
+      <p class="sec-sub" style="text-align:center">Um caminho curto de leitura, reflexão e oração — um dia de cada vez. A cada 3 dias, uma jornada nova começa sozinha, com outro tema.</p>
+      <section class="journey" aria-label="Jornada de 3 dias">
+        <p class="jmeta" id="journeyMeta"></p>
+        <h3 class="jtheme" id="journeyTheme"></h3>
+        <p class="jdesc" id="journeyDesc"></p>
+        <div class="day-tabs" id="journeyTabs" role="tablist" aria-label="Dias da jornada"></div>
+        <p class="jref" id="journeyRef"></p>
+        <blockquote id="journeyText"></blockquote>
+        <h4>Para refletir</h4>
+        <p class="jtext" id="journeyReflect"></p>
+        <h4>Oração</h4>
+        <p class="jpray" id="journeyPrayer"></p>
+        <div class="p-actions">
+          <button class="btn small" id="journeyOpen" type="button">Ler a passagem completa</button>
+          <button class="btn small ghost" id="journeyShare" type="button">Compartilhar no WhatsApp</button>
+        </div>
+      </section>
+
+      <h2 class="sec-title" style="text-align:center">Pesquisar na Palavra</h2>
+      <p class="sec-sub" style="text-align:center">Encontre passagens relacionadas a uma palavra ou pergunta.</p>
+      <section class="panel" aria-label="Pesquisar na Palavra">
+        <p>Pesquise por uma palavra ou faça uma pergunta. O app procura correspondências nas passagens incorporadas e sugere uma reflexão preparada; não é uma IA conectada.</p>
+        <div class="ask-chips" aria-label="Perguntas frequentes">
+          <button class="ask-chip" type="button" data-q="Como vencer o medo?">Como vencer o medo?</button>
+          <button class="ask-chip" type="button" data-q="Estou muito ansioso, o que a Bíblia diz?">Estou muito ansioso</button>
+          <button class="ask-chip" type="button" data-q="O que a Bíblia diz sobre perdão?">O que a Bíblia diz sobre perdão?</button>
+          <button class="ask-chip" type="button" data-q="Preciso de paz no coração">Preciso de paz no coração</button>
+        </div>
+        <div class="field">
+          <input id="askInput" type="search" placeholder="Ex.: como vencer o medo? o que a Bíblia diz sobre perdão?" aria-label="Sua pergunta" />
+          <button class="btn gold" id="askBtn" type="button">Receber resposta</button>
+        </div>
+        <p class="hint">Esta versão pesquisa somente as passagens incorporadas. Não envia nem salva sua pergunta e não usa IA generativa.</p>
+        <div id="askAnswer" aria-live="polite"></div>
+      </section>
+
+      <section class="links" aria-label="Ler a Bíblia grátis">
+        <h2>Ler a Bíblia grátis</h2>
+        <p>Leia a Bíblia completa, sem pagar nada, ou continue lendo aqui mesmo pelas passagens dos sentimentos.</p>
+        <div class="link-row">
+          <a class="btn" href="https://www.bible.com/pt" target="_blank" rel="noopener">YouVersion (Bible.com) — ler agora</a>
+        </div>
+      </section>
+
+      <div class="theme-feelings" id="themeFeelings" hidden>
+        <h3 class="sec-title" style="font-size:1.6rem" id="themeFeelingsTitle"></h3>
+        <p class="sec-sub" id="themeFeelingsSub"></p>
+        <div class="chip-row" id="themeChips"></div>
+      </div>
+    </section>
+
+    <!-- ===== ORAÇÃO ===== -->
+    <section class="view" id="view-oracao">
+      <h2 class="sec-title" style="text-align:center;margin-top:26px">Oração do Dia</h2>
+      <p class="sec-sub" style="text-align:center">Uma oração curta para acompanhar a sua leitura de hoje.</p>
+      <section class="prayer-card" aria-label="Oração do dia">
+        <div class="label">Oração do dia</div>
+        <h3 class="ptitle" id="prayerTitle"></h3>
+        <p class="ptext" id="prayerText"></p>
+        <p class="pref">Inspirada em <button type="button" id="prayerRefBtn"></button></p>
+        <div class="actions">
+          <button class="btn small ghost" id="prayerCopy" type="button">Copiar oração</button>
+          <button class="btn small" id="prayerShare" type="button">Compartilhar no WhatsApp</button>
+        </div>
+      </section>
+      <p class="prayer-note">Reserve um minuto de silêncio, leia a oração devagar e converse com Deus com as suas próprias palavras.</p>
+    </section>
+  </div>
+
+  <!-- ===== DETALHE: SEU DIRECIONAMENTO ===== -->
+  <div id="detail" aria-live="polite">
+    <div class="detail-head">
+      <div class="row">
+        <button class="btn small" id="backBtn" type="button">← Voltar</button>
+        <h2 id="detailTitle"></h2>
+        <span class="font-ctrl" aria-label="Tamanho da letra">
+          <button class="btn small ghost" id="fontDown" type="button" aria-label="Diminuir letra">A−</button>
+          <button class="btn small ghost" id="fontUp" type="button" aria-label="Aumentar letra">A+</button>
+        </span>
+      </div>
+    </div>
+    <div class="detail-banner" id="detailBanner"></div>
+    <p class="detail-sub">Seu direcionamento está aqui — leia com calma, uma passagem de cada vez.</p>
+    <div class="nav-row">
+      <button class="btn ghost" id="prevBtn" type="button">← Passagem anterior</button>
+      <span id="pageInfo" style="align-self:center;font-weight:700;color:var(--gold)"></span>
+      <button class="btn ghost" id="nextBtn" type="button">Próxima passagem →</button>
+    </div>
+    <div id="passages"></div>
+    <div class="nav-row">
+      <button class="btn ghost" id="prevBtn2" type="button">← Passagem anterior</button>
+      <button class="btn" id="backBtn2" type="button">Voltar aos sentimentos</button>
+      <button class="btn ghost" id="nextBtn2" type="button">Próxima passagem →</button>
+    </div>
+  </div>
+
+</div>
+
+<!-- ===== BARRA DE ABAS ===== -->
+<nav class="tabbar" aria-label="Navegação principal">
+  <div class="tabs">
+    <button class="tab on" type="button" data-view="inicio" aria-label="Início">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path d="M9.5 19.5v-5h5v5"/></svg>
+      Início
+    </button>
+    <button class="tab" type="button" data-view="sentimentos" aria-label="Sentimentos">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5S4 15.4 4 9.6C4 6.6 6.2 4.5 8.7 4.5c1.4 0 2.6.7 3.3 1.7.7-1 1.9-1.7 3.3-1.7 2.5 0 4.7 2.1 4.7 5.1 0 5.8-8 10.9-8 10.9Z"/></svg>
+      Sentimentos
+    </button>
+    <button class="tab" type="button" data-view="temas" aria-label="Explorar">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5Z"/><path d="M5 19.5A1.5 1.5 0 0 1 6.5 18H19v3H6.5A1.5 1.5 0 0 1 5 19.5Z"/><path d="M12 7v6M9 10h6"/></svg>
+      Explorar
+    </button>
+    <button class="tab" type="button" data-view="oracao" aria-label="Oração">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v4M9.5 5h5"/><path d="M7 21c-1.8-2.2-3-4.8-3-7.5C4 9 7.6 6 12 6s8 3 8 7.5c0 2.7-1.2 5.3-3 7.5"/><path d="M7 21h10"/></svg>
+      Oração
+    </button>
+  </div>
+</nav>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+/* ============================================================
+   IMAGENS — para trocar a imagem de um sentimento, basta
+   substituir o endereço (arquivo) ao lado do nome dele aqui.
+   ============================================================ */
+var IMAGENS = {};
+
+var DADOS = [{"name":"Agradecido","passages":[{"ref":"Hebreus 13: 15","text":"15 Por meio de Jesus, portanto, ofereçamos continuamente a Deus um sacrifício de louvor, que é fruto de lábios que confessam o seu nome."},{"ref":"I Tessalonissenses 5:18","text":"18 Deem graças em todas as circunstâncias, pois esta é a vontade de Deus para vocês em Cristo Jesus."},{"ref":"Salmo 100","text":"1 Aclamem o Senhor todos os habitantes da terra!  2 Prestem culto ao Senhor com alegria; entrem na sua presença com cânticos alegres.  3Reconheçam que o Senhor é o nosso Deus. Ele nos fez e somos dele: somos o seu povo, e rebanho do seu pastoreio.  4Entrem por suas portas com ações de graças e em seus átrios com louvor; deem-lhe graças e bendigam o seu nome.  5Pois o Senhor é bom e o seu amor leal é eterno; a sua fidelidade permanece por todas as gerações."}]},{"name":"Amargurado ou Crítico","passages":[{"ref":"1 CORINTIOS 13","text":"1 Ainda que eu fale as línguas dos homens e dos anjos, se não tiver amor, serei como o sino que ressoa ou como o prato que retine.\n2 Ainda que eu tenha o dom de profecia, saiba todos os mistérios e todo o conhecimento e tenha uma fé capaz de mover montanhas, se não tiver amor, nada serei.\n3 Ainda que eu dê aos pobres tudo o que possuo e entregue o meu corpo para ser queimado, se não tiver amor, nada disso me valerá.\n4 O amor é paciente, o amor é bondoso. Não inveja, não se vangloria, não se orgulha.\n5 Não maltrata, não procura seus interesses, não se ira facilmente, não guarda rancor.\n6 O amor não se alegra com a injustiça, mas se alegra com a verdade.\n7 Tudo sofre, tudo crê, tudo espera, tudo suporta.\n8 O amor nunca perece; mas as profecias desaparecerão, as línguas cessarão, o conhecimento passará.\n9 Pois em parte conhecemos e em parte profetizamos;\n10 quando, porém, vier o que é perfeito, o que é imperfeito desaparecerá.\n11 Quando eu era menino, falava como menino, pensava como menino e raciocinava como menino. Quando me tornei homem, deixei para trás as coisas de menino.\n12 Agora, pois, vemos apenas um reflexo obscuro, como em espelho; mas, então, veremos face a face. Agora conheço em parte; então, conhecerei plenamente, da mesma forma com que sou plenamente conhecido.\n13 Assim, permanecem agora estes três: a fé, a esperança e o amor. O maior deles, porém, é o amor."}]},{"name":"Ameaçado de Infortúnio","passages":[{"ref":"Lucas 8:22-25","text":"22 Certo dia Jesus disse aos seus discípulos: \"Vamos para o outro lado do lago\". Eles entraram num barco e partiram.\n23 Enquanto navegavam, ele adormeceu. Abateu-se sobre o lago um forte vendaval, de modo que o barco estava sendo inundado, e eles corriam grande perigo.\n24 Os discípulos foram acordá-lo, clamando: \"Mestre, Mestre, vamos morrer!\"\n25 Ele se levantou e repreendeu o vento e a violência das águas; tudo se acalmou e ficou tranquilo. \"Onde está a sua fé?\", perguntou ele aos seus discípulos.\nAmedrontados e admirados, eles perguntaram uns aos outros: \"Quem é este que até aos ventos e às águas dá ordens, e eles lhe obedecem?\""},{"ref":"Salmo 118:5;6","text":"5 Na minha angústia clamei ao Senhor; e o Senhor me respondeu, dando-me ampla liberdade.\n6 O Senhor está comigo, não temerei. O que me podem fazer os homens?"},{"ref":"Salmo 91","text":"1 Aquele que habita no abrigo do Altíssimo e descansa à sombra do Todo-poderoso\n2 pode dizer ao Senhor:\"Tu és o meu refúgio e a minha fortaleza, o meu Deus, em quem confio\".\n3 Ele o livrará do laço do caçador e do veneno mortal.\n4 Ele o cobrirá com as suas penas, e sob as suas asas você encontrará refúgio; a fidelidade dele será o seu escudo protetor.\n5 Você não temerá o pavor da noite nem a flecha que voa de dia, \n6 nem a peste que se move sorrateira nas trevas, nem a praga que devasta ao meio-dia.\n7 Mil poderão cair ao seu lado; dez mil, à sua direita, mas nada o atingirá.\n8 Você simplesmente olhará, e verá o castigo dos ímpios. \n9 Se você fizer do Altíssimo o seu abrigo, do Senhor o seu refúgio,\n10 nenhum mal o atingirá, desgraça alguma chegará à sua tenda.\n11 Porque a seus anjos ele dará ordens a seu respeito, para que o protejam em todos os seus caminhos;\n12 com as mãos eles o segurarão, para que você não tropece em alguma pedra.\n13 Você pisará o leão e a cobra; pisoteará o leão forte e a serpente.\n14 \"Porque ele me ama, eu o resgatarei; eu o protegerei, pois conhece o meu nome.\n15 Ele clamará a mim, e eu lhe darei resposta, e na adversidade estarei com ele; vou livrá-lo e cobri-lo de honra.\n16 Vida longa eu lhe darei, e lhe mostrarei a minha salvação.\""}]},{"name":"Angustiado","passages":[{"ref":"1 Tessalonicenses 4: 13-18","text":"13 Irmãos, não queremos que vocês sejam ignorantes quanto aos que dormem, para que não se entristeçam como os outros que não têm esperança.\n14 Se cremos que Jesus morreu e ressurgiu, cremos também que Deus trará, mediante Jesus e com ele, aqueles que nele dormiram.\n15 Dizemos a vocês, pela palavra do Senhor, que nós, os que estivermos vivos, os que ficarmos até a vinda do Senhor, certamente não precederemos os que dormem.\n16 Pois, dada a ordem, com a voz do arcanjo e o ressoar da trombeta de Deus, o próprio Senhor descerá dos céus, e os mortos em Cristo ressuscitarão primeiro.\n17 Depois nós, os que estivermos vivos, seremos arrebatados com eles nas nuvens, para o encontro com o Senhor nos ares. E assim estaremos com o Senhor para sempre.\n18 Consolem-se uns aos outros com essas palavras."},{"ref":"2 Corintios 1:3, 4","text":"3 Bendito seja o Deus e Pai de nosso Senhor Jesus Cristo, Pai das misericórdias e Deus de toda consolação,\n4 que nos consola em todas as nossas tribulações, para que, com a consolação que recebemos de Deus, possamos consolar os que estão passando por tribulações."},{"ref":"João 14","text":"Jesus conforta os discípulos\n1 \"Não se perturbe o coração de vocês. Creiam em Deus; creiam também em mim.\n2 Na casa de meu Pai há muitos aposentos; se não fosse assim, eu teria dito a vocês. Vou preparar lugar para vocês.\n3 E, quando eu for e preparar lugar, voltarei e os levarei para mim, para que vocês estejam onde eu estiver.\n4 Vocês conhecem o caminho para onde vou\".\nJesus é o caminho para o Pai\n5 Disse-lhe Tomé: \"Senhor, não sabemos para onde vais; como então podemos saber o caminho?\"\n6 Respondeu Jesus: \"Eu sou o caminho, a verdade e a vida. Ninguém vem ao Pai, a não ser por mim.\n7 Se vocês realmente me conhecessem, conheceriam também o meu Pai. Já agora vocês o conhecem e o têm visto\".\n8 Disse Filipe: \"Senhor, mostra-nos o Pai, e isso nos basta\".\n9 Jesus respondeu: \"Você não me conhece, Filipe, mesmo depois de eu ter estado com vocês durante tanto tempo? Quem me vê, vê o Pai. Como você pode dizer: 'Mostra-nos o Pai'?\n10 Você não crê que eu estou no Pai e que o Pai está em mim? As palavras que eu digo não são apenas minhas. Ao contrário, o Pai, que vive em mim, está realizando a sua obra.\n11 Creiam em mim quando digo que estou no Pai e que o Pai está em mim; ou pelo menos creiam por causa das mesmas obras.\n12 Digo a verdade: Aquele que crê em mim fará também as obras que tenho realizado. Fará coisas ainda maiores do que estas, porque eu estou indo para o Pai.\n13 E eu farei o que vocês pedirem em meu nome, para que o Pai seja glorificado no Filho.\n14 O que vocês pedirem em meu nome, eu farei.\nJesus promete o Espírito Santo\n15 \"Se vocês me amam, obedecerão aos meus mandamentos.\n16 E eu pedirei ao Pai, e ele dará a vocês outro Conselheiro para estar com vocês para sempre,\n17 O Espírito da verdade. O mundo não pode recebê-lo, porque não o vê nem o conhece. Mas vocês o conhecem, pois ele vive com vocês e estará em vocês.\n18 Não os deixarei órfãos; voltarei para vocês.\n19 Dentro de pouco tempo o mundo não me verá mais; vocês, porém, me verão. Porque eu vivo, vocês também viverão.\n20 Naquele dia, compreenderão que estou em meu Pai, vocês em mim, e eu em vocês.\n21 Quem tem os meus mandamentos e lhes obedece, esse é o que me ama. Aquele que me ama será amado por meu Pai, e eu também o amarei e me revelarei a ele\".\n22 Disse então Judas (não o Iscariotes): \"Senhor, mas por que te revelarás a nós e não ao mundo?\"\n23 Respondeu Jesus: \"Se alguém me ama, obedecerá à minha palavra. Meu Pai o amará, nós viremos a ele e faremos morada nele.\n24 Aquele que não me ama não obedece às minhas palavras. Estas palavras que vocês estão ouvindo não são minhas; são de meu Pai que me enviou.\n25 \"Tudo isso tenho dito enquanto ainda estou com vocês.\n26 Mas o Conselheiro, o Espírito Santo, que o Pai enviará em meu nome, ensinará a vocês todas as coisas e fará vocês lembrarem tudo o que eu disse.\n27 Deixo a paz a vocês; a minha paz dou a vocês. Não a dou como o mundo a dá. Não se perturbe o seu coração, nem tenham medo.\n28 \"Vocês me ouviram dizer: Vou, mas volto para vocês. Se vocês me amassem, ficariam contentes porque vou para o Pai, pois o Pai é maior do que eu.\n29 Isso eu digo agora, antes que aconteça, para que, quando acontecer, vocês creiam.\n30 Já não falarei muito, pois o príncipe deste mundo está vindo. Ele não tem nenhum direito sobre mim.\n31 Todavia é preciso que o mundo saiba que eu amo o Pai e que faço o que meu Pai me ordenou. Levantem-se, vamo-nos daqui!"},{"ref":"Mateus 5: 4","text":"4 Bem-aventurados os que choram, pois serão consolados"},{"ref":"Salmo 51","text":"1 Tem misericórdia de mim, ó Deus, por teu amor; por tua grande compaixão apaga as minhas transgressões.\n2 Lava-me de toda a minha culpa e purifica-me do meu pecado.\n3 Pois eu mesmo reconheço as minhas transgressões, e o meu pecado sempre me persegue.\n4 Contra ti, só contra ti, pequei e fiz o que tu reprovas, de modo que justa é a tua sentença e tens razão em condenar-me.\n5 Sei que sou pecador desde que nasci; sim, desde que me concebeu minha mãe.\n6 Sei que desejas a verdade no íntimo; e no coração me ensinas a sabedoria.\n7 Purifica-me com hissopo, e ficarei puro; lava-me, e mais branco do que a neve serei.\n8 Faze-me ouvir de novo júbilo e alegria, e os ossos que esmagaste exultarão.\n9 Esconde o rosto dos meus pecados e apaga todas as minhas iniquidades.\n10 Cria em mim um coração puro, ó Deus,e renova dentro de mim um espírito estável.\n11 Não me expulses da tua presença nem tires de mim o teu Santo Espírito.\n12 Devolve-me a alegria da tua salvação e sustenta-me com um espírito pronto a obedecer.\n13 Então ensinarei os teus caminhos aos transgressores, para que os pecadores se voltem para ti.\n14 Livra-me da culpa dos crimes de sangue, ó Deus, Deus da minha salvação! E a minha língua aclamará a tua justiça.\n15 Ó Senhor, dá palavras aos meus lábios, e a minha boca anunciará o teu louvor.\n16 Não te deleitas em sacrifícios nem te agradas em holocaustos, senão eu os traria.\n17 Os sacrifícios que agradam a Deus são um espírito quebrantado; um coração quebrantado e contrito, ó Deus, não desprezarás.\n18 Por tua boa vontade faze Sião prosperar; ergue os muros de Jerusalém. \n19 Então te agradarás dos sacrifícios sinceros, das ofertas queimadas e dos holocaustos; e novilhos serão oferecidos sobre o teu altar."}]},{"name":"Ansioso","passages":[{"ref":"1 Pedro 5:6, 7","text":"6 Portanto, humilhem-se debaixo da poderosa mão de Deus, para que ele os exalte no tempo devido.\n7 Lancem sobre ele toda a sua ansiedade, porque ele tem cuidado de vocês."},{"ref":"Filipensses 4: 6","text":"6 Não andem ansiosos por coisa alguma, mas em tudo, pela oração e súplicas, e com ação de graças, apresentem seus pedidos a Deus."},{"ref":"Mateus 6: 19-34","text":"19 \"Não acumulem para vocês tesouros na terra, onde a traça e a ferrugem destroem e onde os ladrões arrombam e furtam.\n20 Mas acumulem para vocês tesouros nos céus, onde a traça e a ferrugem não destroem e onde os ladrões não arrombam nem furtam.\n21 Pois onde estiver o seu tesouro, aí também estará o seu coração.\n22 \"Os olhos são a candeia do corpo. Se os seus olhos forem bons, todo o seu corpo será cheio de luz.\n23 Mas, se os seus olhos forem maus, todo o seu corpo será cheio de trevas. Portanto, se a luz que está dentro de você são trevas, que tremendas trevas são!\n24 \"Ninguém pode servir a dois senhores; pois odiará um e amará o outro, ou se dedicará a um e desprezará o outro. Vocês não podem servir a Deus e ao Dinheiro.\nNão se preocupem\n25 \"Portanto eu digo: Não se preocupem com sua própria vida, quanto ao que comer ou beber; nem com seu próprio corpo, quanto ao que vestir. Não é a vida mais importante que a comida, e o corpo mais importante que a roupa?\n26 Observem as aves do céu: não semeiam nem colhem nem armazenam em celeiros; contudo, o Pai celestial as alimenta. Não têm vocês muito mais valor do que elas?\n27 Quem de vocês, por mais que se preocupe, pode acrescentar uma hora que seja à sua vida?\n28 \"Por que vocês se preocupam com roupas? Vejam como crescem os lírios do campo. Eles não trabalham nem tecem.\n29 Contudo, eu digo que nem Salomão, em todo o seu esplendor, vestiu-se como um deles.\n30 Se Deus veste assim a erva do campo, que hoje existe e amanhã é lançada ao fogo, não vestirá muito mais a vocês, homens de pequena fé?\n31 Portanto, não se preocupem, dizendo: 'Que vamos comer?' ou 'Que vamos beber?' ou 'Que vamos vestir?'\n32 Pois os pagãos é que correm atrás dessas coisas; mas o Pai celestial sabe que vocês precisam delas.\n33 Busquem, pois, em primeiro lugar o Reino de Deus e a sua justiça, e todas essas coisas serão acrescentadas a vocês.\n34 Portanto, não se preocupem com o amanhã, pois o amanhã trará as suas próprias preocupações. Basta a cada dia o seu próprio mal."},{"ref":"Salmo 46","text":"1 Deus é o nosso refúgio e a nossa fortaleza,\nauxílio sempre presente na adversidade.\n2 Por isso não temeremos,\nainda que a terra trema\ne os montes afundem no coração do mar,\n3 ainda que estrondem as suas águas turbulentas\ne os montes sejam sacudidos\npela sua fúria.\n4 Há um rio cujos canais alegram\na cidade de Deus,\no Santo Lugar onde habita o Altíssimo.\n5 Deus nela está! Não será abalada!\nDeus vem em seu auxílio\ndesde o romper da manhã.\n6 Nações se agitam, reinos se abalam;\nele ergue a voz, e a terra se derrete.\n7 O Senhor dos Exércitos está conosco;\no Deus de Jacó é a nossa torre segura.\n8 Venham! Vejam as obras do Senhor,\nseus feitos estarrecedores na terra.\n9 Ele dá fim às guerras até os confins da terra;\nquebra o arco e despedaça a lança;\ndestrói os escudos com fogo.\n10 \"Parem de lutar! Saibam que eu sou Deus!\nSerei exaltado entre as nações,\nserei exaltado na terra.\"\n11 O Senhor dos Exércitos está conosco;\no Deus de Jacó é a nossa torre segura."}]},{"name":"Ausentando-se do Lar","passages":[{"ref":"Mateus 10:16-20","text":"16 Eu os estou enviando como ovelhas no meio de lobos. Portanto, sejam astutos como as serpentes e sem malícia como as pombas.\n17 \"Tenham cuidado, pois os homens os entregarão aos tribunais e os açoitarão nas sinagogas deles.\n18 Por minha causa vocês serão levados à presença de governadores e reis como testemunhas a eles e aos gentios.\n19 Mas, quando os prenderem, não se preocupem quanto ao que dizer, ou como dizê-lo. Naquela hora, será dado o que dizer,\n20 pois não serão vocês que estarão falando, mas o Espírito do Pai de vocês falará por intermédio de vocês."},{"ref":"Salmo 121","text":"1 Levanto os meus olhos para os montes\ne pergunto:\nDe onde me vem o socorro?\n2 O meu socorro vem do Senhor,\nque fez os céus e a terra.\n3 Ele não permitirá que você tropece;\no seu protetor se manterá alerta,\n4 sim, o protetor de Israel não dormirá;\nele está sempre alerta!\n5 O Senhor é o seu protetor;\ncomo sombra que o protege,\nele está à sua direita.\n6 De dia o sol não o ferirá;\nnem a lua, de noite.\n7 O Senhor o protegerá de todo o mal,\nprotegerá a sua vida.\n8 O Senhor protegerá a sua saída\ne a sua chegada,\ndesde agora e para sempre."}]},{"name":"Cansado","passages":[{"ref":"1 Corintios 15:58","text":"58 Portanto, meus amados irmãos, mantenham-se firmes, e que nada os abale. Sejam sempre dedicados à obra do Senhor, pois vocês sabem que, no Senhor, o trabalho de vocês não será inútil."},{"ref":"Galatas 6:9;10","text":"9 E não nos cansemos de fazer o bem, pois no tempo próprio colheremos, se não desanimarmos.\n10 Portanto, enquanto temos oportunidade, façamos o bem a todos, especialmente aos da família da fé."},{"ref":"Mateus 11:28-30","text":"28 \"Venham a mim, todos os que estão cansados e sobrecarregados, e eu darei descanso a vocês.\n29 Tomem sobre vocês o meu jugo e aprendam de mim, pois sou manso e humilde de coração, e vocês encontrarão descanso para as suas almas.\n30 Pois o meu jugo é suave e o meu fardo é leve\"."},{"ref":"Salmo 90","text":"1 Senhor, tu és o nosso refúgio, sempre,\nde geração em geração.\n2 Antes de nascerem os montes\ne de criares a terra e o mundo,\nde eternidade a eternidade tu és Deus.\n3 Fazes os homens voltarem ao pó,\ndizendo: \"Retornem ao pó, seres humanos!\"\n4 De fato, mil anos para ti\nsão como o dia de ontem que passou,\ncomo as horas da noite.\n5 Como uma correnteza, tu arrastas os homens;\nsão breves como o sono;\nsão como a relva que brota ao amanhecer;\n6 germina e brota pela manhã,\nmas, à tarde, murcha e seca.\n7 Somos consumidos pela tua ira\ne aterrorizados pelo teu furor.\n8 Conheces as nossas iniquidades;\nnão escapam os nossos pecados secretos\nà luz da tua presença.\n9 Todos os nossos dias passam\ndebaixo do teu furor;\nvão-se como um murmúrio.\n10 Os anos de nossa vida chegam a setenta,\nou a oitenta para os que têm mais vigor;\nentretanto, são anos difíceis\ne cheios de sofrimento,\npois a vida passa depressa,\ne nós voamos!\n11 Quem conhece o poder da tua ira?\nPois o teu furor é tão grande\ncomo o temor que te é devido.\n12 Ensina-nos a contar os nossos dias\npara que o nosso coração alcance sabedoria.\n13 Volta-te, Senhor! Até quando será assim?\nTem compaixão dos teus servos!\n14 Satisfaze-nos pela manhã\ncom o teu amor leal,\ne todos os nossos dias cantaremos felizes.\n15 Dá-nos alegria pelo tempo que nos afligiste,\npelos anos em que tanto sofremos.\n16 Sejam manifestos os teus feitos\naos teus servos,\ne aos filhos deles o teu esplendor!\n17 Esteja sobre nós a bondade\ndo nosso Deus Soberano.\nConsolida, para nós,\na obra de nossas mãos;\nconsolida a obra de nossas mãos!"}]},{"name":"Contrito","passages":[{"ref":"1 João 5:14,15","text":"14 Esta é a confiança que temos ao nos aproximarmos de Deus: se pedirmos alguma coisa de acordo com a vontade de Deus, ele nos ouvirá.\n15 E, se sabemos que ele nos ouve em tudo o que pedimos, sabemos que temos o que dele pedimos."},{"ref":"João 17","text":"Jesus fala com o Pai\n1 Depois de dizer isso, Jesus olhou para o céu e orou:\n2 Pois lhe deste autoridade sobre toda a humanidade, para que conceda a vida eterna a todos os que lhe deste.\n3 Esta é a vida eterna: que te conheçam, o único Deus verdadeiro, e a Jesus Cristo, a quem enviaste.\n4 Eu te glorifiquei na terra, completando a obra que me deste para fazer.\n5 \"Pai, chegou a hora. Glorifica o teu Filho, para que o teu Filho te glorifique.\nE agora, Pai, glorifica-me junto a ti, com a glória que eu tinha contigo antes que o mundo existisse.\nJesus ora pelos discípulos\n6 \"Eu revelei teu nome àqueles que do mundo me deste. Eles eram teus; tu os deste a mim, e eles têm obedecido à tua palavra.\n7 Agora eles sabem que tudo o que me deste vem de ti.\n8 Pois eu lhes transmiti as palavras que me deste, e eles as aceitaram. Eles reconheceram de fato que vim de ti e creram que me enviaste.\n9 Eu rogo por eles. Não estou rogando pelo mundo, mas por aqueles que me deste, pois são teus.\n10 Tudo o que tenho é teu, e tudo o que tens é meu. E eu tenho sido glorificado por meio deles.\n11 Não ficarei mais no mundo, mas eles ainda estão no mundo, e eu vou para ti. Pai santo, protege-os em teu nome, o nome que me deste, para que sejam um, assim como somos um.\n12 Enquanto estava com eles, eu os protegi e os guardei no nome que me deste. Nenhum deles se perdeu, a não ser aquele que estava destinado à perdição, para que se cumprisse a Escritura.\n13 \"Agora vou para ti, mas digo estas coisas enquanto ainda estou no mundo, para que eles tenham a plenitude da minha alegria.\n14 Dei-lhes a tua palavra, e o mundo os odiou, pois eles não são do mundo, como eu também não sou.\n15 Não rogo que os tires do mundo, mas que os protejas do Maligno.\n16 Eles não são do mundo, como eu também não sou.\n17 Santifica-os na verdade; a tua palavra é a verdade.\n18  Assim como me enviaste ao mundo, eu os enviei ao mundo.\n19Em favor deles eu me santifico, para que também eles sejam santificados pela verdade.\nJesus ora por todos os crentes\n20 \"Minha oração não é apenas por eles. Rogo também por aqueles que crerão em mim, por meio da mensagem deles,\n21 para que todos sejam um, Pai, como tu estás em mim e eu em ti. Que eles também estejam em nós, para que o mundo creia que tu me enviaste.\n22 Dei-lhes a glória que me deste, para que eles sejam um, assim como nós somos um:\n23 eu neles e tu em mim. Que eles sejam levados à plena unidade, para que o mundo saiba que tu me enviaste, e os amaste como igualmente me amaste.\n24 \"Pai, quero que os que me deste estejam comigo onde eu estou e vejam a minha glória, a glória que me deste porque me amaste antes da criação do mundo.\n25 \"Pai justo, embora o mundo não te conheça, eu te conheço, e estes sabem que me enviaste.\n26 Eu os fiz conhecer o teu nome e continuarei a fazê-lo, a fim de que o amor que tens por mim esteja neles, e eu neles esteja\"."},{"ref":"lucas 11:1-13","text":"1 Certo dia Jesus estava orando em determinado lugar. Tendo terminado, um dos seus discípulos lhe disse: \"Senhor, ensina-nos a orar, como João ensinou aos discípulos dele\".\n2 Ele lhes disse: \"Quando vocês orarem, digam:\n\" Pai!\nSantificado seja o teu nome.\nVenha o teu Reino.\n3 Dá-nos cada dia o nosso pão cotidiano.\n4 Perdoa-nos os nossos pecados,\npois também perdoamos\na todos os que nos devem.\nE não nos deixes cair\nem tentação\".\n5 Então lhes disse: \"Suponham que um de vocês tenha um amigo e que recorra a ele à meia-noite e diga: 'Amigo, empreste-me três pães,\n6 porque um amigo meu chegou de viagem, e não tenho nada para lhe oferecer'.\n7 \"E o que estiver dentro responda: 'Não me incomode. A porta já está fechada, e eu e meus filhos já estamos deitados. Não posso me levantar e dar a você o que me pede'.\n8 Eu digo: Embora ele não se levante para dar-lhe o pão por ser seu amigo, por causa da importunação se levantará e lhe dará tudo o que precisar.\n9 \"Por isso digo: Peçam, e será dado; busquem, e encontrarão; batam, e a porta será aberta.\n10 Pois todo o que pede, recebe; o que busca, encontra; e àquele que bate, a porta será aberta.\n11 \"Qual pai, do meio de vocês, se o filho pedir um peixe, em lugar disso lhe dará uma cobra?\n12 Ou, se pedir um ovo, lhe dará um escorpião?\n13 Se vocês, apesar de serem maus, sabem dar boas coisas aos seus filhos, quanto mais o Pai que está nos céus dará o Espírito Santo a quem o pedir!\""},{"ref":"Salmo 4","text":"1 Responde-me quando clamo,\nó Deus que me fazes justiça!\nDá-me alívio da minha angústia;\ntem misericórdia de mim\ne ouve a minha oração.\n2 Até quando vocês, ó poderosos,\nultrajarão a minha honra?\nAté quando estarão amando ilusões\ne buscando mentiras?\n3 Saibam que o Senhor escolheu o piedoso;\no Senhor ouvirá quando eu o invocar.\n4 Quando vocês ficarem irados, não pequem;\nao deitar-se, reflitam nisso\ne aquietem-se.\n5 Ofereçam sacrifícios como Deus exige\ne confiem no Senhor.\n6 Muitos perguntam:\n\"Quem nos fará desfrutar o bem?\"\nFaze, ó Senhor, resplandecer sobre nós\na luz do teu rosto!\n7 Encheste o meu coração de alegria,\nalegria maior do que a daqueles\nque têm fartura de trigo e de vinho.\n8 Em paz me deito e logo adormeço,\npois só tu, Senhor,\nme fazes viver em segurança."},{"ref":"Salmo 42","text":"1 Como a corça anseia por águas correntes,\na minha alma anseia por ti, ó Deus.\n2 A minha alma tem sede de Deus, do Deus vivo.\nQuando poderei entrar\npara apresentar-me a Deus?\n3 Minhas lágrimas têm sido o meu alimento\nde dia e de noite,\npois me perguntam o tempo todo:\n\"Onde está o seu Deus?\"\n4 Quando me lembro dessas coisas,\nchoro angustiado.\nPois eu costumava ir com a multidão,\nconduzindo a procissão à casa de Deus,\ncom cantos de alegria e de ação de graças\nem meio à multidão que festejava.\n5 Por que você está assim tão triste,\nó minha alma?\nPor que está assim tão perturbada\ndentro de mim?\nPonha a sua esperança em Deus!\nPois ainda o louvarei;\nele é o meu Salvador e\no meu Deus.\n6 A minha alma está profundamente triste;\npor isso de ti me lembro\ndesde a terra do Jordão,\ndas alturas do Hermom,\ndesde o monte Mizar.\n7 Abismo chama abismo\nao rugir das tuas cachoeiras;\ntodas as tuas ondas e vagalhões\nse abateram sobre mim.\n8 Conceda-me o Senhor o seu fiel amor de dia;\nde noite esteja comigo a sua canção.\nÉ a minha oração ao Deus que me dá vida.\n9 Direi a Deus, minha Rocha:\n\"Por que te esqueceste de mim?\nPor que devo sair vagueando e pranteando,\noprimido pelo inimigo?\"\n10 Até os meus ossos sofrem agonia mortal\nquando os meus adversários zombam de mim,\nperguntando-me o tempo todo:\n\"Onde está o seu Deus?\"\n11 Por que você está assim tão triste,\nó minha alma?\nPor que está assim tão perturbada\ndentro de mim?\nPonha a sua esperança em Deus!\nPois ainda o louvarei;\nele é o meu Salvador e o meu Deus."}]},{"name":"Deprimido","passages":[{"ref":"Salmo 34","text":"1  Bendirei o Senhor o tempo todo!\nOs meus lábios sempre o louvarão.\n2 Minha alma se gloriará no Senhor;\nouçam os oprimidos e se alegrem.\n3 Proclamem a grandeza do Senhor comigo;\njuntos exaltemos o seu nome.\n4 Busquei o Senhor, e ele me respondeu;\nlivrou-me de todos os meus temores.\n5 Os que olham para ele\nestão radiantes de alegria;\nseu rosto jamais mostrará decepção.\n6 Este pobre homem clamou,\ne o Senhor o ouviu;\ne o libertou de todas as suas tribulações.\n7 O anjo do Senhor é sentinela ao redor\ndaqueles que o temem,\ne os livra.\n8 Provem e vejam como o Senhor é bom.\nComo é feliz o homem que nele se refugia!\n9 Temam o Senhor,\nvocês que são os seus santos,\npois nada falta aos que o temem.\n10 Os leões podem passar necessidade e fome,\nmas os que buscam o Senhor de nada têm falta.\n11 Venham, meus filhos, ouçam-me;\neu ensinarei a vocês o temor do Senhor.\n12 Quem de vocês quer amar a vida\ne deseja ver dias felizes?\n13 Guarde a sua língua do mal\ne os seus lábios da falsidade.\n14 Afaste-se do mal e faça o bem;\nbusque a paz com perseverança.\n15 Os olhos do Senhor voltam-se para os justos\ne os seus ouvidos\nestão atentos ao seu grito de socorro;\n16 o rosto do Senhor\nvolta-se contra os que praticam o mal,\npara apagar da terra a memória deles.\n17 Os justos clamam, o Senhor os ouve\ne os livra de todas as suas tribulações.\n18 O Senhor está perto\ndos que têm o coração quebrantado\ne salva os de espírito abatido.\n19 O justo passa por muitas adversidades,\nmas o Senhor o livra de todas;\n20 protege todos os seus ossos;\nnenhum deles será quebrado.\n21 A desgraça matará os ímpios;\nos que odeiam o justo serão condenados.\n22 O Senhor redime a vida dos seus servos;\nninguém que nele se refugia será condenado."}]},{"name":"Desencorajado","passages":[{"ref":"2 Corintios 4: 8-18","text":"8 De todos os lados somos pressionados, mas não desanimados; ficamos perplexos, mas não desesperados;\n9 somos perseguidos, mas não abandonados; abatidos, mas não destruídos.\n10 Trazemos sempre em nosso corpo o morrer de Jesus, para que a vida de Jesus também seja revelada em nosso corpo.\n11 Pois nós, que estamos vivos, somos sempre entregues à morte por amor a Jesus, para que a sua vida também se manifeste em nosso corpo mortal.\n12 De modo que em nós atua a morte; mas em vocês, a vida.\n13 Está escrito: \"Cri, por isso falei\". Com esse mesmo espírito de fé nós também cremos e, por isso, falamos,\n14 porque sabemos que aquele que ressuscitou o Senhor Jesus dentre os mortos, também nos ressuscitará com Jesus e nos apresentará com vocês.\n15 Tudo isso é para o bem de vocês, para que a graça, que está alcançando um número cada vez maior de pessoas, faça que transbordem as ações de graças para a glória de Deus.\n16 Por isso não desanimamos. Embora exteriormente estejamos a desgastar-nos, interiormente estamos sendo renovados dia após dia,\n17 pois os nossos sofrimentos leves e momentâneos estão produzindo para nós uma glória eterna que pesa mais do que todos eles.\n18 Assim, fixamos os olhos, não naquilo que se vê, mas no que não se vê, pois o que se vê é transitório, mas o que não se vê é eterno."},{"ref":"Filipenses 4: 4-7","text":"4 Alegrem-se sempre no Senhor. Novamente direi: Alegrem-se!\n5 Seja a amabilidade de vocês conhecida por todos. Perto está o Senhor.\n6 Não andem ansiosos por coisa alguma, mas em tudo, pela oração e súplicas, e com ação de graças, apresentem seus pedidos a Deus.\n7 E a paz de Deus, que excede todo o entendimento, guardará o coração e a mente de vocês em Cristo Jesus."},{"ref":"Mateus 5 11,12","text":"11 \"Bem-aventurados serão vocês quando, por minha causa, os insultarem, os perseguirem e levantarem todo tipo de calúnia contra vocês.\n12 Alegrem-se e regozijem-se, porque grande é a sua recompensa nos céus, pois da mesma forma perseguiram os profetas que viveram antes de vocês."},{"ref":"Salmo 23","text":"1 O Senhor é o meu pastor; de nada terei falta.\n2 Em verdes pastagens me faz repousar\ne me conduz a águas tranquilas;\n3 restaura-me o vigor.\nGuia-me nas veredas da justiça\npor amor do seu nome.\n4 Mesmo quando eu andar\npor um vale de trevas e morte,\nnão temerei perigo algum, pois tu estás comigo;\na tua vara e o teu cajado me protegem.\n5 Preparas um banquete para mim\nà vista dos meus inimigos.\nTu me honras,\nungindo a minha cabeça com óleo\ne fazendo transbordar o meu cálice.\n6 Sei que a bondade e a fidelidade\nme acompanharão todos os dias da minha vida,\ne voltarei à casa do Senhor enquanto eu viver."},{"ref":"Salmo 55: 22","text":"22 Entregue suas preocupações ao Senhor,\ne ele o susterá;\njamais permitirá que o justo venha a cair."}]},{"name":"Desviado","passages":[{"ref":"1 João 1:4-9","text":"4 Escrevemos estas coisas para que a nossa alegria seja completa.\n\nAndando na luz\n5 Esta é a mensagem que dele ouvimos e transmitimos a vocês: Deus é luz; nele não há treva alguma.\n6 Se afirmarmos que temos comunhão com ele, mas andamos nas trevas, mentimos e não praticamos a verdade.\n7 Se, porém, andarmos na luz, como ele está na luz, temos comunhão uns com os outros, e o sangue de Jesus, seu Filho, nos purifica de todo pecado.\n8 Se afirmarmos que estamos sem pecado, enganamos a nós mesmos, e a verdade não está em nós.\n9 Se confessarmos os nossos pecados, ele é fiel e justo para perdoar os nossos pecados e nos purificar de toda injustiça."},{"ref":"Salmo 51","text":"1 Tem misericórdia de mim, ó Deus,\npor teu amor;\npor tua grande compaixão\napaga as minhas transgressões.\n2 Lava-me de toda a minha culpa\ne purifica-me do meu pecado.\n3 Pois eu mesmo\nreconheço as minhas transgressões,\ne o meu pecado sempre me persegue.\n4 Contra ti, só contra ti, pequei\ne fiz o que tu reprovas,\nde modo que justa é a tua sentença\ne tens razão em condenar-me.\n5 Sei que sou pecador desde que nasci;\nsim, desde que me concebeu minha mãe.\n6 Sei que desejas a verdade no íntimo;\ne no coração me ensinas a sabedoria.\n7 Purifica-me com hissopo, e ficarei puro;\nlava-me, e mais branco do que a neve serei.\n8 Faze-me ouvir de novo júbilo e alegria,\ne os ossos que esmagaste exultarão.\n9 Esconde o rosto dos meus pecados\ne apaga todas as minhas iniquidades.\n10 Cria em mim um coração puro, ó Deus,\ne renova dentro de mim um espírito estável.\n11 Não me expulses da tua presença\nnem tires de mim o teu Santo Espírito.\n12 Devolve-me a alegria da tua salvação\ne sustenta-me\ncom um espírito pronto a obedecer.\n13 Então ensinarei os teus caminhos\naos transgressores,\npara que os pecadores se voltem para ti.\n14 Livra-me da culpa dos crimes de sangue,\nó Deus, Deus da minha salvação!\nE a minha língua aclamará a tua justiça.\n15 Ó Senhor, dá palavras aos meus lábios,\ne a minha boca anunciará o teu louvor.\n16 Não te deleitas em sacrifícios\nnem te agradas em holocaustos,\nsenão eu os traria.\n17 Os sacrifícios que agradam a Deus\nsão um espírito quebrantado;\num coração quebrantado e contrito,\nó Deus, não desprezarás.\n18 Por tua boa vontade faze Sião prosperar;\nergue os muros de Jerusalém.\n19 Então te agradarás dos sacrifícios sinceros,\ndas ofertas queimadas e dos holocaustos;\ne novilhos serão oferecidos sobre o teu altar."}]},{"name":"Em Dificuldades","passages":[{"ref":"Hebreus 7:25","text":"25 Portanto, ele é capaz de salvar definitivamente aqueles que, por meio dele, se aproximam de Deus, pois vive sempre para interceder por eles."},{"ref":"Joao 14: 1-4","text":"Jesus conforta os discípulos\n1 \"Não se perturbe o coração de vocês. Creiam em Deus; creiam também em mim.\n2 Na casa de meu Pai há muitos aposentos; se não fosse assim, eu teria dito a vocês. Vou preparar lugar para vocês.\n3 E, quando eu for e preparar lugar, voltarei e os levarei para mim, para que vocês estejam onde eu estiver.\n4 Vocês conhecem o caminho para onde vou\""},{"ref":"Salmo 16","text":"1 Protege-me, ó Deus,\npois em ti me refugio.\n2 Ao Senhor declaro: \"Tu és o meu Senhor;\nnão tenho bem nenhum além de ti\".\n3 Quanto aos fiéis que há na terra,\neles é que são os notáveis\nem quem está todo o meu prazer.\n4 Grande será o sofrimento\ndos que correm atrás de outros deuses.\nNão participarei dos seus sacrifícios de sangue,\ne os meus lábios nem mencionarão\nos seus nomes.\n5 Senhor, tu és a minha porção e o meu cálice;\nés tu que garantes o meu futuro.\n6 As divisas caíram para mim\nem lugares agradáveis:\nTenho uma bela herança!\n7 Bendirei o Senhor, que me aconselha;\nna escura noite o meu coração me ensina!\n8 Sempre tenho o Senhor diante de mim.\nCom ele à minha direita, não serei abalado.\n9 Por isso o meu coração se alegra\ne no íntimo exulto;\nmesmo o meu corpo repousará tranquilo,\n10 porque tu não me abandonarás no sepulcro,\nnem permitirás que o teu santo\nsofra decomposição.\n11 Tu me farás conhecer a vereda da vida,\na alegria plena da tua presença,\neterno prazer à tua direita."},{"ref":"Salmo 31","text":"1 Em ti, Senhor, me refugio;\nnunca permitas que eu seja humilhado;\nlivra-me pela tua justiça.\n2 Inclina os teus ouvidos para mim,\nvem livrar-me depressa!\nSê minha rocha de refúgio,\numa fortaleza poderosa para me salvar.\n3 Sim, tu és a minha rocha e a minha fortaleza;\npor amor do teu nome, conduze-me e guia-me.\n4 Tira-me da armadilha que me prepararam,\npois tu és o meu refúgio.\n5 Nas tuas mãos entrego o meu espírito;\nresgata-me, Senhor, Deus da verdade.\n6 Odeio aqueles que se apegam a ídolos inúteis;\neu, porém, confio no Senhor.\n7 Exultarei com grande alegria por teu amor,\npois viste a minha aflição\ne conheceste a angústia da minha alma.\n8 Não me entregaste\nnas mãos dos meus inimigos;\ndeste-me segurança e liberdade.\n9 Misericórdia, Senhor! Estou em desespero!\nA tristeza me consome\na vista, o vigor e o apetite.\n10 Minha vida é consumida pela angústia,\ne os meus anos pelo gemido;\nminha aflição esgota as minhas forças,\ne os meus ossos se enfraquecem.\n11 Por causa de todos os meus adversários,\nsou motivo de ultraje para os meus vizinhos\ne de medo para os meus amigos;\nos que me veem na rua fogem de mim.\n12 Sou esquecido por eles\ncomo se estivesse morto;\ntornei-me como um pote quebrado.\n13 Ouço muitos cochicharem a meu respeito;\no pavor me domina,\npois conspiram contra mim,\ntramando tirar-me a vida.\n14 Mas eu confio em ti, Senhor,\ne digo: Tu és o meu Deus.\n15 O meu futuro está nas tuas mãos;\nlivra-me dos meus inimigos\ne daqueles que me perseguem.\n16 Faze o teu rosto resplandecer\nsobre o teu servo;\nsalva-me por teu amor leal.\n17 Não permitas que eu seja humilhado, Senhor,\npois tenho clamado a ti;\nmas que os ímpios sejam humilhados,\ne calados fiquem no Sheol.\n18 Sejam emudecidos os seus lábios mentirosos,\npois com arrogância e desprezo\nhumilham os justos.\n19 Como é grande a tua bondade,\nque reservaste para aqueles que te temem,\ne que, à vista dos homens,\nconcedes àqueles que se refugiam em ti!\n20 No abrigo da tua presença os escondes\ndas intrigas dos homens;\nna tua habitação os proteges\ndas línguas acusadoras.\n21 Bendito seja o Senhor,\npois mostrou o seu maravilhoso amor\npara comigo\nquando eu estava numa cidade cercada.\n22 Alarmado, eu disse:\nFui excluído da tua presença!\nContudo, ouviste as minhas súplicas\nquando clamei a ti por socorro.\n23 Amem o Senhor, todos vocês, os seus santos!\nO Senhor preserva os fiéis,\nmas aos arrogantes dá o que merecem.\n24 Sejam fortes e corajosos,\ntodos vocês que esperam no Senhor!"}]},{"name":"Em Dúvidas","passages":[{"ref":"Hebreus 11","text":"Grandes exemplos de fé\n1 Ora, a fé é a certeza daquilo que esperamos e a prova das coisas que não vemos.\n2 Pois foi por meio dela que os antigos receberam bom testemunho.\n3 Pela fé entendemos que o universo foi formado pela palavra de Deus, de modo que aquilo que se vê não foi feito do que é visível.\n4 Pela fé Abel ofereceu a Deus um sacrifício superior ao de Caim. Pela fé ele foi reconhecido como justo, quando Deus aprovou as suas ofertas. Embora esteja morto, por meio da fé ainda fala.\n5 Pela fé Enoque foi arrebatado, de modo que não experimentou a morte; \"e já não foi encontrado, porque Deus o havia arrebatado\", pois antes de ser arrebatado recebeu testemunho de que tinha agradado a Deus.\n6 Sem fé é impossível agradar a Deus, pois quem dele se aproxima precisa crer que ele existe e que recompensa aqueles que o buscam.\n7 Pela fé Noé, quando avisado a respeito de coisas que ainda não se viam, movido por santo temor, construiu uma arca para salvar sua família. Por meio da fé ele condenou o mundo e tornou-se herdeiro da justiça que é segundo a fé.\n8 Pela fé Abraão, quando chamado, obedeceu e dirigiu-se a um lugar que mais tarde receberia como herança, embora não soubesse para onde estava indo.\n9 Pela fé peregrinou na terra prometida como se estivesse em terra estranha; viveu em tendas, bem como Isaque e Jacó, co-herdeiros da mesma promessa.\n10 Pois ele esperava a cidade que tem alicerces, cujo arquiteto e edificador é Deus.\n11 Pela fé Abraão - e também a própria Sara, apesar de estéril e avançada em idade - recebeu poder para gerar um filho, porque considerou fiel aquele que lhe havia feito a promessa.\n12 Assim, daquele homem já sem vitalidade originaram-se descendentes tão numerosos como as estrelas do céu e tão incontáveis como a areia da praia do mar.\n13 Todos esses viveram pela fé e morreram sem receber o que tinha sido prometido; viram-no de longe e de longe o saudaram, reconhecendo que eram estrangeiros e peregrinos na terra.\n14 Os que assim falam mostram que estão buscando uma pátria.\n15 Se estivessem pensando naquela de onde saíram, teriam oportunidade de voltar.\n16 Em vez disso, esperavam eles uma pátria melhor, isto é, a pátria celestial. Por essa razão Deus não se envergonha de ser chamado o Deus deles e lhes preparou uma cidade.\n17 Pela fé Abraão, quando Deus o pôs à prova, ofereceu Isaque como sacrifício. Aquele que havia recebido as promessas estava a ponto de sacrificar o seu único filho,\n18 embora Deus lhe tivesse dito: \"Por meio de Isaque a sua descendência será considerada\".\n19 Abraão levou em conta que Deus pode ressuscitar os mortos e, figuradamente, recebeu Isaque de volta dentre os mortos.\n20 Pela fé Isaque abençoou Jacó e Esaú com respeito ao futuro deles.\n21 Pela fé Jacó, à beira da morte, abençoou cada um dos filhos de José e adorou a Deus, apoiado na extremidade do seu bordão.\n22 Pela fé José, no fim da vida, fez menção ao êxodo dos israelitas do Egito e deu instruções acerca dos seus próprios ossos.\n23 Pela fé Moisés, recém-nascido, foi escondido durante três meses por seus pais, pois estes viram que ele não era uma criança comum e não temeram o decreto do rei.\n24 Pela fé Moisés, já adulto, recusou ser chamado filho da filha do faraó,\n25 preferindo ser maltratado com o povo de Deus a desfrutar os prazeres do pecado durante algum tempo.\n26 Por amor de Cristo, considerou sua desonra uma riqueza maior do que os tesouros do Egito, porque contemplava a sua recompensa.\n27 Pela fé saiu do Egito, não temendo a ira do rei, e perseverou, porque via aquele que é invisível.\n28 Pela fé celebrou a Páscoa e fez a aspersão do sangue, para que o destruidor não tocasse nos filhos mais velhos dos israelitas.\n29 Pela fé o povo atravessou o mar Vermelho como em terra seca; mas, quando os egípcios tentaram fazê-lo, morreram afogados.\n30 Pela fé caíram os muros de Jericó, depois de serem rodeados durante sete dias.\n31 Pela fé a prostituta Raabe, por ter acolhido os espiões, não foi morta com os que haviam sido desobedientes.\n32 Que mais direi? Não tenho tempo para falar de Gideão, Baraque, Sansão, Jefté, Davi, Samuel e os profetas,\n33 os quais pela fé conquistaram reinos, praticaram a justiça, alcançaram o cumprimento de promessas, fecharam a boca de leões,\n34 apagaram o poder do fogo e escaparam do fio da espada; da fraqueza tiraram força, tornaram-se poderosos na batalha e puseram em fuga exércitos estrangeiros.\n35 Houve mulheres que, pela ressurreição, tiveram de volta os seus mortos. Uns foram torturados e recusaram ser libertados, para poderem alcançar uma ressurreição superior;\n36 outros enfrentaram zombaria e açoites; outros ainda foram acorrentados e colocados na prisão,\n37 apedrejados, serrados ao meio, postos à prova, mortos ao fio da espada. Andaram errantes, vestidos de pele de ovelhas e de cabras, necessitados, afligidos e maltratados.\n38 O mundo não era digno deles. Vagaram pelos desertos e montes, pelas cavernas e grutas.\n39 Todos esses receberam bom testemunho por meio da fé; no entanto, nenhum deles recebeu o que havia sido prometido.\n40 Deus havia planejado algo melhor para nós, para que conosco fossem eles aperfeiçoados."},{"ref":"Mateus 8:26","text":"6 Ele perguntou: \"Por que vocês estão com tanto medo, homens de pequena fé?\" Então ele se levantou e repreendeu os ventos e o mar, e fez-se completa bonança."}]},{"name":"Enfermo ou na Dor","passages":[{"ref":"2 Corintios 12:9-10","text":"9 Mas ele me disse: \"Minha graça é suficiente a você, pois o meu poder se aperfeiçoa na fraqueza\". Portanto, eu me gloriarei ainda mais alegremente em minhas fraquezas, para que o poder de Cristo repouse em mim.\n10 Por isso, por amor de Cristo, regozijo-me nas fraquezas, nos insultos, nas necessidades, nas perseguições, nas angústias. Pois, quando sou fraco, é que sou forte."},{"ref":"Romanos 8:28, 38-39","text":"A vitória em Cristo\n28 Sabemos que Deus age em todas as coisas para o bem daqueles que o amam, dos que foram chamados de acordo com o seu propósito.                                   \n38 Pois estou convencido de que nem morte nem vida, nem anjos nem demônios, nem o presente nem o futuro, nem quaisquer poderes,\n39 nem altura nem profundidade, nem qualquer outra coisa na criação será capaz de nos separar do amor de Deus que está em Cristo Jesus, nosso Senhor."},{"ref":"Salmo 38","text":"1 Senhor, não me repreendas no teu furor\nnem me disciplines na tua ira.\n2 Pois as tuas flechas me atravessaram,\ne a tua mão me atingiu.\n3 Por causa de tua ira,\ntodo o meu corpo está doente;\nnão há saúde nos meus ossos\npor causa do meu pecado.\n4 As minhas culpas me afogam;\nsão como um fardo pesado e insuportável.\n5 Minhas feridas cheiram mal e supuram\npor causa da minha insensatez.\n6 Estou encurvado e muitíssimo abatido;\no dia todo saio vagueando e pranteando.\n7 Estou ardendo em febre;\ntodo o meu corpo está doente.\n8 Sinto-me muito fraco e totalmente esmagado;\nmeu coração geme de angústia.\n9 Senhor, diante de ti\nestão todos os meus anseios;\no meu suspiro não te é oculto.\n10 Meu coração palpita, as forças me faltam;\naté a luz dos meus olhos se foi.\n11 Meus amigos e companheiros me evitam\npor causa da doença que me aflige;\nficam longe de mim os meus vizinhos.\n12 Os que desejam matar-me\npreparam armadilhas,\nos que me querem prejudicar\nanunciam a minha ruína;\npassam o dia planejando traição.\n13 Como um surdo, não ouço,\ncomo um mudo, não abro a boca.\n14 Fiz-me como quem não ouve,\ne em cuja boca não há resposta.\n15 Senhor, em ti espero;\ntu me responderás, ó Senhor meu Deus!\n16 Pois eu disse: \"Não permitas\nque eles se divirtam à minha custa\nnem triunfem sobre mim quando eu tropeçar\".\n17 Estou a ponto de cair,\ne a minha dor está sempre comigo.\n18 Confesso a minha culpa;\nem angústia estou por causa do meu pecado.\n19 Meus inimigos, porém,\nsão muitos e poderosos;\né grande o número\ndos que me odeiam sem motivo.\n20 Os que me retribuem o bem com o mal\ncaluniam-me porque é o bem que procuro.\n21 Senhor, não me abandones!\nNão fiques longe de mim, ó meu Deus!\n22 Apressa-te a ajudar-me,\nSenhor, meu Salvador!"},{"ref":"Tiago 5:14-15","text":"14 Entre vocês há alguém que está doente? Que ele mande chamar os presbíteros da igreja, para que estes orem sobre ele e o unjam com óleo, em nome do Senhor.\n15 A oração feita com fé curará o doente; o Senhor o levantará. E, se houver cometido pecados, ele será perdoado."}]},{"name":"Enfrentando Crise","passages":[{"ref":"Hebreus 4: 16","text":"16 Assim, aproximemo-nos do trono da graça com toda a confiança, a fim de recebermos misericórdia e encontrarmos graça que nos ajude no momento da necessidade."},{"ref":"Mateus 6: 25-34","text":"Não se preocupem\n25 \"Portanto eu digo: Não se preocupem com sua própria vida, quanto ao que comer ou beber; nem com seu próprio corpo, quanto ao que vestir. Não é a vida mais importante que a comida, e o corpo mais importante que a roupa?\n26 Observem as aves do céu: não semeiam nem colhem nem armazenam em celeiros; contudo, o Pai celestial as alimenta. Não têm vocês muito mais valor do que elas?\n27 Quem de vocês, por mais que se preocupe, pode acrescentar uma hora que seja à sua vida?\n28 \"Por que vocês se preocupam com roupas? Vejam como crescem os lírios do campo. Eles não trabalham nem tecem.\n29 Contudo, eu digo que nem Salomão, em todo o seu esplendor, vestiu-se como um deles.\n30 Se Deus veste assim a erva do campo, que hoje existe e amanhã é lançada ao fogo, não vestirá muito mais a vocês, homens de pequena fé?\n31 Portanto, não se preocupem, dizendo: 'Que vamos comer?' ou 'Que vamos beber?' ou 'Que vamos vestir?'\n32 Pois os pagãos é que correm atrás dessas coisas; mas o Pai celestial sabe que vocês precisam delas.\n33 Busquem, pois, em primeiro lugar o Reino de Deus e a sua justiça, e todas essas coisas serão acrescentadas a vocês.\n34 Portanto, não se preocupem com o amanhã, pois o amanhã trará as suas próprias preocupações. Basta a cada dia o seu próprio mal."},{"ref":"Salmo 121","text":"1 Levanto os meus olhos para os montes\ne pergunto:\nDe onde me vem o socorro?\n2 O meu socorro vem do Senhor,\nque fez os céus e a terra.\n3 Ele não permitirá que você tropece;\no seu protetor se manterá alerta,\n4 sim, o protetor de Israel não dormirá;\nele está sempre alerta!\n5 O Senhor é o seu protetor;\ncomo sombra que o protege,\nele está à sua direita.\n6 De dia o sol não o ferirá;\nnem a lua, de noite.\n7 O Senhor o protegerá de todo o mal,\nprotegerá a sua vida.\n8 O Senhor protegerá a sua saída\ne a sua chegada,\ndesde agora e para sempre."}]},{"name":"Falta a Fé","passages":[{"ref":"Hebreus 11","text":"Grandes exemplos de fé\n1 Ora, a fé é a certeza daquilo que esperamos e a prova das coisas que não vemos.\n2 Pois foi por meio dela que os antigos receberam bom testemunho.\n3 Pela fé entendemos que o universo foi formado pela palavra de Deus, de modo que aquilo que se vê não foi feito do que é visível.\n4 Pela fé Abel ofereceu a Deus um sacrifício superior ao de Caim. Pela fé ele foi reconhecido como justo, quando Deus aprovou as suas ofertas. Embora esteja morto, por meio da fé ainda fala.\n5 Pela fé Enoque foi arrebatado, de modo que não experimentou a morte; \"e já não foi encontrado, porque Deus o havia arrebatado\", pois antes de ser arrebatado recebeu testemunho de que tinha agradado a Deus.\n6 Sem fé é impossível agradar a Deus, pois quem dele se aproxima precisa crer que ele existe e que recompensa aqueles que o buscam.\n7 Pela fé Noé, quando avisado a respeito de coisas que ainda não se viam, movido por santo temor, construiu uma arca para salvar sua família. Por meio da fé ele condenou o mundo e tornou-se herdeiro da justiça que é segundo a fé.\n8 Pela fé Abraão, quando chamado, obedeceu e dirigiu-se a um lugar que mais tarde receberia como herança, embora não soubesse para onde estava indo.\n9 Pela fé peregrinou na terra prometida como se estivesse em terra estranha; viveu em tendas, bem como Isaque e Jacó, co-herdeiros da mesma promessa.\n10 Pois ele esperava a cidade que tem alicerces, cujo arquiteto e edificador é Deus.\n11 Pela fé Abraão - e também a própria Sara, apesar de estéril e avançada em idade - recebeu poder para gerar um filho, porque considerou fiel aquele que lhe havia feito a promessa.\n12 Assim, daquele homem já sem vitalidade originaram-se descendentes tão numerosos como as estrelas do céu e tão incontáveis como a areia da praia do mar.\n13 Todos esses viveram pela fé e morreram sem receber o que tinha sido prometido; viram-no de longe e de longe o saudaram, reconhecendo que eram estrangeiros e peregrinos na terra.\n14 Os que assim falam mostram que estão buscando uma pátria.\n15 Se estivessem pensando naquela de onde saíram, teriam oportunidade de voltar.\n16 Em vez disso, esperavam eles uma pátria melhor, isto é, a pátria celestial. Por essa razão Deus não se envergonha de ser chamado o Deus deles e lhes preparou uma cidade.\n17 Pela fé Abraão, quando Deus o pôs à prova, ofereceu Isaque como sacrifício. Aquele que havia recebido as promessas estava a ponto de sacrificar o seu único filho,\n18 embora Deus lhe tivesse dito: \"Por meio de Isaque a sua descendência será considerada\".\n19 Abraão levou em conta que Deus pode ressuscitar os mortos e, figuradamente, recebeu Isaque de volta dentre os mortos.\n20 Pela fé Isaque abençoou Jacó e Esaú com respeito ao futuro deles.\n21 Pela fé Jacó, à beira da morte, abençoou cada um dos filhos de José e adorou a Deus, apoiado na extremidade do seu bordão.\n22 Pela fé José, no fim da vida, fez menção ao êxodo dos israelitas do Egito e deu instruções acerca dos seus próprios ossos.\n23 Pela fé Moisés, recém-nascido, foi escondido durante três meses por seus pais, pois estes viram que ele não era uma criança comum e não temeram o decreto do rei.\n24 Pela fé Moisés, já adulto, recusou ser chamado filho da filha do faraó,\n25 preferindo ser maltratado com o povo de Deus a desfrutar os prazeres do pecado durante algum tempo.\n26 Por amor de Cristo, considerou sua desonra uma riqueza maior do que os tesouros do Egito, porque contemplava a sua recompensa.\n27 Pela fé saiu do Egito, não temendo a ira do rei, e perseverou, porque via aquele que é invisível.\n28 Pela fé celebrou a Páscoa e fez a aspersão do sangue, para que o destruidor não tocasse nos filhos mais velhos dos israelitas.\n29 Pela fé o povo atravessou o mar Vermelho como em terra seca; mas, quando os egípcios tentaram fazê-lo, morreram afogados.\n30 Pela fé caíram os muros de Jericó, depois de serem rodeados durante sete dias.\n31 Pela fé a prostituta Raabe, por ter acolhido os espiões, não foi morta com os que haviam sido desobedientes.\n32 Que mais direi? Não tenho tempo para falar de Gideão, Baraque, Sansão, Jefté, Davi, Samuel e os profetas,\n33 os quais pela fé conquistaram reinos, praticaram a justiça, alcançaram o cumprimento de promessas, fecharam a boca de leões,\n34 apagaram o poder do fogo e escaparam do fio da espada; da fraqueza tiraram força, tornaram-se poderosos na batalha e puseram em fuga exércitos estrangeiros.\n35 Houve mulheres que, pela ressurreição, tiveram de volta os seus mortos. Uns foram torturados e recusaram ser libertados, para poderem alcançar uma ressurreição superior;\n36 outros enfrentaram zombaria e açoites; outros ainda foram acorrentados e colocados na prisão,\n37 apedrejados, serrados ao meio, postos à prova, mortos ao fio da espada. Andaram errantes, vestidos de pele de ovelhas e de cabras, necessitados, afligidos e maltratados.\n38 O mundo não era digno deles. Vagaram pelos desertos e montes, pelas cavernas e grutas.\n39 Todos esses receberam bom testemunho por meio da fé; no entanto, nenhum deles recebeu o que havia sido prometido.\n40 Deus havia planejado algo melhor para nós, para que conosco fossem eles aperfeiçoados."},{"ref":"Salmo 42:5","text":"5 Por que você está assim tão triste,\nó minha alma?\nPor que está assim tão perturbada\ndentro de mim?\nPonha a sua esperança em Deus!\nPois ainda o louvarei;\nele é o meu Salvador e\no meu Deus."}]},{"name":"Falta os Amigos","passages":[{"ref":"2 Timoteo 4:16-18","text":"16 Na minha primeira defesa, ninguém apareceu para me apoiar; todos me abandonaram. Que isso não lhes seja cobrado.\n17 Mas o Senhor permaneceu ao meu lado e me deu forças, para que por mim a mensagem fosse plenamente proclamada e todos os gentios a ouvissem. E eu fui libertado da boca do leão.\n18 O Senhor me livrará de toda obra maligna e me levará a salvo para o seu Reino celestial. A ele seja a glória para todo o sempre. Amém."},{"ref":"Lucas 17:3,4","text":"3 Tomem cuidado.\n\"Se o seu irmão pecar, repreenda-o e, se ele se arrepender, perdoe-lhe.\n\n4 Se pecar contra você sete vezes no dia, e sete vezes voltar a você e disser: 'Estou arrependido', perdoe-lhe\"."},{"ref":"Romanos 12:14-17, 19, 21","text":"14 Abençoem aqueles que os perseguem; abençoem-nos, não os amaldiçoem.\n15 Alegrem-se com os que se alegram; chorem com os que choram.\n16 Tenham uma mesma atitude uns para com os outros. Não sejam orgulhosos, mas estejam dispostos a associar-se a pessoas de posição inferior. Não sejam sábios aos seus próprios olhos.\n17 Não retribuam a ninguém mal por mal. Procurem fazer o que é correto aos olhos de todos.                                                                                                         \n19 Amados, nunca procurem vingar-se, mas deixem com Deus a ira, pois está escrito: \"Minha é a vingança; eu retribuirei\", diz o Senhor.                                                                                                                                                                                                      21 Não se deixem vencer pelo mal, mas vençam o mal com o bem."},{"ref":"Salmo 41: 9-13","text":"9 Até o meu melhor amigo,\nem quem eu confiava\ne que partilhava do meu pão,\nvoltou-se contra mim.\n10 Mas, tu, Senhor, tem misericórdia de mim;\nlevanta-me, para que eu lhes retribua.\n11 Sei que me queres bem,\npois o meu inimigo não triunfa sobre mim.\n12 Por causa da minha integridade me susténs\ne me pões na tua presença para sempre.\n13 Louvado seja o Senhor, o Deus de Israel,\nde eternidade a eternidade!\nAmém e amém!\nSEGUNDO LIVRO"}]},{"name":"Necessitando de Orientação","passages":[{"ref":"Salmo 32:8","text":"8 Eu o instruirei e o ensinarei\nno caminho que você deve seguir;\neu o aconselharei e cuidarei de você."}]},{"name":"Necessitando de Paz","passages":[{"ref":"Filipenses 4:6,7","text":"6 Não andem ansiosos por coisa alguma, mas em tudo, pela oração e súplicas, e com ação de graças, apresentem seus pedidos a Deus.\n7 E a paz de Deus, que excede todo o entendimento, guardará o coração e a mente de vocês em Cristo Jesus."},{"ref":"João 14: 1-4","text":"Jesus conforta os discípulos\n1 \"Não se perturbe o coração de vocês. Creiam em Deus; creiam também em mim.\n2 Na casa de meu Pai há muitos aposentos; se não fosse assim, eu teria dito a vocês. Vou preparar lugar para vocês.\n3 E, quando eu for e preparar lugar, voltarei e os levarei para mim, para que vocês estejam onde eu estiver.\n4 Vocês conhecem o caminho para onde vou\"."},{"ref":"João 16:33","text":"33 \"Eu disse essas coisas para que em mim vocês tenham paz. Neste mundo vocês terão aflições; contudo, tenham ânimo! Eu venci o mundo\"."},{"ref":"Romanos 5:1-5","text":"Paz e alegria\n1 Tendo sido, pois, justificados pela fé, temos paz com Deus, por nosso Senhor Jesus Cristo,\n2 por meio de quem obtivemos acesso pela fé a esta graça na qual agora estamos firmes; e nos gloriamos na esperança da glória de Deus.\n3 Não só isso, mas também nos gloriamos nas tribulações, porque sabemos que a tribulação produz perseverança;\n4 a perseverança, um caráter aprovado; e o caráter aprovado, esperança.\n5 E a esperança não nos decepciona, porque Deus derramou seu amor em nossos corações, por meio do Espírito Santo que ele nos concedeu."}]},{"name":"Necessitando de Proteção","passages":[{"ref":"Filipenses 4:19","text":"19 O meu Deus suprirá todas as necessidades de vocês, de acordo com as suas gloriosas riquezas em Cristo Jesus."},{"ref":"Salmo 18:1-3","text":"1 Eu te amo, ó Senhor, minha força.\n2 O Senhor é a minha rocha, a minha fortaleza\ne o meu libertador;\no meu Deus é o meu rochedo,\nem quem me refugio.\nEle é o meu escudo e o poder que me salva,\na minha torre alta.\n3 Clamo ao Senhor, que é digno de louvor,\ne estou salvo dos meus inimigos."},{"ref":"Salmo 27: 1-6","text":"1 O Senhor é a minha luz e a minha salvação;\nde quem terei temor?\nO Senhor é o meu forte refúgio;\nde quem terei medo?\n2 Quando homens maus avançarem contra mim\npara destruir-me,\neles, meus inimigos e meus adversários,\né que tropeçarão e cairão.\n3 Ainda que um exército se acampe contra mim,\nmeu coração não temerá;\nainda que se declare guerra contra mim,\nmesmo assim estarei confiante.\n4 Uma coisa pedi ao Senhor\ne a procuro:\nque eu possa viver na casa do Senhor\ntodos os dias da minha vida,\npara contemplar a bondade do Senhor\ne buscar sua orientação no seu templo.\n5 Pois no dia da adversidade\nele me guardará protegido em sua habitação;\nno seu tabernáculo me esconderá\ne me porá em segurança sobre um rochedo.\n6ntão triunfarei sobre os inimigos\nque me cercam.\nEm seu tabernáculo oferecerei sacrifícios\ncom aclamações;\ncantarei e louvarei ao Senhor."},{"ref":"Salmo 34:7","text":"7 O anjo do Senhor é sentinela ao redor\ndaqueles que o temem,\ne os livra."},{"ref":"Salmo 91","text":"1 Aquele que habita no abrigo do Altíssimo\ne descansa à sombra do Todo-poderoso\n2 pode dizer ao Senhor:\n\"Tu és o meu refúgio e a minha fortaleza,\no meu Deus, em quem confio\".\n3 Ele o livrará do laço do caçador\ne do veneno mortal.\n4 Ele o cobrirá com as suas penas,\ne sob as suas asas você encontrará refúgio;\na fidelidade dele será o seu escudo protetor.\n5 Você não temerá o pavor da noite\nnem a flecha que voa de dia,\n6 nem a peste que se move sorrateira\nnas trevas,\nnem a praga que devasta ao meio-dia.\n7 Mil poderão cair ao seu lado;\ndez mil, à sua direita,\nmas nada o atingirá.\n8 Você simplesmente olhará,\ne verá o castigo dos ímpios.\n9 Se você fizer do Altíssimo o seu abrigo,\ndo Senhor o seu refúgio,\n10 nenhum mal o atingirá,\ndesgraça alguma chegará à sua tenda.\n11 Porque a seus anjos ele dará ordens\na seu respeito,\npara que o protejam em todos\nos seus caminhos;\n12 com as mãos eles o segurarão,\npara que você não tropece em alguma pedra.\n13 Você pisará o leão e a cobra;\npisoteará o leão forte e a serpente.\n14 \"Porque ele me ama, eu o resgatarei;\neu o protegerei, pois conhece o meu nome.\n15 Ele clamará a mim, e eu lhe darei resposta,\ne na adversidade estarei com ele;\nvou livrá-lo e cobri-lo de honra.\n16 Vida longa eu lhe darei,\ne lhe mostrarei a minha salvação.\""}]},{"name":"Necessitando de Regras para Viver","passages":[{"ref":"Romanos 12","text":"Entrega da vida para servir\n1 Portanto, irmãos, rogo pelas misericórdias de Deus que se ofereçam em sacrifício vivo, santo e agradável a Deus; este é o culto racional de vocês.\n2 Não se amoldem ao padrão deste mundo, mas transformem-se pela renovação da sua mente, para que sejam capazes de experimentar e comprovar a boa, agradável e perfeita vontade de Deus.\n3 Por isso, pela graça que me foi dada digo a todos vocês: Ninguém tenha de si mesmo um conceito mais elevado do que deve ter; mas, ao contrário, tenha um conceito equilibrado, de acordo com a medida da fé que Deus lhe concedeu.\n4 Assim como cada um de nós tem um corpo com muitos membros e esses membros não exercem todos a mesma função,\n5 assim também em Cristo nós, que somos muitos, formamos um corpo, e cada membro está ligado a todos os outros.\n6 Temos diferentes dons, de acordo com a graça que nos foi dada. Se alguém tem o dom de profetizar, use-o na proporção da sua fé.\n7 Se o seu dom é servir, sirva; se é ensinar, ensine;\n8 se é dar ânimo, que assim faça; se é contribuir, que contribua generosamente; se é exercer liderança, que a exerça com zelo; se é mostrar misericórdia, que o faça com alegria.\nA prática do amor\n9 O amor deve ser sincero. Odeiem o que é mau; apeguem-se ao que é bom.\n10 Dediquem-se uns aos outros com amor fraternal. Prefiram dar honra aos outros mais do que a vocês.\n11 Nunca falte a vocês o zelo, sejam fervorosos no espírito, sirvam ao Senhor.\n12 Alegrem-se na esperança, sejam pacientes na tribulação, perseverem na oração.\n13 Compartilhem o que vocês têm com os santos em suas necessidades. Pratiquem a hospitalidade.\n14 Abençoem aqueles que os perseguem; abençoem-nos, não os amaldiçoem.\n15 Alegrem-se com os que se alegram; chorem com os que choram.\n16 Tenham uma mesma atitude uns para com os outros. Não sejam orgulhosos, mas estejam dispostos a associar-se a pessoas de posição inferior. Não sejam sábios aos seus próprios olhos.\n17 Não retribuam a ninguém mal por mal. Procurem fazer o que é correto aos olhos de todos.\n18 Façam todo o possível para viver em paz com todos.\n19 Amados, nunca procurem vingar-se, mas deixem com Deus a ira, pois está escrito: \"Minha é a vingança; eu retribuirei\", diz o Senhor.\n20 Ao contrário:\n\"Se o seu inimigo tiver fome, dê-lhe de comer;\nse tiver sede, dê-lhe de beber.\nFazendo isso, você amontoará brasas vivas\nsobre a cabeça dele\".\n21 Não se deixem vencer pelo mal, mas vençam o mal com o bem."}]},{"name":"Preocupado","passages":[{"ref":"1 Pedro 5: 6,7","text":"6 Portanto, humilhem-se debaixo da poderosa mão de Deus, para que ele os exalte no tempo devido.\n7 Lancem sobre ele toda a sua ansiedade, porque ele tem cuidado de vocês."},{"ref":"Mateus 6:19-34","text":"Tesouros no céu\n19 \"Não acumulem para vocês tesouros na terra, onde a traça e a ferrugem destroem e onde os ladrões arrombam e furtam.\n20 Mas acumulem para vocês tesouros nos céus, onde a traça e a ferrugem não destroem e onde os ladrões não arrombam nem furtam.\n21 Pois onde estiver o seu tesouro, aí também estará o seu coração.\n22 \"Os olhos são a candeia do corpo. Se os seus olhos forem bons, todo o seu corpo será cheio de luz.\n23 Mas, se os seus olhos forem maus, todo o seu corpo será cheio de trevas. Portanto, se a luz que está dentro de você são trevas, que tremendas trevas são!\n24 \"Ninguém pode servir a dois senhores; pois odiará um e amará o outro, ou se dedicará a um e desprezará o outro. Vocês não podem servir a Deus e ao Dinheiro.\nNão se preocupem\n25 \"Portanto eu digo: Não se preocupem com sua própria vida, quanto ao que comer ou beber; nem com seu próprio corpo, quanto ao que vestir. Não é a vida mais importante que a comida, e o corpo mais importante que a roupa?\n26 Observem as aves do céu: não semeiam nem colhem nem armazenam em celeiros; contudo, o Pai celestial as alimenta. Não têm vocês muito mais valor do que elas?\n27 Quem de vocês, por mais que se preocupe, pode acrescentar uma hora que seja à sua vida?\n28 \"Por que vocês se preocupam com roupas? Vejam como crescem os lírios do campo. Eles não trabalham nem tecem.\n29 Contudo, eu digo que nem Salomão, em todo o seu esplendor, vestiu-se como um deles.\n30 Se Deus veste assim a erva do campo, que hoje existe e amanhã é lançada ao fogo, não vestirá muito mais a vocês, homens de pequena fé?\n31 Portanto, não se preocupem, dizendo: 'Que vamos comer?' ou 'Que vamos beber?' ou 'Que vamos vestir?'\n32 Pois os pagãos é que correm atrás dessas coisas; mas o Pai celestial sabe que vocês precisam delas.\n33 Busquem, pois, em primeiro lugar o Reino de Deus e a sua justiça, e todas essas coisas serão acrescentadas a vocês.\n34 Portanto, não se preocupem com o amanhã, pois o amanhã trará as suas próprias preocupações. Basta a cada dia o seu próprio mal."}]},{"name":"Receoso","passages":[{"ref":"2 Timoteo 1:7","text":"7 Pois Deus não nos deu espírito de covardia, mas de poder, de amor e de equilíbrio."},{"ref":"Hebreus 13:5,6","text":"5 Conservem-se livres do amor ao dinheiro e contentem-se com o que vocês têm, porque Deus mesmo disse:\n\"Nunca o deixarei,\nnunca o abandonarei\".\n6 Podemos, pois, dizer com confiança:\n\"O Senhor é o meu ajudador,\nnão temerei.\nO que me podem fazer\nos homens?\""},{"ref":"Mateus 10:28","text":"28 Não tenham medo dos que matam o corpo, mas não podem matar a alma. Antes, tenham medo daquele que pode destruir tanto a alma como o corpo no inferno."},{"ref":"Salmo 34:4","text":"4 Busquei o Senhor, e ele me respondeu;\nlivrou-me de todos os meus temores."}]},{"name":"Solitário","passages":[{"ref":"Hebreus 13:5,6","text":"5 Conservem-se livres do amor ao dinheiro e contentem-se com o que vocês têm, porque Deus mesmo disse:\n\"Nunca o deixarei,\nnunca o abandonarei\".\n6 Podemos, pois, dizer com confiança:\n\"O Senhor é o meu ajudador,\nnão temerei.\nO que me podem fazer\nos homens?\""},{"ref":"Salmo 23","text":"1 O Senhor é o meu pastor; de nada terei falta.\n2 Em verdes pastagens me faz repousar\ne me conduz a águas tranquilas;\n3 restaura-me o vigor.\nGuia-me nas veredas da justiça\npor amor do seu nome.\n4 Mesmo quando eu andar\npor um vale de trevas e morte,\nnão temerei perigo algum, pois tu estás comigo;\na tua vara e o teu cajado me protegem.\n5 Preparas um banquete para mim\nà vista dos meus inimigos.\nTu me honras,\nungindo a minha cabeça com óleo\ne fazendo transbordar o meu cálice.\n6 Sei que a bondade e a fidelidade\nme acompanharão todos os dias da minha vida,\ne voltarei à casa do Senhor enquanto eu viver."}]},{"name":"Tentado","passages":[{"ref":"1 Corintios 10: 12-14","text":"12 Assim, aquele que julga estar firme, cuide-se para que não caia!\n13 Não sobreveio a vocês tentação que não fosse comum aos homens. E Deus é fiel; ele não permitirá que vocês sejam tentados além do que podem suportar. Mas, quando forem tentados, ele mesmo providenciará um escape, para que o possam suportar.\n14 Por isso, meus amados irmãos, fujam da idolatria."},{"ref":"2 Pedro 2: 9","text":"9 Vemos, portanto, que o Senhor sabe livrar os piedosos da provação e manter em castigo os ímpios para o dia do juízo,"},{"ref":"2 Pedro 3: 17","text":"17 Portanto, amados, sabendo disso, guardem-se para que não sejam levados pelo erro dos que não têm princípios morais, nem percam a sua firmeza e caiam."},{"ref":"Filipenses 4: 8","text":"8 Finalmente, irmãos, tudo o que for verdadeiro, tudo o que for nobre, tudo o que for correto, tudo o que for puro, tudo o que for amável, tudo o que for de boa fama, se houver algo de excelente ou digno de louvor, pensem nessas coisas."},{"ref":"Mateus 26: 41","text":"41 \"Vigiem e orem para que não caiam em tentação. O espírito está pronto, mas a carne é fraca.\""},{"ref":"Salmo 1","text":"1 Como é feliz aquele\nque não segue o conselho dos ímpios,\nnão imita a conduta dos pecadores,\nnem se assenta na roda dos zombadores!\n2 Ao contrário, sua satisfação\nestá na lei do Senhor,\ne nessa lei medita dia e noite.\n3 É como árvore plantada\nà beira de águas correntes:\nDá fruto no tempo certo\ne suas folhas não murcham.\nTudo o que ele faz prospera!\n4 Não é o caso dos ímpios!\nSão como palha que o vento leva.\n5 Por isso os ímpios\nnão resistirão no julgamento\nnem os pecadores na comunidade dos justos.\n6 Pois o Senhor aprova o caminho dos justos,\nmas o caminho dos ímpios leva à destruição!"},{"ref":"Salmo 139: 23, 24","text":"23 Sonda-me, ó Deus,\ne conhece o meu coração;\nprova-me e conhece as minhas inquietações.\n24 Vê se em minha conduta algo te ofende\ne dirige-me pelo caminho eterno."},{"ref":"Tiago 4: 7","text":"7 Portanto, submetam-se a Deus. Resistam ao Diabo, e ele fugirá de vocês."}]},{"name":"Triste","passages":[{"ref":"1 Tessalonicenses 4: 13-18","text":"13 Irmãos, não queremos que vocês sejam ignorantes quanto aos que dormem, para que não se entristeçam como os outros que não têm esperança.\n14 Se cremos que Jesus morreu e ressurgiu, cremos também que Deus trará, mediante Jesus e com ele, aqueles que nele dormiram.\n15 Dizemos a vocês, pela palavra do Senhor, que nós, os que estivermos vivos, os que ficarmos até a vinda do Senhor, certamente não precederemos os que dormem.\n16 Pois, dada a ordem, com a voz do arcanjo e o ressoar da trombeta de Deus, o próprio Senhor descerá dos céus, e os mortos em Cristo ressuscitarão primeiro.\n17 Depois nós, os que estivermos vivos, seremos arrebatados com eles nas nuvens, para o encontro com o Senhor nos ares. E assim estaremos com o Senhor para sempre.\n18 Consolem-se uns aos outros com essas palavras."},{"ref":"2 Corintos 1: 3, 4","text":"3 Bendito seja o Deus e Pai de nosso Senhor Jesus Cristo, Pai das misericórdias e Deus de toda consolação,\n4 que nos consola em todas as nossas tribulações, para que, com a consolação que recebemos de Deus, possamos consolar os que estão passando por tribulações."},{"ref":"João 14","text":"Jesus conforta os discípulos\n1 \"Não se perturbe o coração de vocês. Creiam em Deus; creiam também em mim.\n2 Na casa de meu Pai há muitos aposentos; se não fosse assim, eu teria dito a vocês. Vou preparar lugar para vocês.\n3 E, quando eu for e preparar lugar, voltarei e os levarei para mim, para que vocês estejam onde eu estiver.\n4 Vocês conhecem o caminho para onde vou\".\nJesus é o caminho para o Pai\n5 Disse-lhe Tomé: \"Senhor, não sabemos para onde vais; como então podemos saber o caminho?\"\n6 Respondeu Jesus: \"Eu sou o caminho, a verdade e a vida. Ninguém vem ao Pai, a não ser por mim.\n7 Se vocês realmente me conhecessem, conheceriam também o meu Pai. Já agora vocês o conhecem e o têm visto\".\n8 Disse Filipe: \"Senhor, mostra-nos o Pai, e isso nos basta\".\n9 Jesus respondeu: \"Você não me conhece, Filipe, mesmo depois de eu ter estado com vocês durante tanto tempo? Quem me vê, vê o Pai. Como você pode dizer: 'Mostra-nos o Pai'?\n10 Você não crê que eu estou no Pai e que o Pai está em mim? As palavras que eu digo não são apenas minhas. Ao contrário, o Pai, que vive em mim, está realizando a sua obra.\n11 Creiam em mim quando digo que estou no Pai e que o Pai está em mim; ou pelo menos creiam por causa das mesmas obras.\n12 Digo a verdade: Aquele que crê em mim fará também as obras que tenho realizado. Fará coisas ainda maiores do que estas, porque eu estou indo para o Pai.\n13 E eu farei o que vocês pedirem em meu nome, para que o Pai seja glorificado no Filho.\n14 O que vocês pedirem em meu nome, eu farei.\nJesus promete o Espírito Santo\n15 \"Se vocês me amam, obedecerão aos meus mandamentos.\n16 E eu pedirei ao Pai, e ele dará a vocês outro Conselheiro para estar com vocês para sempre,\n17 o Espírito da verdade. O mundo não pode recebê-lo, porque não o vê nem o conhece. Mas vocês o conhecem, pois ele vive com vocês e estará em vocês.\n18 Não os deixarei órfãos; voltarei para vocês.\n19 Dentro de pouco tempo o mundo não me verá mais; vocês, porém, me verão. Porque eu vivo, vocês também viverão.\n20 Naquele dia, compreenderão que estou em meu Pai, vocês em mim, e eu em vocês.\n21 Quem tem os meus mandamentos e lhes obedece, esse é o que me ama. Aquele que me ama será amado por meu Pai, e eu também o amarei e me revelarei a ele\".\n22 Disse então Judas (não o Iscariotes): \"Senhor, mas por que te revelarás a nós e não ao mundo?\"\n23 Respondeu Jesus: \"Se alguém me ama, obedecerá à minha palavra. Meu Pai o amará, nós viremos a ele e faremos morada nele.\n24 Aquele que não me ama não obedece às minhas palavras. Estas palavras que vocês estão ouvindo não são minhas; são de meu Pai que me enviou.\n25 \"Tudo isso tenho dito enquanto ainda estou com vocês.\n26 Mas o Conselheiro, o Espírito Santo, que o Pai enviará em meu nome, ensinará a vocês todas as coisas e fará vocês lembrarem tudo o que eu disse.\n27 Deixo a paz a vocês; a minha paz dou a vocês. Não a dou como o mundo a dá. Não se perturbe o seu coração, nem tenham medo.\n28 \"Vocês me ouviram dizer: Vou, mas volto para vocês. Se vocês me amassem, ficariam contentes porque vou para o Pai, pois o Pai é maior do que eu.\n29 Isso eu digo agora, antes que aconteça, para que, quando acontecer, vocês creiam.\n30 Já não falarei muito, pois o príncipe deste mundo está vindo. Ele não tem nenhum direito sobre mim.\n31 Todavia é preciso que o mundo saiba que eu amo o Pai e que faço o que meu Pai me ordenou. Levantem-se, vamo-nos daqui!"},{"ref":"Mateus 5: 4","text":"4 Bem-aventurados os que choram, pois serão consolados"},{"ref":"Salmo 51","text":"1 Tem misericórdia de mim, ó Deus,\npor teu amor;\npor tua grande compaixão\napaga as minhas transgressões.\n2 Lava-me de toda a minha culpa\ne purifica-me do meu pecado.\n3 Pois eu mesmo\nreconheço as minhas transgressões,\ne o meu pecado sempre me persegue.\n4 Contra ti, só contra ti, pequei\ne fiz o que tu reprovas,\nde modo que justa é a tua sentença\ne tens razão em condenar-me.\n5 Sei que sou pecador desde que nasci;\nsim, desde que me concebeu minha mãe.\n6 Sei que desejas a verdade no íntimo;\ne no coração me ensinas a sabedoria.\n7 Purifica-me com hissopo, e ficarei puro;\nlava-me, e mais branco do que a neve serei.\n8 Faze-me ouvir de novo júbilo e alegria,\ne os ossos que esmagaste exultarão.\n9 Esconde o rosto dos meus pecados\ne apaga todas as minhas iniquidades.\n10 Cria em mim um coração puro, ó Deus,\ne renova dentro de mim um espírito estável.\n11 Não me expulses da tua presença\nnem tires de mim o teu Santo Espírito.\n12 Devolve-me a alegria da tua salvação\ne sustenta-me\ncom um espírito pronto a obedecer.\n13 Então ensinarei os teus caminhos\naos transgressores,\npara que os pecadores se voltem para ti.\n14 Livra-me da culpa dos crimes de sangue,\nó Deus, Deus da minha salvação!\nE a minha língua aclamará a tua justiça.\n15 Ó Senhor, dá palavras aos meus lábios,\ne a minha boca anunciará o teu louvor.\n16 Não te deleitas em sacrifícios\nnem te agradas em holocaustos,\nsenão eu os traria.\n17 Os sacrifícios que agradam a Deus\nsão um espírito quebrantado;\num coração quebrantado e contrito,\nó Deus, não desprezarás.\n18 Por tua boa vontade faze Sião prosperar;\nergue os muros de Jerusalém.\n19 Então te agradarás dos sacrifícios sinceros,\ndas ofertas queimadas e dos holocaustos;\ne novilhos serão oferecidos sobre o teu altar."}]},{"name":"Vencido","passages":[{"ref":"1 João 1: 4-9","text":"4 Escrevemos estas coisas para que a nossa alegria seja completa.\n\nAndando na luz\n5 Esta é a mensagem que dele ouvimos e transmitimos a vocês: Deus é luz; nele não há treva alguma.\n6 Se afirmarmos que temos comunhão com ele, mas andamos nas trevas, mentimos e não praticamos a verdade.\n7 Se, porém, andarmos na luz, como ele está na luz, temos comunhão uns com os outros, e o sangue de Jesus, seu Filho, nos purifica de todo pecado.\n8 Se afirmarmos que estamos sem pecado, enganamos a nós mesmos, e a verdade não está em nós.\n9 Se confessarmos os nossos pecados, ele é fiel e justo para perdoar os nossos pecados e nos purificar de toda injustiça."},{"ref":"Romanos 8: 31, 39","text":"31 Que diremos, pois, diante dessas coisas? Se Deus é por nós, quem será contra nós?\n32 Aquele que não poupou seu próprio Filho, mas o entregou por todos nós, como não nos dará com ele, e de graça, todas as coisas?\n33 Quem fará alguma acusação contra os escolhidos de Deus? É Deus quem os justifica.\n34 Quem os condenará? Foi Cristo Jesus que morreu; e mais, que ressuscitou e está à direita de Deus, e também intercede por nós.\n35 Quem nos separará do amor de Cristo? Será tribulação, ou angústia, ou perseguição, ou fome, ou nudez, ou perigo, ou espada?\n36 Como está escrito:\n\"Por amor de ti enfrentamos\na morte todos os dias;\nsomos considerados\ncomo ovelhas\ndestinadas ao matadouro\".\n37 Mas em todas estas coisas somos mais que vencedores, por meio daquele que nos amou.\n38 Pois estou convencido de que nem morte nem vida, nem anjos nem demônios, nem o presente nem o futuro, nem quaisquer poderes,\n39 nem altura nem profundidade, nem qualquer outra coisa na criação será capaz de nos separar do amor de Deus que está em Cristo Jesus, nosso Senhor."},{"ref":"Salmo 6","text":"1 Senhor, não me castigues na tua ira\nnem me disciplines no teu furor.\n2 Misericórdia, Senhor, pois vou desfalecendo!\nCura-me, Senhor, pois os meus ossos tremem:\n3 todo o meu ser estremece.\nAté quando, Senhor, até quando?\n4 Volta-te, Senhor, e livra-me;\nsalva-me por causa do teu amor leal.\n5 Quem morreu não se lembra de ti.\nEntre os mortos, quem te louvará?\n6 Estou exausto de tanto gemer.\nDe tanto chorar inundo de noite\na minha cama;\nde lágrimas encharco o meu leito.\n7 Os meus olhos se consomem de tristeza;\nfraquejam por causa de todos\nos meus adversários.\n8 Afastem-se de mim\ntodos vocês que praticam o mal,\nporque o Senhor ouviu o meu choro.\n9 O Senhor ouviu a minha súplica;\no Senhor aceitou a minha oração.\n10 Serão humilhados e aterrorizados\ntodos os meus inimigos;\nfrustrados, recuarão de repente."}]},{"name":"Viajando","passages":[{"ref":"Salmo 121","text":"1 Levanto os meus olhos para os montes\ne pergunto:\nDe onde me vem o socorro?\n2 O meu socorro vem do Senhor,\nque fez os céus e a terra.\n3 Ele não permitirá que você tropece;\no seu protetor se manterá alerta,\n4 sim, o protetor de Israel não dormirá;\nele está sempre alerta!\n5 O Senhor é o seu protetor;\ncomo sombra que o protege,\nele está à sua direita.\n6 De dia o sol não o ferirá;\nnem a lua, de noite.\n7 O Senhor o protegerá de todo o mal,\nprotegerá a sua vida.\n8 O Senhor protegerá a sua saída\ne a sua chegada,\ndesde agora e para sempre."}]}];
+
+DADOS.forEach(function(d){ d.img=""; d.imgLocal=""; });
+
+var $ = function(s){ return document.querySelector(s); };
+var state = { feeling:null, idx:0, fontSize:1.18, view:"inicio" };
+var readSet = {};   /* passagens lidas nesta visita: "fi-pi" -> true */
+var lastRead = null; /* {fi, pi} da última passagem aberta */
+
+function norm(s){ return (s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,""); }
+function dayOfYear(){ var now=new Date(); var start=new Date(now.getFullYear(),0,0); return Math.floor((now-start)/86400000); }
+
+function toast(msg){
+  var t=$("#toast"); t.textContent=msg; t.classList.add("show");
+  setTimeout(function(){ t.classList.remove("show"); },2600);
+}
+function copyText(txt, msg){
+  function done(){ toast(msg||"Copiado!"); }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(txt).then(done).catch(function(){ fallback(); });
+  } else fallback();
+  function fallback(){
+    var ta=document.createElement("textarea"); ta.value=txt; ta.style.position="fixed"; ta.style.opacity="0";
+    document.body.appendChild(ta); ta.select();
+    try{ document.execCommand("copy"); done(); }catch(e){ toast("Não foi possível copiar."); }
+    document.body.removeChild(ta);
+  }
+}
+function shareWhats(ref, txt){
+  var msg = "*" + ref + "*\n\n" + txt + "\n\n— Fale com Deus";
+  window.open("https://wa.me/?text=" + encodeURIComponent(msg), "_blank");
+}
+
+/* ---------- lista plana de passagens ---------- */
+var FLAT=[];
+var TOTAL=0;
+function buildFlat(){
+  FLAT.length=0;
+  DADOS.forEach(function(d, fi){ d.passages.forEach(function(p, pi){ FLAT.push({fi:fi, pi:pi, ref:p.ref, text:p.text, feeling:d.name}); }); });
+  TOTAL=FLAT.length;
+}
+buildFlat();
+function findPassage(feelingName, ref){
+  for(var k=0;k<FLAT.length;k++){ if(FLAT[k].feeling===feelingName && FLAT[k].ref===ref) return FLAT[k]; }
+  return null;
+}
+function findPassageByRef(ref){
+  for(var k=0;k<FLAT.length;k++){ if(FLAT[k].ref===ref) return FLAT[k]; }
+  return null;
+}
+
+/* ---------- progresso de leitura (nesta visita) ---------- */
+function markRead(fi, pi){
+  readSet[fi+"-"+pi]=true; lastRead={fi:fi, pi:pi};
+  renderProgress(); renderGrid($("#searchInput").value.trim());
+}
+function renderProgress(){
+  var n=Object.keys(readSet).length;
+  $("#progressFill").style.width = (TOTAL? (n/TOTAL*100) : 0) + "%";
+  $("#progressBar").setAttribute("aria-valuenow", n);
+  $("#progressBar").setAttribute("aria-valuemax", TOTAL);
+  $("#progressNum").textContent = n + " de " + TOTAL + " passagens lidas";
+  var btn=$("#continueBtn");
+  if(lastRead){
+    var d=DADOS[lastRead.fi];
+    $("#progressText").textContent = n>=TOTAL
+      ? "Você leu todas as passagens nesta visita. Que tal reler a que mais falou ao seu coração?"
+      : "Continue de onde parou: " + d.name + ", passagem " + (lastRead.pi+1) + " de " + d.passages.length + ".";
+    btn.hidden=false;
+    btn.textContent = n>=TOTAL ? "Reler a última passagem" : "Continuar lendo";
+  } else {
+    $("#progressText").textContent = "Você ainda não leu nenhuma passagem nesta visita. Escolha um sentimento e comece agora.";
+    btn.hidden=true;
+  }
+}
+$("#continueBtn").addEventListener("click", function(){ if(lastRead) openFeeling(lastRead.fi, lastRead.pi); });
+
+/* ---------- navegação por abas ---------- */
+function showView(name){
+  state.view=name;
+  ["inicio","sentimentos","temas","oracao"].forEach(function(v){
+    $("#view-"+v).classList.toggle("active", v===name);
+  });
+  document.querySelectorAll(".tab").forEach(function(t){
+    t.classList.toggle("on", t.getAttribute("data-view")===name);
+  });
+  window.scrollTo({top:0});
+}
+document.querySelectorAll(".tab").forEach(function(t){
+  t.addEventListener("click", function(){ showView(t.getAttribute("data-view")); });
+});
+$("#coverCta").addEventListener("click", function(){ showView("sentimentos"); });
+
+/* ---------- grade de sentimentos ---------- */
+function feelingReadCount(i){
+  var c=0; DADOS[i].passages.forEach(function(p, pi){ if(readSet[i+"-"+pi]) c++; }); return c;
+}
+function renderGrid(filter){
+  var grid=$("#grid"); grid.innerHTML=""; var shown=0;
+  DADOS.forEach(function(d, i){
+    if(filter && norm(d.name).indexOf(norm(filter))===-1) return;
+    shown++;
+    var b=document.createElement("button"); b.className="card"; b.type="button";
+    b.setAttribute("aria-label","Estou me sentindo: "+d.name);
+    var box=document.createElement("div"); box.className="imgbox";
+    var fb=document.createElement("span"); fb.className="fallback"; fb.textContent="✝"; box.appendChild(fb);
+    if(d.img){
+      box.appendChild(makeImg(d, "Imagem do sentimento "+d.name, true));
+    }
+    var rc=feelingReadCount(i);
+    if(rc>0){
+      var badge=document.createElement("span"); badge.className="read-badge";
+      badge.textContent = rc>=d.passages.length ? "✓ Lido" : "✓ " + rc + " lida" + (rc>1?"s":"");
+      box.appendChild(badge);
+    }
+    var nm=document.createElement("div"); nm.className="name"; nm.textContent=d.name;
+    var ct=document.createElement("div"); ct.className="count";
+    ct.textContent = d.passages.length + (d.passages.length===1 ? " passagem" : " passagens");
+    b.appendChild(box); b.appendChild(nm); b.appendChild(ct);
+    b.addEventListener("click", function(){ openFeeling(i, 0); });
+    grid.appendChild(b);
+  });
+  $("#emptyMsg").hidden = shown>0;
+}
+
+/* ---------- detalhe ---------- */
+function openFeeling(i, passageIdx){
+  state.feeling=i; state.idx=passageIdx||0;
+  var d=DADOS[i];
+  $("#detailTitle").textContent=d.name;
+  var banner=$("#detailBanner"); banner.innerHTML="";
+  var fb=document.createElement("span"); fb.className="fallback"; fb.textContent="✝"; banner.appendChild(fb);
+  if(d.img){
+    banner.appendChild(makeImg(d, "Imagem do sentimento "+d.name, false));
+  }
+  var wrap=$("#passages"); wrap.innerHTML="";
+  d.passages.forEach(function(p, pi){
+    var sec=document.createElement("article"); sec.className="passage"; sec.id="pass-"+pi;
+    var h=document.createElement("h3"); h.textContent=p.ref;
+    var t=document.createElement("div"); t.className="txt"; t.textContent=p.text; t.style.fontSize=state.fontSize+"rem";
+    var acts=document.createElement("div"); acts.className="p-actions";
+    var c=document.createElement("button"); c.className="btn small ghost"; c.type="button"; c.textContent="Copiar versículo";
+    c.addEventListener("click", function(){ copyText(p.ref+"\n\n"+p.text, "Versículo copiado!"); });
+    var w=document.createElement("button"); w.className="btn small"; w.type="button"; w.textContent="Compartilhar no WhatsApp";
+    w.addEventListener("click", function(){ shareWhats(p.ref, p.text); });
+    acts.appendChild(c); acts.appendChild(w);
+    sec.appendChild(h); sec.appendChild(t); sec.appendChild(acts);
+    wrap.appendChild(sec);
+  });
+  updateNav();
+  $("#home").style.display="none"; $("#detail").classList.add("open");
+  document.body.classList.add("detail-open");
+  markRead(i, state.idx);
+  window.scrollTo({top:0});
+  scrollToPassage(false);
+}
+function updateNav(){
+  var d=DADOS[state.feeling]; if(!d) return;
+  $("#pageInfo").textContent="Passagem "+(state.idx+1)+" de "+d.passages.length;
+  var disP = state.idx<=0, disN = state.idx>=d.passages.length-1;
+  ["#prevBtn","#prevBtn2"].forEach(function(s){ $(s).disabled=disP; $(s).style.opacity=disP?.45:1; });
+  ["#nextBtn","#nextBtn2"].forEach(function(s){ $(s).disabled=disN; $(s).style.opacity=disN?.45:1; });
+}
+function scrollToPassage(smooth){
+  var el=document.getElementById("pass-"+state.idx);
+  if(el) el.scrollIntoView({behavior: smooth?"smooth":"auto", block:"start"});
+}
+function goPassage(delta){
+  var d=DADOS[state.feeling]; if(!d) return;
+  state.idx=Math.min(d.passages.length-1, Math.max(0, state.idx+delta));
+  markRead(state.feeling, state.idx);
+  updateNav(); scrollToPassage(true);
+}
+function closeDetail(){
+  $("#detail").classList.remove("open"); $("#home").style.display="";
+  document.body.classList.remove("detail-open");
+  window.scrollTo({top:0});
+}
+$("#backBtn").addEventListener("click", closeDetail);
+$("#backBtn2").addEventListener("click", closeDetail);
+["#prevBtn","#prevBtn2"].forEach(function(s){ $(s).addEventListener("click", function(){ goPassage(-1); }); });
+["#nextBtn","#nextBtn2"].forEach(function(s){ $(s).addEventListener("click", function(){ goPassage(1); }); });
+$("#fontUp").addEventListener("click", function(){ setFont(0.1); });
+$("#fontDown").addEventListener("click", function(){ setFont(-0.1); });
+function setFont(d){
+  state.fontSize=Math.min(1.7, Math.max(0.95, state.fontSize+d));
+  document.querySelectorAll(".passage .txt").forEach(function(el){ el.style.fontSize=state.fontSize+"rem"; });
+}
+
+/* ---------- versículo do dia (rodízio pela data) ---------- */
+var dayVerse=null;
+var dayVerseSeen=[];
+function renderDayVerse(next){
+  if(!FLAT.length) return;
+  var v;
+  if(next){
+    var available=FLAT.filter(function(x){return dayVerseSeen.indexOf(x.fi+"-"+x.pi)===-1;});
+    if(!available.length){dayVerseSeen=[];available=FLAT.slice();}
+    v=available[Math.floor(Math.random()*available.length)];
+  } else {
+    var day=dayOfYear();
+    v=FLAT[day % FLAT.length];
+  }
+  dayVerse=v;
+  var key=v.fi+"-"+v.pi;if(dayVerseSeen.indexOf(key)===-1)dayVerseSeen.push(key);
+  var short=v.text.length>340 ? v.text.slice(0,340).trim()+"…" : v.text;
+  $("#dayText").textContent="“"+short+"”";
+  $("#dayRef").textContent=v.ref+" — para quem está: "+v.feeling;
+}
+$("#dayCopy").addEventListener("click", function(){ if(dayVerse) copyText(dayVerse.ref+"\n\n"+dayVerse.text, "Versículo copiado!"); });
+$("#dayOpen").addEventListener("click", function(){ if(dayVerse) openFeeling(dayVerse.fi, dayVerse.pi); });
+$("#dayNew").addEventListener("click", function(){renderDayVerse(true);});
+renderDayVerse();
+
+/* ---------- para você hoje ---------- */
+var todaySeen=[];
+function renderToday(next){
+  var picks=[];
+  if(!next){
+    var day=dayOfYear();var start=(day*3)%DADOS.length;
+    for(var k=0;k<3;k++) picks.push((start+k*7)%DADOS.length);
+  } else {
+    var available=[];for(var i=0;i<DADOS.length;i++)if(todaySeen.indexOf(i)===-1)available.push(i);
+    if(available.length<3){todaySeen=[];available=[];for(var j=0;j<DADOS.length;j++)available.push(j);}
+    for(var n=0;n<3&&available.length;n++){var ix=Math.floor(Math.random()*available.length);picks.push(available.splice(ix,1)[0]);}
+  }
+  picks.forEach(function(i){if(todaySeen.indexOf(i)===-1)todaySeen.push(i);});
+  var row=$("#todayRow"); row.innerHTML="";
+  picks.forEach(function(i){
+    var d=DADOS[i];
+    var b=document.createElement("button"); b.className="today-card"; b.type="button";
+    b.setAttribute("aria-label","Estou me sentindo: "+d.name);
+    if(d.img){
+      b.appendChild(makeImg(d, "", true));
+    }
+    var shade=document.createElement("span"); shade.className="shade"; b.appendChild(shade);
+    var tag=document.createElement("span"); tag.className="tfeel"; tag.textContent="Para hoje"; b.appendChild(tag);
+    var nm=document.createElement("span"); nm.className="tname"; nm.textContent=d.name; b.appendChild(nm);
+    b.addEventListener("click", function(){ openFeeling(i, 0); });
+    row.appendChild(b);
+  });
+}
+$("#todayNew").addEventListener("click",function(){renderToday(true);});
+renderToday();
+
+/* ---------- jornadas de 3 dias (só passagens da planilha) ----------
+   A cada 3 dias começa uma jornada nova, com outro tema, sozinha:
+   o tema é escolhido pela data, sem precisar de internet nem de conta. */
+var JORNADAS=[
+  { tema:"Descanso em Deus",
+    desc:"Três dias para descansar no cuidado de Deus: o Pastor que guia, o Jesus que alivia o fardo e o Senhor que guarda a sua vida.",
+    dias:[
+      { dia:"Dia 1", titulo:"Deus cuida de você", feeling:"Desencorajado", ref:"Salmo 23",
+        reflect:"O Salmo 23 apresenta Deus como um pastor que não abandona as suas ovelhas: ele guia, alimenta, protege e está presente até no vale mais escuro. Hoje, o convite é descansar nessa certeza — você não está caminhando sozinho.",
+        prayer:"Senhor, meu Pastor, obrigado porque nada me falta quando estou contigo. Guia os meus passos hoje, acalma o meu coração e renova as minhas forças. Amém." },
+      { dia:"Dia 2", titulo:"Descanso para a alma", feeling:"Cansado", ref:"Mateus 11:28-30",
+        reflect:"Jesus não chamou os fortes e descansados — chamou justamente os cansados e sobrecarregados. O jugo dele é suave porque ele carrega o peso junto com você. Hoje, entregue a ele o que está pesando e receba o descanso que só ele pode dar.",
+        prayer:"Jesus, eu estou cansado e trago a ti o meu fardo. Ensina-me o teu jeito manso e humilde e dá descanso à minha alma. Fica comigo neste dia. Amém." },
+      { dia:"Dia 3", titulo:"De onde vem o socorro", feeling:"Enfrentando Crise", ref:"Salmo 121",
+        reflect:"O salmista levanta os olhos e pergunta de onde vem o socorro — e ele mesmo responde: do Senhor, que não dorme e guarda a nossa saída e a nossa chegada. Hoje, levante os olhos também: o seu socorro tem nome e está perto.",
+        prayer:"Senhor, levanto os meus olhos para ti, de onde vem o meu socorro. Guarda a minha vida, a minha saída e a minha chegada, hoje e sempre. Amém." }
+    ] },
+  { tema:"Paz para o coração",
+    desc:"Três dias para trocar a preocupação pela paz que vem de Deus — uma paz que guarda o coração mesmo no meio da tempestade.",
+    dias:[
+      { dia:"Dia 1", titulo:"Ore em vez de se preocupar", feeling:"Necessitando de Paz", ref:"Filipenses 4:6,7",
+        reflect:"A carta aos Filipenses ensina um caminho simples: em vez de carregar a ansiedade sozinho, apresente tudo a Deus em oração, com gratidão. A promessa é uma paz que excede todo o entendimento guardando o seu coração e a sua mente.",
+        prayer:"Pai, hoje eu troco a preocupação pela oração. Apresento a ti os meus pedidos com gratidão e recebo a tua paz guardando o meu coração e a minha mente. Amém." },
+      { dia:"Dia 2", titulo:"Paz no meio da luta", feeling:"Necessitando de Paz", ref:"João 16:33",
+        reflect:"Jesus foi honesto: neste mundo teremos aflições. Mas ele não parou aí — disse também que nele temos paz, porque ele venceu o mundo. A paz de Deus não depende de as lutas acabarem; ela sustenta você no meio delas.",
+        prayer:"Jesus, obrigado porque em ti eu tenho paz, mesmo nas aflições. Dá-me bom ânimo hoje e lembra o meu coração de que tu venceste o mundo. Amém." },
+      { dia:"Dia 3", titulo:"Deus é refúgio", feeling:"Ansioso", ref:"Salmo 46",
+        reflect:"O Salmo 46 começa com uma declaração para os dias em que tudo parece tremer: Deus é refúgio e fortaleza, auxílio sempre presente. E termina com um convite: pare de lutar sozinho e saiba que ele é Deus.",
+        prayer:"Deus, meu refúgio e minha fortaleza, aquieta o meu coração. Eu paro de lutar sozinho e descanso sabendo que tu estás comigo. Amém." }
+    ] },
+  { tema:"Fé que sustenta",
+    desc:"Três dias para fortalecer a fé: crer mesmo sem ver, esperar mesmo com o coração triste e confiar mesmo com medo.",
+    dias:[
+      { dia:"Dia 1", titulo:"Crer sem ver", feeling:"Em Dúvidas", ref:"Hebreus 11",
+        reflect:"Hebreus 11 chama a fé de certeza daquilo que esperamos e prova das coisas que não vemos. Os exemplos do capítulo mostram pessoas comuns que continuaram crendo antes de ver o resultado. A sua fé de hoje também conta.",
+        prayer:"Senhor, aumenta a minha fé. Ajuda-me a crer nas tuas promessas mesmo quando ainda não vejo o caminho, e a dar o próximo passo confiando em ti. Amém." },
+      { dia:"Dia 2", titulo:"Esperança na tristeza", feeling:"Falta a Fé", ref:"Salmo 42:5",
+        reflect:"No Salmo 42, o salmista conversa com a própria alma triste e perturbada — e escolhe pôr a esperança em Deus outra vez. Fé não é fingir que está tudo bem; é, mesmo triste, decidir onde colocar a esperança.",
+        prayer:"Deus, minha alma está abatida, mas eu ponho a minha esperança em ti. Ainda te louvarei, porque tu és o meu Salvador e o meu Deus. Amém." },
+      { dia:"Dia 3", titulo:"Fé no meio do medo", feeling:"Em Dúvidas", ref:"Mateus 8:26",
+        reflect:"No barco, em plena tempestade, Jesus pergunta aos discípulos por que estão com tanto medo — e acalma o vento e o mar. A fé que ele ensina não nega a tempestade; confia em quem está no barco com você.",
+        prayer:"Jesus, acalma a tempestade ao meu redor e dentro de mim. Perdoa a minha pouca fé e ensina-me a confiar em ti em qualquer tempo. Amém." }
+    ] },
+  { tema:"Esperança que não desanima",
+    desc:"Três dias para levantar a cabeça: nada pode separar você do amor de Deus, e o sofrimento de hoje não é o fim da história.",
+    dias:[
+      { dia:"Dia 1", titulo:"Nada nos separa", feeling:"Vencido", ref:"Romanos 8: 31, 39",
+        reflect:"Paulo pergunta: se Deus é por nós, quem será contra nós? E responde com uma certeza: nem morte nem vida, nem o presente nem o futuro podem separar você do amor de Deus. Sentir-se vencido não muda essa verdade.",
+        prayer:"Pai, obrigado porque nada pode me separar do teu amor. Quando eu me sentir vencido, lembra-me de que tu és por mim. Amém." },
+      { dia:"Dia 2", titulo:"Renovado por dentro", feeling:"Desencorajado", ref:"2 Corintios 4: 8-18",
+        reflect:"Paulo conhecia pressão, perplexidade e perseguição — e mesmo assim não desanimava: por fora podemos nos desgastar, mas por dentro Deus renova dia após dia. Fixe os olhos no que não se vê, que é eterno.",
+        prayer:"Senhor, renova-me por dentro hoje. Ajuda-me a não desanimar e a fixar os olhos naquilo que é eterno, e não só no que estou vendo agora. Amém." },
+      { dia:"Dia 3", titulo:"Entregue e descanse", feeling:"Desencorajado", ref:"Salmo 55: 22",
+        reflect:"O conselho do Salmo 55 é direto: entregue as suas preocupações ao Senhor, e ele o susterá. Não é uma promessa de que os problemas somem de uma vez — é a certeza de que você não vai cair, porque Deus sustenta você.",
+        prayer:"Senhor, entrego a ti as minhas preocupações, uma por uma. Sustenta-me com a tua mão e não permitas que eu desabe. Amém." }
+    ] },
+  { tema:"Proteção de Deus",
+    desc:"Três dias debaixo do cuidado do Altíssimo: refúgio nas horas de perigo, resposta na angústia e luz no caminho.",
+    dias:[
+      { dia:"Dia 1", titulo:"Refúgio no Altíssimo", feeling:"Necessitando de Proteção", ref:"Salmo 91",
+        reflect:"O Salmo 91 descreve quem habita no abrigo do Altíssimo: encontra refúgio debaixo das suas asas e pode dizer que Deus é a sua fortaleza. Hoje, faça dessa a sua morada — perto de Deus é o lugar mais seguro.",
+        prayer:"Senhor, tu és o meu refúgio e a minha fortaleza. Cubro-me da tua proteção hoje e descanso à sombra das tuas asas. Amém." },
+      { dia:"Dia 2", titulo:"O Senhor está comigo", feeling:"Ameaçado de Infortúnio", ref:"Salmo 118:5;6",
+        reflect:"Na angústia, o salmista clamou e o Senhor respondeu, dando-lhe ampla liberdade. Daí nasce a confiança: se o Senhor está comigo, não temerei. O medo perde a força quando lembramos quem está ao nosso lado.",
+        prayer:"Senhor, obrigado porque estás comigo. Na minha angústia eu clamo a ti e não temerei o que possa acontecer. Amém." },
+      { dia:"Dia 3", titulo:"O Senhor é a minha luz", feeling:"Necessitando de Proteção", ref:"Salmo 27: 1-6",
+        reflect:"Davi começa o Salmo 27 declarando: o Senhor é a minha luz e a minha salvação — de quem terei medo? Quem tem essa luz não anda no escuro, mesmo quando o caminho passa por dias difíceis.",
+        prayer:"Senhor, minha luz e minha salvação, ilumina o meu caminho hoje. De ti não terei medo, porque a minha confiança está em ti. Amém." }
+    ] },
+  { tema:"Gratidão e louvor",
+    desc:"Três dias para louvar: agradecer em todas as circunstâncias e redescobrir, no louvor, a alegria de quem Deus é.",
+    dias:[
+      { dia:"Dia 1", titulo:"Louvor com alegria", feeling:"Agradecido", ref:"Salmo 100",
+        reflect:"O Salmo 100 é um convite para entrar na presença de Deus com cânticos e ações de graças, porque ele é bom e o seu amor dura para sempre. Gratidão não é só resposta ao que recebemos — é reconhecimento de quem Deus é.",
+        prayer:"Senhor, eu te louvo com alegria e gratidão. Tu és bom, o teu amor dura para sempre e a tua fidelidade atravessa as gerações. Obrigado por tudo. Amém." },
+      { dia:"Dia 2", titulo:"Graças em tudo", feeling:"Agradecido", ref:"I Tessalonissenses 5:18",
+        reflect:"A carta aos Tessalonicenses ensina a dar graças em todas as circunstâncias — não por todas elas, mas em meio a todas. Quem agradece no dia difícil declara que Deus continua presente e no controle.",
+        prayer:"Pai, hoje eu te agradeço em todas as circunstâncias. Mesmo no que eu não entendo, escolho confiar e louvar o teu nome. Amém." },
+      { dia:"Dia 3", titulo:"O Senhor é bom", feeling:"Deprimido", ref:"Salmo 34",
+        reflect:"Davi escreveu o Salmo 34 depois de dias muito difíceis — e começou bendizendo ao Senhor. Ele provou e viu que o Senhor é bom, e garante: Deus está perto dos que têm o coração quebrantado. Louvar também é remédio para a alma cansada.",
+        prayer:"Senhor, eu te bendigo neste dia. Tu estás perto do meu coração quebrantado e és bom para mim. Renova a minha alegria no teu louvor. Amém." }
+    ] },
+  { tema:"Perdão e recomeço",
+    desc:"Três dias para voltar ao caminho: confessar, receber o perdão de Deus e recomeçar com um coração renovado.",
+    dias:[
+      { dia:"Dia 1", titulo:"Coração renovado", feeling:"Desviado", ref:"Salmo 51",
+        reflect:"O Salmo 51 é a oração de quem reconheceu o próprio erro e pediu um coração novo. Davi não se escondeu de Deus — correu para ele. O recomeço começa quando paramos de fugir e pedimos: cria em mim um coração puro.",
+        prayer:"Ó Deus, tem misericórdia de mim. Cria em mim um coração puro e renova dentro de mim um espírito pronto a te obedecer. Amém." },
+      { dia:"Dia 2", titulo:"Deus ouve a oração", feeling:"Contrito", ref:"1 João 5:14,15",
+        reflect:"A primeira carta de João traz uma confiança preciosa: quando pedimos de acordo com a vontade de Deus, ele nos ouve. Pedir perdão e uma vida nova está no centro da vontade dele — você pode orar hoje com essa certeza.",
+        prayer:"Pai, obrigado porque tu me ouves. Apresento a ti o meu coração com confiança, certo de que recebo de ti perdão e um novo começo. Amém." },
+      { dia:"Dia 3", titulo:"Confessar e ser perdoado", feeling:"Desviado", ref:"1 João 1:4-9",
+        reflect:"João é claro e cheio de esperança: se confessarmos os nossos pecados, Deus é fiel e justo para nos perdoar e purificar. Andar na luz não é ser perfeito — é viver na verdade diante de Deus, um dia de cada vez.",
+        prayer:"Senhor, confesso a ti os meus pecados, sem esconder nada. Obrigado pelo teu perdão fiel. Ajuda-me a andar na tua luz a partir de hoje. Amém." }
+    ] },
+  { tema:"Coragem para seguir",
+    desc:"Três dias para seguir em frente sem medo: Deus não deu espírito de covardia, nunca abandona os seus e ouve quem nele se refugia.",
+    dias:[
+      { dia:"Dia 1", titulo:"Espírito de coragem", feeling:"Receoso", ref:"2 Timoteo 1:7",
+        reflect:"Paulo lembra a Timóteo que Deus não nos deu espírito de covardia, mas de poder, de amor e de equilíbrio. A coragem do cristão não nasce de dentro para fora — vem do Espírito que Deus mesmo colocou em nós.",
+        prayer:"Senhor, obrigado pelo Espírito de poder, amor e equilíbrio que me deste. Tira de mim a covardia e enche-me da tua coragem hoje. Amém." },
+      { dia:"Dia 2", titulo:"Nunca abandonado", feeling:"Receoso", ref:"Hebreus 13:5,6",
+        reflect:"A carta aos Hebreus guarda a promessa nas palavras do próprio Deus: nunca o deixarei, nunca o abandonarei. Por isso podemos dizer com confiança: o Senhor é o meu ajudador — não temerei.",
+        prayer:"Pai, tu prometeste nunca me deixar nem me abandonar. Com essa certeza, digo hoje: o Senhor é o meu ajudador, não temerei. Amém." },
+      { dia:"Dia 3", titulo:"Refúgio na hora difícil", feeling:"Em Dificuldades", ref:"Salmo 31",
+        reflect:"No Salmo 31, Davi se refugia em Deus em meio a inimigos e desespero — e termina animando a todos: sejam fortes e corajosos, todos vocês que esperam no Senhor. Quem se refugia nele encontra rocha firme para continuar.",
+        prayer:"Senhor, em ti me refugio. Sê a minha rocha e a minha fortaleza, fortalece o meu coração e dá-me coragem para esperar em ti. Amém." }
+    ] }
+];
+/* Rodízio automático: conta os dias desde uma data fixa; a cada bloco
+   de 3 dias, avança para a próxima jornada da lista. */
+function journeyCycle(){
+  var now=new Date();
+  var totalDays=Math.floor(new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime()/86400000);
+  var idx=Math.floor(totalDays/3) % JORNADAS.length;
+  if(idx<0) idx+=JORNADAS.length;
+  return { index: idx, day: ((totalDays % 3)+3) % 3 };
+}
+var journeyCycleNow = journeyCycle();
+var journeyDay = journeyCycleNow.day;
+function renderJourney(){
+  var jornada = JORNADAS[journeyCycleNow.index];
+  var diasRestantes = 3 - journeyCycleNow.day;
+  $("#journeyMeta").textContent = "Tema da jornada · Dia "+(journeyCycleNow.day+1)+" de 3 · Nova jornada em "+diasRestantes+(diasRestantes===1?" dia":" dias");
+  $("#journeyTheme").textContent = jornada.tema;
+  $("#journeyDesc").textContent = jornada.desc || "";
+  $("#journeyDesc").style.display = jornada.desc ? "" : "none";
+  var tabs=$("#journeyTabs"); tabs.innerHTML="";
+  jornada.dias.forEach(function(j, k){
+    var b=document.createElement("button"); b.type="button"; b.className="day-tab"+(k===journeyDay?" on":"");
+    b.textContent = j.titulo ? (j.dia+" · "+j.titulo) : j.dia; b.setAttribute("role","tab");
+    b.setAttribute("aria-selected", k===journeyDay ? "true" : "false");
+    b.addEventListener("click", function(){ journeyDay=k; renderJourney(); });
+    tabs.appendChild(b);
+  });
+  var j=jornada.dias[journeyDay];
+  var v=findPassage(j.feeling, j.ref) || findPassageByRef(j.ref);
+  $("#journeyRef").textContent = j.ref + (v ? " — " + v.feeling : "");
+  $("#journeyText").textContent = v ? "“"+v.text+"”" : "";
+  $("#journeyReflect").textContent = j.reflect;
+  $("#journeyPrayer").textContent = j.prayer;
+  $("#journeyOpen").onclick = function(){ if(v) openFeeling(v.fi, v.pi); };
+  $("#journeyShare").onclick = function(){
+    if(v) shareWhats("Jornada de 3 dias — "+jornada.tema+" · "+j.dia+": "+j.ref, v.text+"\n\nReflexão: "+j.reflect+"\n\nOração: "+j.prayer);
+  };
+}
+renderJourney();
+
+/* ---------- temas da Bíblia ---------- */
+var TEMAS=[
+  { nome:"Gratidão", icon:"❧", sentimentos:["Agradecido","Contrito"] },
+  { nome:"Amor", icon:"♥", sentimentos:["Amargurado ou Crítico","Falta os Amigos","Solitário"] },
+  { nome:"Família", icon:"⌂", sentimentos:["Ausentando-se do Lar","Viajando","Falta os Amigos"] },
+  { nome:"Fé", icon:"✝", sentimentos:["Falta a Fé","Em Dúvidas","Desviado"] },
+  { nome:"Perdão", icon:"❦", sentimentos:["Contrito","Desviado","Amargurado ou Crítico"] },
+  { nome:"Paz", icon:"☮", sentimentos:["Necessitando de Paz","Ansioso","Preocupado","Angustiado"] },
+  { nome:"Esperança", icon:"✦", sentimentos:["Deprimido","Triste","Desencorajado","Vencido"] },
+  { nome:"Oração", icon:"✧", sentimentos:["Contrito","Necessitando de Orientação","Enfrentando Crise"] },
+  { nome:"Encorajamento", icon:"➤", sentimentos:["Cansado","Desencorajado","Em Dificuldades","Vencido"] },
+  { nome:"Cura", icon:"✚", sentimentos:["Enfermo ou na Dor","Deprimido","Angustiado"] },
+  { nome:"Proteção", icon:"⛨", sentimentos:["Necessitando de Proteção","Ameaçado de Infortúnio","Receoso","Enfrentando Crise"] },
+  { nome:"Sabedoria", icon:"❖", sentimentos:["Necessitando de Regras para Viver","Necessitando de Orientação","Tentado","Em Dúvidas"] }
+];
+function feelingIndex(name){
+  for(var i=0;i<DADOS.length;i++){ if(DADOS[i].name===name) return i; }
+  return -1;
+}
+function renderTemas(){
+  var grid=$("#themesGrid"); grid.innerHTML="";
+  $("#themeFeelings").hidden=true;
+  TEMAS.forEach(function(t){
+    var total=0;
+    t.sentimentos.forEach(function(n){ var i=feelingIndex(n); if(i>-1) total+=DADOS[i].passages.length; });
+    var b=document.createElement("button"); b.className="theme-card"; b.type="button";
+    var ic=document.createElement("div"); ic.className="ticon"; ic.textContent=t.icon;
+    var nm=document.createElement("div"); nm.className="tname"; nm.textContent=t.nome;
+    var ct=document.createElement("div"); ct.className="tcount";
+    ct.textContent=t.sentimentos.length+" sentimentos · "+total+" passagens";
+    b.appendChild(ic); b.appendChild(nm); b.appendChild(ct);
+    b.addEventListener("click", function(){
+      $("#themeFeelings").hidden=false;
+      $("#themeFeelingsTitle").textContent="Tema: "+t.nome;
+      $("#themeFeelingsSub").textContent=t.desc || "Toque em um sentimento para ler o direcionamento.";
+      var chips=$("#themeChips"); chips.innerHTML="";
+      t.sentimentos.forEach(function(n){
+        var i=feelingIndex(n); if(i<0) return;
+        var c=document.createElement("button"); c.className="chip"; c.type="button"; c.textContent=n;
+        c.addEventListener("click", function(){ openFeeling(i, 0); });
+        chips.appendChild(c);
+      });
+      $("#themeFeelings").scrollIntoView({behavior:"smooth", block:"start"});
+    });
+    grid.appendChild(b);
+  });
+}
+renderTemas();
+
+/* ---------- oração do dia (rodízio, inspirada nas passagens) ---------- */
+var ORACOES=[
+  { titulo:"O Senhor é o meu pastor", feeling:"Desencorajado", ref:"Salmo 23",
+    text:"Senhor, meu Pastor, contigo nada me falta. Hoje eu descanso nas tuas mãos: guia os meus passos, acalma os meus medos e renova as minhas forças. Ainda que eu passe por um vale escuro, não temerei, porque tu estás comigo. Amém." },
+  { titulo:"Lanço sobre ti a minha ansiedade", feeling:"Ansioso", ref:"Filipensses 4: 6",
+    text:"Pai, eu lanço sobre ti toda a minha ansiedade, porque sei que tu cuidas de mim. Em vez de me preocupar, eu oro e te apresento os meus pedidos com gratidão. Guarda o meu coração e a minha mente na tua paz. Amém." },
+  { titulo:"Socorro que vem do alto", feeling:"Enfrentando Crise", ref:"Salmo 121",
+    text:"Senhor, levanto os meus olhos para ti, de onde vem o meu socorro. Tu não dormes e guardas a minha vida. Protege a minha saída e a minha chegada, hoje e em todos os dias. Amém." },
+  { titulo:"Não se turbe o meu coração", feeling:"Angustiado", ref:"João 14",
+    text:"Jesus, tu disseste para o meu coração não se perturbar. Eu creio em ti e recebo a paz que tu deixaste — uma paz que o mundo não pode dar. Não terei medo, porque tu estás comigo e voltas para mim. Amém." },
+  { titulo:"Descanso em ti", feeling:"Cansado", ref:"Mateus 11:28-30",
+    text:"Jesus, venho a ti cansado e sobrecarregado, e recebo o descanso que tu prometeste. Toma o meu fardo, ensina-me a mansidão do teu coração e renova a minha alma neste dia. Amém." },
+  { titulo:"Refúgio e fortaleza", feeling:"Ansioso", ref:"Salmo 46",
+    text:"Deus, tu és o meu refúgio e a minha fortaleza, auxílio sempre presente na hora da angústia. Por isso não temerei. Aquieta o meu coração e lembra-me de que tu estás comigo. Amém." },
+  { titulo:"Coração agradecido", feeling:"Agradecido", ref:"Salmo 100",
+    text:"Senhor, eu te louvo com alegria e entro na tua presença com gratidão. Tu és bom, o teu amor dura para sempre e a tua fidelidade atravessa as gerações. Obrigado por tudo o que tens feito por mim. Amém." }
+];
+var todayPrayer=null;
+function renderPrayer(){
+  if(!ORACOES.length) return;
+  var o=ORACOES[dayOfYear() % ORACOES.length];
+  todayPrayer=o;
+  $("#prayerTitle").textContent=o.titulo || o.feeling || "Oração do dia";
+  $("#prayerText").textContent=o.text;
+  $("#prayerRefBtn").textContent=o.ref+" — "+o.feeling;
+}
+$("#prayerRefBtn").addEventListener("click", function(){
+  if(!todayPrayer) return;
+  var v=findPassage(todayPrayer.feeling, todayPrayer.ref) || findPassageByRef(todayPrayer.ref);
+  if(v) openFeeling(v.fi, v.pi);
+});
+$("#prayerCopy").addEventListener("click", function(){ if(todayPrayer) copyText("Oração do dia — "+(todayPrayer.titulo||todayPrayer.feeling)+"\n\n"+todayPrayer.text, "Oração copiada!"); });
+$("#prayerShare").addEventListener("click", function(){ if(todayPrayer) shareWhats("Oração do dia — "+(todayPrayer.titulo||todayPrayer.feeling), todayPrayer.text); });
+renderPrayer();
+
+/* ---------- busca ---------- */
+function searchPassages(q, limit){
+  var nq=norm(q); if(!nq) return [];
+  var words=nq.split(/\s+/).filter(function(w){ return w.length>2; });
+  var out=[];
+  FLAT.forEach(function(v){
+    var hay=norm(v.ref+" "+v.text+" "+v.feeling);
+    var score=0;
+    if(norm(v.feeling).indexOf(nq)>-1) score+=5;
+    words.forEach(function(w){ if(hay.indexOf(w)>-1) score+=1; });
+    if(score>0) out.push({v:v, score:score});
+  });
+  out.sort(function(a,b){ return b.score-a.score; });
+  return out.slice(0, limit||6).map(function(o){ return o.v; });
+}
+function renderResults(container, list, emptyText){
+  container.innerHTML="";
+  if(!list.length){ container.innerHTML='<p class="hint"></p>'; container.querySelector(".hint").textContent=emptyText; return; }
+  list.forEach(function(v){
+    var b=document.createElement("button"); b.className="result"; b.type="button";
+    var short=v.text.length>180 ? v.text.slice(0,180).trim()+"…" : v.text;
+    b.innerHTML='<span class="rref"></span> <span class="rfeel"></span><p></p>';
+    b.querySelector(".rref").textContent=v.ref;
+    b.querySelector(".rfeel").textContent="· "+v.feeling;
+    b.querySelector("p").textContent=short;
+    b.addEventListener("click", function(){ openFeeling(v.fi, v.pi); });
+    container.appendChild(b);
+  });
+}
+var searchInput=$("#searchInput");
+searchInput.addEventListener("input", function(){
+  var q=searchInput.value.trim();
+  renderGrid(q);
+  if(q.length>=3){ renderResults($("#searchResults"), searchPassages(q,5), "Nenhuma passagem encontrada para essa palavra."); }
+  else { $("#searchResults").innerHTML=""; }
+});
+
+var TOPICOS = [
+  { keys:["medo","temor","assustad","panico","receio","insegur"],
+    feelings:["Receoso","Necessitando de Proteção","Angustiado"],
+    intro:"O medo aperta o coração, mas você não está sozinho nele. A Bíblia mostra um Deus que é refúgio e fortaleza, presente na hora da angústia, e que troca o coração perturbado pela paz dele. Respire fundo e leia estas passagens devagar:",
+    prayer:"Senhor, eu entrego a ti o meu medo. Sê o meu refúgio, acalma o meu coração e dá-me coragem para confiar em ti hoje. Amém." },
+  { keys:["ansios","ansiedade","preocup","aflic","angustia","nervos","estresse","estressad"],
+    feelings:["Ansioso","Preocupado","Angustiado"],
+    intro:"A ansiedade cansa a mente e o coração. A Palavra convida você a lançar sobre Deus toda a ansiedade, porque ele tem cuidado de você, e a trocar a preocupação pela oração com gratidão. Veja o que Deus diz para o seu momento:",
+    prayer:"Pai, lanço sobre ti a minha ansiedade e apresento a ti os meus pedidos. Guarda o meu coração e a minha mente na tua paz. Amém." },
+  { keys:["luto","morreu","morte de","perdi meu","perdi minha","saudade","falec"],
+    feelings:["Angustiado","Triste","Deprimido"],
+    intro:"Sinto muito pela sua dor. A Bíblia não manda você esconder as lágrimas: ela promete consolo para os que choram e esperança para além da morte, em Jesus. Receba estas palavras com calma:",
+    prayer:"Deus de toda consolação, abraça o meu coração enlutado. Consola-me com a tua presença e renova a minha esperança. Amém." },
+  { keys:["triste","depress","chorando","chorar","desanim","sem esperanca","abatid","sofrendo","sofrimento"],
+    feelings:["Deprimido","Triste","Desencorajado"],
+    intro:"Deus está perto de quem tem o coração quebrantado — ele não despreza a sua tristeza. A Palavra promete consolo, renovo e uma esperança que não depende das circunstâncias. Leia com calma:",
+    prayer:"Senhor, tu estás perto do meu coração quebrantado. Consola-me, renova as minhas forças e acende de novo a esperança em mim. Amém." },
+  { keys:["doente","doenca","enferm","dor no","dor de","cura","curar","hospital","cirurgia","tratamento"],
+    feelings:["Enfermo ou na Dor","Deprimido","Angustiado"],
+    intro:"Na doença e na dor, a Bíblia apresenta um Deus presente, cuja graça sustenta na fraqueza e que ouve a oração feita com fé. Continue também com o acompanhamento médico e receba estas passagens:",
+    prayer:"Senhor, visita-me na minha enfermidade. Sustenta-me com a tua graça, alivia a minha dor e renova as minhas forças. Amém." },
+  { keys:["perdao","perdoar","culpa","pecado","pequei","arrepend","remorso"],
+    feelings:["Contrito","Desviado","Amargurado ou Crítico"],
+    intro:"O perdão é o coração do evangelho: Deus é fiel e justo para perdoar e purificar quem confessa, e nos chama a perdoar como fomos perdoados. Não carregue essa culpa sozinho; veja o que a Palavra diz:",
+    prayer:"Pai, confesso a ti os meus pecados e recebo o teu perdão. Cria em mim um coração puro e ensina-me a perdoar como fui perdoado. Amém." },
+  { keys:["raiva","magua","magoado","odio","amargur","ressentimento","inimigo","ofensa"],
+    feelings:["Amargurado ou Crítico","Contrito","Desviado"],
+    intro:"A mágoa e a amargura pesam por dentro. A Bíblia aponta o caminho do amor paciente, que não guarda rancor, e do coração quebrantado que Deus não despreza. Leia estas passagens pensando na sua situação:",
+    prayer:"Senhor, tira do meu coração a amargura e o rancor. Enche-me do teu amor paciente e ajuda-me a liberar perdão. Amém." },
+  { keys:["sozinho","solidao","sem amigos","abandonad","ninguem me","isolad"],
+    feelings:["Solitário","Falta os Amigos","Triste"],
+    intro:"Sentir-se sozinho dói, mas a promessa de Deus é de presença: ele não abandona os seus e prepara comunhão para o coração solitário. Estas passagens foram escolhidas para você:",
+    prayer:"Deus, tu prometeste estar comigo todos os dias. Consola a minha solidão e coloca pessoas boas no meu caminho. Amém." },
+  { keys:["cansad","cansaco","esgotad","exausto","sobrecarregad","sem forcas","descanso","descansar"],
+    feelings:["Cansado","Desencorajado","Vencido"],
+    intro:"Jesus faz um convite direto a quem está cansado e sobrecarregado: vir a ele e encontrar descanso para a alma. Você não precisa carregar tudo sozinho. Receba estas palavras:",
+    prayer:"Jesus, venho a ti cansado e sobrecarregado. Toma o meu fardo, ensina-me a tua mansidão e dá descanso à minha alma. Amém." },
+  { keys:["duvida","duvidas","sem fe","falta de fe","acreditar","deus existe","desviado","afastei de deus","longe de deus"],
+    feelings:["Em Dúvidas","Falta a Fé","Desviado"],
+    intro:"Ter dúvidas não afasta você de Deus: a fé bíblica é certeza do que se espera e prova do que não se vê, e Deus recebe quem o busca com sinceridade. Estas passagens podem firmar o seu coração:",
+    prayer:"Senhor, eu creio; ajuda-me na minha incredulidade. Firma a minha fé e mostra-me o teu caminho com clareza. Amém." },
+  { keys:["tentacao","tentado","vicio","alcool","droga","pornografia","cair em pecado","fraqueza"],
+    feelings:["Tentado","Necessitando de Regras para Viver","Desviado"],
+    intro:"Na tentação, a Bíblia mostra um Deus que sustenta, dá direção para viver e purifica quem anda na luz. Você não precisa lutar sozinho nem em segredo. Veja estas passagens e considere também buscar apoio de pessoas de confiança:",
+    prayer:"Senhor, guarda-me na tentação e livra-me do mal. Dá-me forças para andar na luz e pessoas que me ajudem nessa caminhada. Amém." },
+  { keys:["familia","casamento","marido","esposa","filho","filha","mae","pai","lar","casa"],
+    feelings:["Ausentando-se do Lar","Falta os Amigos","Viajando"],
+    intro:"A família é um presente de Deus, e a Palavra traz direção, proteção e amor para o lar. Estas passagens falam ao coração de quem ora pela sua casa:",
+    prayer:"Senhor, abençoa a minha família e guarda o nosso lar. Dá-nos amor, paciência e unidade, e protege a nossa saída e a nossa chegada. Amém." },
+  { keys:["dinheiro","divida","desemprego","emprego","trabalho","financeir","pobreza","necessidade","contas","salario"],
+    feelings:["Em Dificuldades","Enfrentando Crise","Preocupado"],
+    intro:"A preocupação com o sustento é real, e Jesus ensina a buscar primeiro o Reino de Deus, confiando que o Pai sabe do que precisamos. Ele também promete socorro na crise. Leia estas passagens:",
+    prayer:"Pai, tu sabes das minhas necessidades. Abre portas de trabalho e sustento, dá-me sabedoria com o que tenho e acalma o meu coração. Amém." },
+  { keys:["viagem","viajar","viajando","estrada","protecao","perigo","acidente","seguranca"],
+    feelings:["Necessitando de Proteção","Viajando","Ameaçado de Infortúnio"],
+    intro:"Deus promete guardar a sua saída e a sua chegada: o protetor de Israel não dorme. Para o caminho e para os momentos de perigo, estas passagens são um abraço da Palavra:",
+    prayer:"Senhor, guarda a minha saída e a minha chegada. Protege-me de todo o mal e mantém os teus anjos ao meu redor. Amém." },
+  { keys:["crise","dificuldade","problema","tempestade","tribulacao","adversidade","vencido","derrota","fracasso"],
+    feelings:["Enfrentando Crise","Em Dificuldades","Vencido"],
+    intro:"Na crise, a Bíblia convida você a se aproximar do trono da graça com confiança, para receber misericórdia e ajuda no momento da necessidade. Deus continua presente na tempestade:",
+    prayer:"Senhor, na minha crise eu me aproximo de ti com confiança. Dá-me misericórdia, graça e socorro na hora da necessidade. Amém." },
+  { keys:["decisao","escolha","orientacao","direcao","caminho","sabedoria","o que fazer","regras para viver"],
+    feelings:["Necessitando de Orientação","Necessitando de Regras para Viver","Em Dúvidas"],
+    intro:"Quando não sabemos que caminho tomar, a Palavra é lâmpada para os pés e luz para o caminho. Deus promete direção a quem o busca. Medite nestas passagens antes de decidir:",
+    prayer:"Senhor, mostra-me o caminho que devo seguir. Dá-me sabedoria, clareza e paz para decidir segundo a tua vontade. Amém." },
+  { keys:["como orar","oracao","orar","rezar","falar com deus"],
+    feelings:["Contrito","Necessitando de Orientação","Enfrentando Crise"],
+    intro:"Orar é conversar com Deus com sinceridade: Jesus ensinou os discípulos a orar e prometeu que quem pede, recebe; quem busca, encontra. Estas passagens mostram como se aproximar de Deus em oração:",
+    prayer:"Pai, ensina-me a orar. Que as minhas palavras sejam sinceras e o meu coração esteja aberto para ouvir a tua voz. Amém." },
+  { keys:["gratidao","agradecer","agradecido","obrigado deus","louvor","louvar"],
+    feelings:["Agradecido","Contrito"],
+    intro:"A gratidão muda o olhar: a Bíblia convida a dar graças em todas as circunstâncias e a entrar na presença de Deus com louvor, porque ele é bom e o seu amor dura para sempre:",
+    prayer:"Senhor, obrigado por tudo o que tens feito. Recebe o meu louvor e mantém o meu coração agradecido todos os dias. Amém." },
+  { keys:["paz","calma","tranquilidade","descansar em deus","coracao apertado"],
+    feelings:["Necessitando de Paz","Ansioso","Angustiado"],
+    intro:"Jesus deixou uma paz que o mundo não pode dar — uma paz que guarda o coração e a mente mesmo em meio às lutas. Receba estas passagens como um descanso para a sua alma:",
+    prayer:"Jesus, eu recebo a paz que tu deixaste. Guarda o meu coração e a minha mente e aquieta tudo o que está perturbado em mim. Amém." },
+  { keys:["amor","amar","amado","deus me ama"],
+    feelings:["Amargurado ou Crítico","Solitário","Falta os Amigos"],
+    intro:"O amor de Deus é paciente, bondoso e nunca perece; nada pode separar você desse amor. A Bíblia descreve esse amor de um jeito que consola e ensina a amar:",
+    prayer:"Pai, obrigado pelo teu amor que nunca falha. Enche o meu coração dele e ensina-me a amar as pessoas ao meu redor. Amém." },
+  { keys:["esperanca","futuro","desistir","desistindo","nao aguento","sem saida"],
+    feelings:["Desencorajado","Vencido","Deprimido"],
+    intro:"A esperança em Deus não desanima: mesmo pressionados de todos os lados, não somos destruídos, porque ele renova o interior dia após dia. Segure firme nestas palavras:",
+    prayer:"Senhor, renova a minha esperança e não me deixes desistir. Sustenta-me com a tua mão e mostra-me um novo começo. Amém." },
+  { keys:["quem e jesus","quem foi jesus","salvacao","vida eterna","ceu","espirito santo","deus","biblia","religiao","igreja"],
+    feelings:["Necessitando de Orientação","Em Dúvidas","Falta a Fé"],
+    intro:"A Bíblia apresenta Jesus como o caminho, a verdade e a vida, e um Deus que se aproxima de quem o busca. Estas passagens do app são um bom começo para a sua pergunta:",
+    prayer:"Senhor, abre o meu coração para te conhecer mais. Mostra-me quem tu és e guia-me na tua verdade. Amém." }
+];
+var TOPICO_PADRAO = {
+  feelings:["Necessitando de Orientação","Necessitando de Paz","Ansioso"],
+  intro:"Que bom que você trouxe essa pergunta. A Palavra de Deus tem direção para cada momento da vida, e estas passagens deste app foram escolhidas para falar ao seu coração:",
+  prayer:"Senhor, fala ao meu coração por meio da tua Palavra e guia os meus passos hoje. Amém."
+};
+var CRISE_KEYS = ["suicidio","suicidar","me matar","tirar minha vida","acabar com minha vida","nao quero viver","quero morrer","automutil","me machucar","acabar com tudo"];
+
+function hasKey(nq, key){
+  if(key.length<=3) return new RegExp("(^|[^a-z])"+key+"([^a-z]|$)").test(nq);
+  return nq.indexOf(key)>-1;
+}
+function detectTopic(q){
+  var nq=norm(q), best=null, bestScore=0;
+  TOPICOS.forEach(function(t){
+    var score=0;
+    t.keys.forEach(function(k){ if(hasKey(nq,k)) score+=k.length; });
+    if(score>bestScore){ bestScore=score; best=t; }
+  });
+  return best || TOPICO_PADRAO;
+}
+var STOP = {"como":1,"para":1,"sobre":1,"biblia":1,"deus":1,"diz":1,"que":1,"uma":1,"meu":1,"minha":1,"estou":1,"muito":1,"quero":1,"preciso":1,"fazer":1,"quando":1,"onde":1,"quem":1,"qual":1};
+function queryWords(q){
+  return norm(q).split(/[^a-z0-9]+/).filter(function(w){ return w.length>3 && !STOP[w]; });
+}
+function stemOf(w){
+  if(w==="perdao" || w==="perdoar") return "perdoa"; /* não confundir com "perdeu" */
+  return w.length>=6 ? w.slice(0,4) : w;
+}
+function answerPassages(q, topic){
+  var words=queryWords(q);
+  var scored=FLAT.map(function(v){
+    var hay=norm(v.ref+" "+v.text+" "+v.feeling), score=0;
+    var fi=topic.feelings.indexOf(v.feeling);
+    if(fi>-1) score+=8-fi*2;
+    words.forEach(function(w){
+      var stem=stemOf(w);
+      var hits=hay.split(stem).length-1;
+      if(hits>0) score+=Math.min(hits,3)*3;
+      if(norm(v.feeling).indexOf(stem)>-1) score+=3;
+    });
+    if(v.text.length<700) score+=1;
+    return {v:v, score:score};
+  }).filter(function(o){ return o.score>0; });
+  scored.sort(function(a,b){ return b.score-a.score; });
+  var out=[], seen={};
+  scored.forEach(function(o){
+    var k=norm(o.v.ref);
+    if(out.length<3 && !seen[k]){ seen[k]=true; out.push(o.v); }
+  });
+  if(!out.length){
+    topic.feelings.forEach(function(f){
+      FLAT.forEach(function(v){ if(out.length<3 && v.feeling===f && !seen[norm(v.ref)]){ seen[norm(v.ref)]=true; out.push(v); } });
+    });
+  }
+  return out;
+}
+function excerpt(v, q, max){
+  max=max||320;
+  var words=queryWords(q);
+  var clean=v.text.replace(/\s+/g," ").trim();
+  var sentences=clean.match(/[^.!?]+[.!?]+["”)]?\s*/g) || [clean];
+  var picked=[];
+  sentences.forEach(function(s){
+    var ns=norm(s);
+    var hit=words.some(function(w){ return ns.indexOf(stemOf(w))>-1; });
+    if(hit && picked.join(" ").length+s.length<=max) picked.push(s.trim());
+  });
+  var txt=picked.length ? picked.join(" ") : clean;
+  if(txt.length>max) txt=txt.slice(0,max).replace(/\s+\S*$/,"")+"…";
+  return txt;
+}
+
+var askToken=0, currentAnswer=null;
+function renderAnswer(q, topic, passages, crisis, excerptQ){
+  var box=$("#askAnswer");
+  box.innerHTML =
+    '<article class="answer-card'+(crisis?" crisis-card":"")+'">' +
+      '<div class="a-label">'+(crisis?"Você importa — leia com calma":"Resposta para você")+'</div>' +
+      '<p class="a-q"></p>' +
+      '<p class="a-intro"></p>' +
+      (crisis ? '<p class="a-help">Se você está pensando em se machucar, procure ajuda agora: ligue para o CVV no <strong>188</strong> (gratuito, 24 horas, sigiloso), para o SAMU no <strong>192</strong> em emergência, ou fale com uma pessoa de confiança ou da sua comunidade de fé. Você não precisa passar por isso sozinho.</p>' : '') +
+      '<div id="aiSlot"></div>' +
+      '<h4>Passagens para o seu momento</h4>' +
+      '<div id="aPassages"></div>' +
+      '<h4>Uma oração para agora</h4>' +
+      '<p class="a-prayer"></p>' +
+      '<div class="a-actions">' +
+        '<button class="btn small ghost" id="aCopy" type="button">Copiar resposta</button>' +
+        '<button class="btn small" id="aShare" type="button">Compartilhar no WhatsApp</button>' +
+        '<button class="btn small ghost" id="aAgain" type="button">Fazer outra pergunta</button>' +
+      '</div>' +
+    '</article>';
+  box.querySelector(".a-q").textContent="“"+q+"”";
+  box.querySelector(".a-intro").textContent=topic.intro;
+  box.querySelector(".a-prayer").textContent=topic.prayer;
+  var holder=box.querySelector("#aPassages");
+  passages.forEach(function(v){
+    var b=document.createElement("button"); b.className="a-passage"; b.type="button";
+    b.innerHTML='<span class="rref"></span> <span class="rfeel"></span><p></p><span class="a-read">Ler a passagem completa →</span>';
+    b.querySelector(".rref").textContent=v.ref;
+    b.querySelector(".rfeel").textContent="· "+v.feeling;
+    b.querySelector("p").textContent=excerpt(v,excerptQ||q,320);
+    b.addEventListener("click", function(){ openFeeling(v.fi, v.pi); });
+    holder.appendChild(b);
+  });
+  currentAnswer={q:q, excerptQ:excerptQ||q, intro:topic.intro, reflection:"", prayer:topic.prayer, passages:passages};
+  box.querySelector("#aCopy").addEventListener("click", function(){ copyText(answerText(), "Resposta copiada!"); });
+  box.querySelector("#aShare").addEventListener("click", function(){ shareWhats("Fale com Deus — resposta para você", answerText()); });
+  box.querySelector("#aAgain").addEventListener("click", function(){
+    var inp=$("#askInput"); inp.value=""; inp.focus();
+    inp.scrollIntoView({behavior:"smooth", block:"center"});
+  });
+  box.scrollIntoView({behavior:"smooth", block:"start"});
+}
+function answerText(){
+  if(!currentAnswer) return "";
+  var parts=[currentAnswer.intro];
+  if(currentAnswer.reflection) parts.push(currentAnswer.reflection);
+  currentAnswer.passages.forEach(function(v){ parts.push(v.ref+" — "+excerpt(v,currentAnswer.excerptQ||currentAnswer.q,320)); });
+  parts.push("Oração: "+currentAnswer.prayer);
+  return parts.join("\n\n");
+}
+
+function doAsk(){
+  var q=$("#askInput").value.trim();
+  if(!q){ toast("Escreva sua pergunta primeiro."); $("#askInput").focus(); return; }
+  askToken++;
+  var nq=norm(q);
+  var crisis=CRISE_KEYS.some(function(k){ return nq.indexOf(k)>-1; });
+  var topic=crisis ? {
+      feelings:["Deprimido","Desencorajado","Triste"],
+      intro:"Eu ouço a sua dor, e ela importa. A Bíblia mostra um Deus perto de quem tem o coração quebrantado, que não despreza quem sofre e que renova a esperança dia após dia. Antes de tudo, por favor, não fique sozinho com esse pensamento.",
+      prayer:"Senhor, segura a minha mão neste momento escuro. Coloca pessoas ao meu lado, consola o meu coração e renova em mim a vontade de viver. Amém."
+    } : detectTopic(q);
+  /* em crise, as passagens e os trechos são escolhidos por palavras de
+     consolo, nunca pelas palavras do sofrimento relatado */
+  var excerptQ=crisis ? "perto coração quebrantado salva espírito abatido pastor nada falta consolo" : q;
+  var passages=answerPassages(excerptQ, topic);
+  renderAnswer(q, topic, passages, crisis, excerptQ);
+  var slot=$("#aiSlot");
+  if(slot) slot.textContent="Busca local: resposta baseada nas passagens deste app; nenhuma pergunta foi enviada a um serviço de IA.";
+}
+$("#askBtn").addEventListener("click", doAsk);
+$("#askInput").addEventListener("keydown", function(e){ if(e.key==="Enter") doAsk(); });
+document.querySelectorAll(".ask-chip").forEach(function(chip){
+  chip.addEventListener("click", function(){
+    $("#askInput").value=chip.getAttribute("data-q");
+    doAsk();
+  });
+});
+
+renderGrid("");
+renderProgress();
+
+/* Dados nesta versão: passagens incorporadas do HTML enviado; sem sincronização externa. */
+
+</script>
+<script>
+(function(){var c=document.getElementById('welcomeCover');var b=document.getElementById('welcomeEnter');function close(){c.classList.add('closed')}b.addEventListener('click',close);window.setTimeout(close,3200);})();
+</script></body>
+</html>
